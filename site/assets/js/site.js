@@ -227,22 +227,42 @@
     h.className = "site-header";
     const next = Progress.doneCount() ? nextLesson() : null;
     const cta = next
-      ? `<a class="btn btn--sm btn--primary" data-home-cta href="${url(next.href)}">Continue</a>`
-      : `<a class="btn btn--sm btn--primary" data-home-cta href="${url('/lessons/java/what-is-programming.html')}">Start learning</a>`;
+      ? `<a class="lp-btn lp-btn--sm lp-btn--primary" data-home-cta href="${url(next.href)}">Continue</a>`
+      : `<a class="lp-btn lp-btn--sm lp-btn--primary" data-home-cta href="${url('/lessons/java/what-is-programming.html')}">Start learning</a>`;
     h.innerHTML = `
-      <a class="brand-lockup" href="${url('/')}" aria-label="Home — Penguin Empire 2551">
-        <img src="${url('/assets/img/logo-2551.png')}" alt="" width="40" height="40">
-        <span class="brand-name">Penguin <b>Empire</b><span class="brand-sub">2551 · Code Academy</span></span>
-      </a>
-      <span class="header-spacer"></span>
-      <nav class="header-nav">
-        <a href="${url('/')}" data-nav="home">Home</a>
-        <a href="${url('/dashboard.html')}" data-nav="dashboard">Dashboard</a>
-        <a href="${url('/syllabus.html')}" data-nav="syllabus">Curriculum</a>
-        ${themeButton()}
-        ${cta}
-      </nav>`;
-    h.querySelector(`[data-nav="${page}"]`)?.classList.add("is-active");
+      <div class="site-header-inner">
+        <a class="brand-lockup" href="${url('/')}" aria-label="Home, Penguin Empire 2551 Code Academy">
+          <img src="${url('/assets/img/logo-2551.png')}" alt="" width="32" height="32">
+          <span class="brand-name">Penguin <b>Empire</b></span>
+          <span class="brand-sub">Code Academy</span>
+        </a>
+        <nav class="header-nav" id="site-nav" aria-label="Main">
+          <a href="${url('/')}" data-nav="home">Home</a>
+          <a href="${url('/dashboard.html')}" data-nav="dashboard">Dashboard</a>
+          <a href="${url('/syllabus.html')}" data-nav="syllabus">Curriculum</a>
+        </nav>
+        <div class="header-actions">
+          ${themeButton()}
+          ${cta}
+          <button class="hdr-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">${svg(I.menu)}</button>
+        </div>
+      </div>`;
+    const active = h.querySelector(`[data-nav="${page}"]`);
+    active?.classList.add("is-active");
+    active?.setAttribute("aria-current", "page");
+
+    // Phone-width menu: the links drop down under the bar.
+    const menu = h.querySelector(".hdr-menu");
+    const setMenu = (open) => {
+      h.classList.toggle("is-open", open);
+      menu.setAttribute("aria-expanded", String(open));
+    };
+    menu.addEventListener("click", () => setMenu(!h.classList.contains("is-open")));
+    h.querySelector(".header-nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", (e) => { if (!h.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && h.classList.contains("is-open")) { setMenu(false); menu.focus(); }
+    });
     return h;
   }
 
@@ -521,33 +541,38 @@
   function buildFooter() {
     const f = document.createElement("footer");
     f.className = "site-footer";
+    const out = svg('M7 7h10v10 M7 17 17 7');
+    const ext = (href, label) =>
+      `<a href="${href}" target="_blank" rel="noopener">${label}${out}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
     f.innerHTML = `
-      <div class="container">
+      <div class="container footer-grid">
         <div class="footer-brand">
-          <img src="${url('/assets/img/logo-2551.png')}" alt="Penguin Empire Robotics 2551 logo">
+          <img src="${url('/assets/img/logo-2551.png')}" alt="Penguin Empire Robotics 2551 logo" width="56" height="56">
           <div>
-            <h3>Penguin Empire Robotics</h3>
-            <p>FRC Team 2551 · The programming onboarding academy. Learn Java, then learn to make a robot move.</p>
+            <p class="footer-name">Penguin Empire Robotics</p>
+            <p>FRC Team 2551. The programming onboarding academy: learn Java, then learn to make a robot move.</p>
           </div>
         </div>
-        <div class="footer-col">
-          <h4>Learn</h4>
+        <nav class="footer-col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
           <a href="${url('/dashboard.html')}">Your dashboard</a>
           <a href="${url('/syllabus.html')}">Full curriculum</a>
-          <a href="${url('/lessons/java/what-is-programming.html')}">Phase 1 · Java &amp; OOP</a>
-          <a href="${url('/lessons/frc/moving-a-motor.html')}">Phase 2 · FRC Robot</a>
-        </div>
-        <div class="footer-col">
-          <h4>Reference</h4>
-          <a href="https://docs.wpilib.org/" target="_blank" rel="noopener">WPILib Docs ↗</a>
-          <a href="https://docs.revrobotics.com/" target="_blank" rel="noopener">REV Robotics ↗</a>
-          <a href="https://docs.limelightvision.io/" target="_blank" rel="noopener">Limelight ↗</a>
-          <a href="https://pathplanner.dev/" target="_blank" rel="noopener">PathPlanner ↗</a>
-        </div>
+          <a href="${url('/lessons/java/what-is-programming.html')}">Phase 1 · Java and OOP</a>
+          <a href="${url('/lessons/frc/moving-a-motor.html')}">Phase 2 · FRC robot</a>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-ref">
+          <h2 id="footer-ref">Reference</h2>
+          ${ext("https://docs.wpilib.org/", "WPILib docs")}
+          ${ext("https://docs.revrobotics.com/", "REV Robotics")}
+          ${ext("https://docs.limelightvision.io/", "Limelight")}
+          ${ext("https://pathplanner.dev/", "PathPlanner")}
+        </nav>
       </div>
-      <div class="container footer-bottom">
-        <span>© <span class="u-mono">2551</span> Penguin Empire Robotics · Built for new programmers.</span>
-        <span class="u-mono">Java · WPILib · Command-Based</span>
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© <span class="u-mono">2551</span> Penguin Empire Robotics · Built for new programmers</span>
+          <span class="u-mono">Java · WPILib · Command-Based</span>
+        </div>
       </div>`;
     return f;
   }
@@ -628,7 +653,7 @@
   /* ---------------------------------------------------- CONTINUE STATE -- */
   function refreshContinue(progress, doneCount) {
     if ((document.body.dataset.page || "home") !== "home") return;
-    const cta = document.querySelector(".hero-cta .btn--primary");
+    const cta = document.querySelector("[data-hero-cta]");
     if (!cta) return;
     const next = nextLesson(progress);
     const headerCta = document.querySelector("[data-home-cta]");
@@ -639,17 +664,18 @@
     let strip = document.querySelector(".hero-resume");
     if (!doneCount) {
       cta.href = url("/lessons/java/what-is-programming.html");
-      cta.textContent = "Start Lesson 1 →";
+      cta.textContent = "Start lesson 1";
       strip?.remove();
       return;
     }
 
+    // The button stays short. Which lesson is next goes in the strip under it.
     if (next) {
       cta.href = url(next.href);
-      cta.textContent = `Continue → ${next.t}`;
+      cta.textContent = "Continue learning";
     } else {
       cta.href = url("/syllabus.html");
-      cta.textContent = "You're all caught up →";
+      cta.textContent = "Open the curriculum";
     }
 
     if (!strip) {
@@ -659,8 +685,8 @@
     }
     strip.innerHTML = `
       <div class="hr-line">
-        <span class="hr-label">${next ? `Unit ${next.unitNum} · ${next.unitTitle}` : "Lessons Completed"}</span>
-        <span class="hr-count"><b>${doneCount}</b> of ${Progress.total()} lessons · <a href="${url('/dashboard.html')}">Dashboard →</a></span>
+        <span class="hr-label">${next ? `Next: ${esc(plain(next.t))}` : "Every lesson complete"}</span>
+        <span class="hr-count">${doneCount} of ${Progress.total()} · <a href="${url('/dashboard.html')}">Dashboard</a></span>
       </div>
       <div class="progress-track"><div class="progress-fill" data-prog-fill></div></div>`;
   }
@@ -673,47 +699,6 @@
   const reduceMotion = () =>
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.PEreduceMotion = reduceMotion;
-
-  /* ---------------------------------------------------- STATS TICKER ---- */
-  // The band under the hero ships as one static row. Only once we know the
-  // set is wider than the viewport (i.e. there is actually something to
-  // reveal by scrolling it) do we clone it and switch to ticker mode — a
-  // marquee that fits on screen with room to spare just jitters for nothing.
-  // The clone is aria-hidden so each stat is announced exactly once.
-  function initStatTicker() {
-    const band = document.querySelector(".statband");
-    if (!band) return;
-    const track = band.querySelector(".statband-track");
-    const set = band.querySelector(".statband-set");
-    if (!track || !set) return;
-
-    let clone = null;
-    const off = () => {
-      band.classList.remove("is-marquee");
-      if (clone) { clone.remove(); clone = null; }
-    };
-
-    const sync = () => {
-      if (reduceMotion()) { off(); return; }
-      // Measure in ticker mode: the static row wraps, so its scrollWidth is
-      // always the container width and would never look like an overflow.
-      // Nothing paints between this class flip and the decision below.
-      band.classList.add("is-marquee");
-      if (set.scrollWidth <= band.clientWidth) { off(); return; }
-      if (!clone) {
-        clone = set.cloneNode(true);
-        clone.setAttribute("aria-hidden", "true");
-        track.appendChild(clone);
-      }
-      // Constant travel speed (~52px/s) whatever the width, so the ticker
-      // reads the same on a phone as on a wide desktop.
-      band.style.setProperty("--marq-dur", Math.round(set.scrollWidth / 52) + "s");
-    };
-
-    sync();
-    let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(sync, 150); }, { passive: true });
-  }
 
   /* ---------------------------------------------------- SCROLL REVEAL --- */
   function countUp(el) {
@@ -868,7 +853,6 @@
     Progress.onChange(refreshProgressUI);
     refreshProgressUI();
     Theme.apply(document.documentElement.dataset.theme || "light");
-    initStatTicker();
     initReveal();
   }
 
