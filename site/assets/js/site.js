@@ -1,6 +1,6 @@
 /* ============================================================================
    site.js · builds shared chrome, mobile drawer, reading-progress bar,
-   prev-next, lesson search, and the localStorage progress store.
+   prev-next, lesson search, and the shared lesson and checklist progress store.
    Pages only need: <body data-page="home|dashboard|syllabus|lesson|exam|reference"
    data-lesson="id"> and a <main id="main"> with their content.
 
@@ -95,35 +95,119 @@
   wideMQ.addEventListener("change", syncMenuToggle);
 
   /* ---------------------------------------------------- progress store -- */
-  // The storage key and the {lessonId: completedAt} shape are a contract with
-  // every student's browser. Changing either wipes their progress.
   const KEY = C.meta.storageKey;
+  const CHECKLIST = "pe2551.checklist.";
+  const endpoint = window.SITE_ACADEMY_URL;
+  const sessionKey = `pe2551.account:${BASE}:${endpoint}`;
+  const read = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  };
+  const write = (key, value) => {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  };
+  const session = () => endpoint ? read(sessionKey, null) : null;
+  const guestLessons = () => read(KEY, {});
+  const guestChecklist = (key) => {
+    const steps = read(CHECKLIST + key, []);
+    return Array.isArray(steps) ? steps : [];
+  };
+  const checkId = (key, step) => `check:${key}:${step}`;
+  let accounts;
+
+  function legacyProgress() {
+    const lessons = guestLessons();
+    const items = Object.create(null);
+    for (const { id } of C.allLessons()) {
+      const at = lessons[id];
+      if (at) items[id] = Number.isSafeInteger(at) && at > 0 && at <= Date.now() ? at : 0;
+    }
+    try {
+      for (const storageKey of Object.keys(localStorage)) {
+        if (!storageKey.startsWith(CHECKLIST)) continue;
+        const key = storageKey.slice(CHECKLIST.length);
+        if (!/^[a-z0-9_.-]{1,60}$/.test(key)) continue;
+        for (const step of guestChecklist(key)) {
+          if (Number.isInteger(step) && step >= 0 && step <= 99) items[checkId(key, step)] = 0;
+        }
+      }
+    } catch {}
+    return items;
+  }
+
   const Progress = {
-    _read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } },
-    _write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} },
-    isDone(id) { return !!this._read()[id]; },
-    set(id, v) { const o = this._read(); if (v) o[id] = Date.now(); else delete o[id]; this._write(o); this._emit(); },
-    toggle(id) { this.set(id, !this.isDone(id)); return this.isDone(id); },
-    doneCount() { const o = this._read(); return C.allLessons().filter((l) => o[l.id]).length; },
+    all() { return session() ? accounts?.lessons() || {} : { ...guestLessons() }; },
+    isDone(id) { return session() ? accounts?.completed(id) ?? false : !!guestLessons()[id]; },
+    signInUrl() { return endpoint && !session() ? url("/dashboard.html#academy-account") : null; },
+    async set(id, done) {
+      const active = session();
+      if (active) {
+        const api = accounts || await accountReady;
+        return api.save(active, id, done);
+      }
+      if (endpoint) throw new Error("Sign in to save progress.");
+      const lessons = { ...guestLessons() };
+      if (done) lessons[id] = Date.now();
+      else delete lessons[id];
+      write(KEY, lessons);
+      this._emit();
+      return done;
+    },
+    toggle(id) { return this.set(id, !this.isDone(id)); },
+    checklistDone(key, step) {
+      return session() ? accounts?.completed(checkId(key, step)) ?? false : guestChecklist(key).includes(step);
+    },
+    async toggleChecklist(key, step) {
+      const done = !this.checklistDone(key, step);
+      const active = session();
+      if (active) {
+        const api = accounts || await accountReady;
+        return api.save(active, checkId(key, step), done);
+      }
+      if (endpoint) throw new Error("Sign in to save progress.");
+      const steps = guestChecklist(key).filter((value) => value !== step);
+      if (done) steps.push(step);
+      write(CHECKLIST + key, steps);
+      this._emit();
+      return done;
+    },
+    doneCount() { const o = this.all(); return C.allLessons().filter((l) => o[l.id]).length; },
     total() { return C.allLessons().length; },
     pct() { return Math.round((this.doneCount() / Math.max(1, this.total())) * 100); },
-    // Read-only copy of {lessonId: completedAt}, for the dashboard's history views.
-    all() { return { ...this._read() }; },
     _subs: [],
     onChange(fn) { this._subs.push(fn); },
     _emit() { this._subs.forEach((fn) => fn()); },
   };
   window.Progress = Progress;
+  window.addEventListener("storage", ({ key }) => {
+    if (key === null || key === KEY || key?.startsWith(CHECKLIST)) Progress._emit();
+  });
+  const accountReady = endpoint ? import(url("/assets/js/accounts.js"))
+    .then(({ initAccounts }) => {
+      accounts = initAccounts({
+        endpoint, sessionKey, session, read, write, legacyProgress, legacyKey: KEY,
+        onChange: () => Progress._emit(),
+      });
+      return accounts;
+    })
+    .catch(() => {
+      const panel = document.getElementById("academy-account");
+      if (panel) {
+        panel.hidden = false;
+        panel.textContent = "Accounts could not load. Reload to try again.";
+      }
+      return { save() { throw new Error("Accounts could not load. Reload to try again."); } };
+    }) : null;
 
   // First ready lesson the student hasn't finished, or null when they're done.
-  const nextLesson = () => C.readyList().find((l) => !Progress.isDone(l.id)) || null;
+  const nextLesson = (progress = Progress.all()) => C.readyList().find((l) => !progress[l.id]) || null;
   window.PEnext = nextLesson;
 
   // Rank shown in the top bar, tied to curriculum milestones rather than an
   // arbitrary percentage so it means something on the team.
-  function rankTitle() {
-    const done = (trackId) => C.allLessons().filter((l) => l.trackId === trackId && l.ready).every((l) => Progress.isDone(l.id));
-    if (!Progress.doneCount()) return "New recruit";
+  function rankTitle(progress, doneCount) {
+    const done = (trackId) => C.allLessons().filter((l) => l.trackId === trackId && l.ready).every((l) => progress[l.id]);
+    if (!doneCount) return "New recruit";
     if (done("java") && done("frc")) return "Lead programmer";
     if (done("java")) return "Robot programmer";
     return "Java rookie";
@@ -143,8 +227,8 @@
     h.className = "site-header";
     const next = Progress.doneCount() ? nextLesson() : null;
     const cta = next
-      ? `<a class="btn btn--sm btn--primary" href="${url(next.href)}">Continue</a>`
-      : `<a class="btn btn--sm btn--primary" href="${url('/lessons/java/what-is-programming.html')}">Start learning</a>`;
+      ? `<a class="btn btn--sm btn--primary" data-home-cta href="${url(next.href)}">Continue</a>`
+      : `<a class="btn btn--sm btn--primary" data-home-cta href="${url('/lessons/java/what-is-programming.html')}">Start learning</a>`;
     h.innerHTML = `
       <a class="brand-lockup" href="${url('/')}" aria-label="Home — Penguin Empire 2551">
         <img src="${url('/assets/img/logo-2551.png')}" alt="" width="40" height="40">
@@ -170,7 +254,8 @@
     aside.setAttribute("aria-label", "Course navigation");
 
     // Off a lesson page, open the unit the student is working through.
-    const focusId = currentId || nextLesson()?.id;
+    const progress = Progress.all();
+    const focusId = currentId || nextLesson(progress)?.id;
 
     const menu = [
       { t: "Dashboard", href: "/dashboard.html", ic: I.dash, on: page === "dashboard" },
@@ -202,7 +287,7 @@
           </button>
           <ul class="nav-lessons">`;
         u.lessons.forEach((l) => {
-          const done = Progress.isDone(l.id);
+          const done = progress[l.id];
           const cur = l.id === currentId;
           const cls = [l.ready ? "" : "is-locked", done ? "is-done" : "", cur ? "is-current" : ""].join(" ").trim();
           const href = l.ready ? url(l.href) : null;
@@ -254,19 +339,19 @@
   }
 
   // Unit counts, completion ticks and the progress card all follow Progress.
-  function refreshSidebar() {
+  function refreshSidebar(progress, doneCount) {
     const side = document.getElementById("course-nav");
     if (!side) return;
     C.tracks.forEach((tr) => tr.units.forEach((u) => {
       const el = side.querySelector(`[data-unit="${u.id}"]`);
       if (!el) return;
       const ready = u.lessons.filter((l) => l.ready);
-      const n = ready.filter((l) => Progress.isDone(l.id)).length;
+      const n = ready.filter((l) => progress[l.id]).length;
       el.querySelector("[data-unit-meta]").textContent = `${n}/${u.lessons.length}`;
       el.classList.toggle("is-complete", ready.length > 0 && n === ready.length);
     }));
 
-    side.querySelector("[data-sb-count]").textContent = `${Progress.doneCount()} of ${Progress.total()}`;
+    side.querySelector("[data-sb-count]").textContent = `${doneCount} of ${Progress.total()}`;
   }
 
   /* ---------------------------------------------------- TOP BAR --------- */
@@ -310,13 +395,13 @@
     return bar;
   }
 
-  function refreshTopbar() {
+  function refreshTopbar(progress, doneCount, pct) {
     const ring = document.querySelector("[data-ring]");
-    if (ring) ring.setAttribute("stroke-dashoffset", String(100 - Progress.pct()));
+    if (ring) ring.setAttribute("stroke-dashoffset", String(100 - pct));
     const rank = document.querySelector("[data-rank]");
-    if (rank) rank.textContent = rankTitle();
+    if (rank) rank.textContent = rankTitle(progress, doneCount);
     const cnt = document.querySelector("[data-me-count]");
-    if (cnt) cnt.textContent = `${Progress.doneCount()} of ${Progress.total()} lessons`;
+    if (cnt) cnt.textContent = `${doneCount} of ${Progress.total()} lessons`;
   }
 
   function setDrawer(open) {
@@ -472,14 +557,25 @@
     const bar = document.querySelector(".topbar");
     const main = document.getElementById("main");
     if (!bar || !main) return;
-    const onScroll = () => {
-      const top = main.offsetTop;
-      const total = main.offsetHeight - window.innerHeight;
-      const pct = Math.min(100, Math.max(0, ((window.scrollY - top) / Math.max(1, total)) * 100));
-      bar.style.setProperty("--read-progress", pct.toFixed(2));
+    let top, travel, frame, previous;
+    const paint = () => {
+      frame = undefined;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - top) / travel)).toFixed(4);
+      if (progress === previous) return;
+      previous = progress;
+      bar.style.setProperty("--read-progress", progress);
     };
-    document.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    const schedule = () => { if (frame === undefined) frame = requestAnimationFrame(paint); };
+    const measure = () => {
+      const bounds = main.getBoundingClientRect();
+      top = bounds.top + window.scrollY;
+      travel = Math.max(1, bounds.height - window.innerHeight);
+      schedule();
+    };
+    document.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(main);
+    measure();
   }
 
   /* ---------------------------------------------------- TOC RAIL -------- */
@@ -508,32 +604,46 @@
     // The active section is the last heading that has scrolled past the top
     // third. Measured on scroll (once per frame) rather than with an
     // IntersectionObserver, which misses jumps that land mid-section.
+    const railMQ = matchMedia("(min-width: 1380px)");
     let current = null, queued = false;
     const update = () => {
       queued = false;
+      if (!railMQ.matches || sidebarCollapsed()) return;
       let id = targets[0].id;
       for (const t of targets) { if (t.getBoundingClientRect().top < window.innerHeight * 0.35) id = t.id; }
       if (id === current) return;
       current = id;
       railLinks.forEach((a) => a.classList.toggle("is-active", decodeURIComponent(a.hash.slice(1)) === id));
     };
-    document.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    const schedule = () => {
+      if (queued || !railMQ.matches || sidebarCollapsed()) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    document.addEventListener("scroll", schedule, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(main);
     update();
   }
 
   /* ---------------------------------------------------- CONTINUE STATE -- */
-  // A returning student should not be greeted like a stranger. Progress has
-  // been tracked in localStorage all along; this is the first thing that reads
-  // it on the homepage. Silent for first-time visitors — the hero keeps its
-  // original "Start Lesson 1" CTA untouched.
-  function initContinue() {
+  function refreshContinue(progress, doneCount) {
     if ((document.body.dataset.page || "home") !== "home") return;
     const cta = document.querySelector(".hero-cta .btn--primary");
     if (!cta) return;
-    const doneCount = Progress.doneCount();
-    if (!doneCount) return;
+    const next = nextLesson(progress);
+    const headerCta = document.querySelector("[data-home-cta]");
+    if (headerCta) {
+      headerCta.href = url(doneCount ? next?.href || "/syllabus.html" : "/lessons/java/what-is-programming.html");
+      headerCta.textContent = doneCount ? "Continue" : "Start learning";
+    }
+    let strip = document.querySelector(".hero-resume");
+    if (!doneCount) {
+      cta.href = url("/lessons/java/what-is-programming.html");
+      cta.textContent = "Start Lesson 1 →";
+      strip?.remove();
+      return;
+    }
 
-    const next = nextLesson();
     if (next) {
       cta.href = url(next.href);
       cta.textContent = `Continue → ${next.t}`;
@@ -542,16 +652,17 @@
       cta.textContent = "You're all caught up →";
     }
 
-    const strip = document.createElement("div");
-    strip.className = "hero-resume";
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.className = "hero-resume";
+      cta.closest(".hero-cta").after(strip);
+    }
     strip.innerHTML = `
       <div class="hr-line">
         <span class="hr-label">${next ? `Unit ${next.unitNum} · ${next.unitTitle}` : "Lessons Completed"}</span>
         <span class="hr-count"><b>${doneCount}</b> of ${Progress.total()} lessons · <a href="${url('/dashboard.html')}">Dashboard →</a></span>
       </div>
       <div class="progress-track"><div class="progress-fill" data-prog-fill></div></div>`;
-    cta.closest(".hero-cta").after(strip);
-    refreshProgressUI();
   }
 
   /* ---------------------------------------------------- REDUCED MOTION -- */
@@ -679,17 +790,22 @@
   }
 
   /* ---------------------------------------------------- ASSEMBLE -------- */
+  let renderedLessons;
   function refreshProgressUI() {
-    document.querySelectorAll("[data-prog-fill]").forEach((e) => (e.style.width = Progress.pct() + "%"));
-    document.querySelectorAll("[data-prog-text]").forEach((e) => (e.textContent = Progress.pct() + "%"));
+    const progress = Progress.all();
+    const completed = C.allLessons().filter((lesson) => progress[lesson.id]);
+    const key = completed.map((lesson) => lesson.id).join(" ");
+    if (key === renderedLessons) return;
+    renderedLessons = key;
+    const pct = Math.round(completed.length / Math.max(1, Progress.total()) * 100);
+    refreshContinue(progress, completed.length);
+    document.querySelectorAll("[data-prog-fill]").forEach((e) => (e.style.width = pct + "%"));
+    document.querySelectorAll("[data-prog-text]").forEach((e) => (e.textContent = pct + "%"));
     document.querySelectorAll("[data-lesson-link]").forEach((a) => {
-      a.classList.toggle("is-done", Progress.isDone(a.dataset.lessonLink));
+      a.classList.toggle("is-done", !!progress[a.dataset.lessonLink]);
     });
-    document.querySelectorAll("[data-syl-link]").forEach((a) => {
-      a.classList.toggle("is-done", Progress.isDone(a.dataset.sylLink));
-    });
-    refreshSidebar();
-    refreshTopbar();
+    refreshSidebar(progress, completed.length);
+    refreshTopbar(progress, completed.length, pct);
   }
 
   function init() {
@@ -752,7 +868,6 @@
     Progress.onChange(refreshProgressUI);
     refreshProgressUI();
     Theme.apply(document.documentElement.dataset.theme || "light");
-    initContinue();
     initStatTicker();
     initReveal();
   }

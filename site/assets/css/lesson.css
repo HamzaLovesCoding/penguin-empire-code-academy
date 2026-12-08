@@ -166,8 +166,7 @@
   display: flex; align-items: center; gap: var(--s-3); padding: .7em 1em;
   background: linear-gradient(180deg, #1b2228, var(--code-bg-2)); border-bottom: 1px solid var(--code-line);
 }
-.sandbox-head .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #28c840; box-shadow: 0 0 0 0 rgba(40,200,64,.6); animation: livepulse 2.4s var(--ease-out) infinite; }
-@keyframes livepulse { 0%{ box-shadow: 0 0 0 0 rgba(40,200,64,.5);} 70%{ box-shadow: 0 0 0 7px rgba(40,200,64,0);} 100%{ box-shadow: 0 0 0 0 rgba(40,200,64,0);} }
+.sandbox-head .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #28c840; }
 .sandbox-title { font-family: var(--font-display); font-size: .8rem; color: var(--ice-300); letter-spacing: .04em; }
 .sandbox-title b { color: #fff; }
 .sandbox-editor { width: 100%; min-height: 230px; resize: vertical; border: 0; outline: none;
@@ -397,11 +396,12 @@
 /* ---- sticky "On this page" rail (built by site.js on wide screens) ---- */
 .toc-rail { display: none; }
 @media (min-width: 1380px) {
-  .content.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: var(--s-8); }
-  .content.has-rail .content-inner { margin-inline: auto 0; width: 100%; }
-  .content.has-rail .content-inner > .toc { display: none; }
+  :root:not([data-sidebar="collapsed"]) .content.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: var(--s-8); }
+  :root:not([data-sidebar="collapsed"]) .content.has-rail .content-inner { margin-inline: auto 0; width: 100%; }
+  :root:not([data-sidebar="collapsed"]) .content.has-rail .content-inner > .toc { display: none; }
+  :root:not([data-sidebar="collapsed"]) .toc-rail { display: block; }
   .toc-rail {
-    display: block; position: sticky; top: calc(var(--header-h) + var(--s-4)); align-self: start;
+    position: sticky; top: calc(var(--header-h) + var(--s-4)); align-self: start;
     max-height: calc(100vh - var(--header-h) - var(--s-8)); overflow-y: auto;
     padding: var(--s-2) 0 var(--s-2) var(--s-4); border-left: 1.5px solid var(--line);
     scrollbar-width: none;
@@ -569,3 +569,6 @@ table.data td:first-child { color: var(--ink); font-weight: 600; }
 [data-theme="dark"] .feedback.good { color: #8fe3b8; }
 [data-theme="dark"] .feedback.bad  { color: #ffb3ad; }
 [data-theme="dark"] .sandbox-frame { background: #0c0f12; }
+
+.progress-save-status { color: var(--text-muted); font-size: .9rem; margin-top: var(--s-2); }
+.progress-save-status:empty { display: none; }

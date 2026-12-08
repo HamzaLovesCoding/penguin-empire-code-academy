@@ -1,0 +1,11 @@
+project_id = "penguin-empire-code-academy"
+
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = false
+
+[functions.academy]
+verify_jwt = false

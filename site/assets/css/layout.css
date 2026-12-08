@@ -12,9 +12,7 @@
   height: 68px;
   display: flex; align-items: center; gap: var(--s-4);
   padding: 0 var(--s-5) 0 var(--s-4);
-  background: color-mix(in srgb, var(--white) 84%, transparent);
-  -webkit-backdrop-filter: saturate(170%) blur(14px);
-  backdrop-filter: saturate(170%) blur(14px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .brand-lockup { display: flex; align-items: center; gap: var(--s-3); text-decoration: none; }
@@ -128,8 +126,6 @@ body.layout-portal { background: var(--bg); }
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 4px 14px 14px;
   scrollbar-width: thin; scrollbar-color: var(--slate-200) transparent;
-  /* fade the list out under the brand and the progress card */
-  mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
 }
 .sb-scroll::-webkit-scrollbar { width: 6px; }
 .sb-scroll::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 9px; }
@@ -246,17 +242,14 @@ a.is-locked { opacity: .5; }
   position: sticky; top: var(--gap); z-index: 60;
   display: flex; align-items: center; gap: var(--s-3);
   min-height: 70px; padding: 12px 14px 12px 16px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  -webkit-backdrop-filter: saturate(170%) blur(16px);
-  backdrop-filter: saturate(170%) blur(16px);
+  background: var(--surface);
   border-radius: var(--r-xl); box-shadow: var(--shadow-panel);
 }
 /* reading progress, tucked inside the bar's lower edge */
 .topbar::after {
-  content: ""; position: absolute; left: 22px; bottom: 0; height: 3px; border-radius: 3px;
-  width: calc((100% - 44px) * var(--read-progress, 0) / 100);
+  content: ""; position: absolute; inset: auto 22px 0; height: 3px; border-radius: 3px;
   background: linear-gradient(90deg, var(--ice-400), var(--ocean-600));
-  transition: width .12s linear;
+  transform: scaleX(var(--read-progress, 0)); transform-origin: left;
 }
 .tb-spacer { flex: 1; }
 
@@ -352,7 +345,7 @@ a.is-locked { opacity: .5; }
 .content-inner { max-width: var(--content-max); margin-inline: auto; }
 
 /* ============================ MOBILE ===================================== */
-.scrim { position: fixed; inset: 0; background: rgba(12,40,48,.42); opacity: 0; pointer-events: none; transition: opacity var(--t-med); z-index: 95; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.scrim { position: fixed; inset: 0; background: rgba(12,40,48,.42); opacity: 0; pointer-events: none; transition: opacity var(--t-med); z-index: 95; }
 
 @media (max-width: 1180px) {
   .tb-me-t { display: none; }
@@ -414,13 +407,13 @@ a.is-locked { opacity: .5; }
 /* ---- desktop sidebar collapse (data-sidebar on <html>, set by site.js) ---- */
 @media (min-width: 1025px) {
   .layout-portal .menu-toggle { display: inline-flex; }
-  .portal { transition: grid-template-columns var(--t-med) var(--ease-out), column-gap var(--t-med) var(--ease-out); }
-  /* fixed width so the contents don't squash while the track shrinks to 0 */
+  /* Reflow the reading layout once and animate only the sidebar itself. */
   .sidebar {
     width: var(--sidebar-w);
     transition: transform var(--t-med) var(--ease-out), opacity var(--t-med), visibility 0s;
   }
   [data-sidebar="collapsed"] .portal { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }
+  [data-sidebar="collapsed"] .portal-main { width: min(100%, var(--wide-max)); justify-self: center; }
   /* visibility also pulls its links out of the tab order */
   [data-sidebar="collapsed"] .sidebar {
     transform: translateX(calc(-100% - var(--gap))); opacity: 0; visibility: hidden;

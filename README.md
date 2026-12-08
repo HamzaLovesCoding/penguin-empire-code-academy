@@ -53,7 +53,8 @@ The lessons are interactive, not just prose. Everything below is a custom widget
   out-of-range values, which is the single most common rookie wiring mistake.
 - **File tree explorer**, drag-to-order, match-pairs, fill-in-the-blank code, predict-the-output,
   multiple choice, and scored end-of-unit checkpoints.
-- **Progress tracking** in localStorage, so the sidebar and syllabus remember where you were.
+- **Progress tracking** for completed lessons and setup checklists. Accounts sync
+  across devices when Supabase is configured.
 
 Lessons also carry "war story" callouts — `--pitfall`, `--season`, `--verified` — for the
 things that only get learned by losing a match to them.
@@ -102,6 +103,47 @@ in, and [the Pages workflow](.github/workflows/pages.yml) runs it on every push 
 
 ```bash
 node build-pages.mjs /penguin-empire-code-academy
+```
+
+### Username accounts and synced progress
+
+Students can create an account from the dashboard, sign in on another device, and
+sync completed lessons and setup checklists. **Import this browser’s progress**
+copies the original guest records to the signed-in account without overwriting
+items that account has already changed. Each browser can link its guest records
+to one account. Its original guest records remain available when signed out.
+Once accounts are enabled, students sign in to record new progress.
+
+Accounts use a dedicated Supabase project. Enable the Email provider for internal
+password verification and disable public Auth signups and anonymous sign-ins.
+Apply the migration in `supabase/migrations/` and deploy the `academy` Edge Function
+with the settings in `supabase/config.toml`. Configure these function secrets:
+
+| Setting | Value |
+| --- | --- |
+| `ACADEMY_AUTH_SECRET` | A securely generated random secret of at least 32 bytes. Keep a protected backup with the project credentials. Existing account logins depend on its value. |
+| `ACADEMY_ALLOWED_ORIGINS` | Comma-separated exact site origins, with no path or trailing slash. |
+
+The Edge Function uses Supabase’s server-provided `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY`. Set the GitHub repository Actions variable
+`SITE_ACADEMY_URL` to the public `https://PROJECT.supabase.co/functions/v1/academy`
+endpoint for future Pages builds. The browser uses a 30-day Academy session
+that can be revoked by signing out. Use a dedicated site origin or trust all
+sites on the same origin, since browsers share storage across paths.
+
+Accounts use usernames and passwords only. The sign-up form tells students to
+save their passwords because email recovery is unavailable. The server temporarily
+locks a username for 15 minutes after ten failed checks. Pages builds without
+`SITE_ACADEMY_URL` continue to offer guest progress.
+
+For local testing, use the Supabase CLI to start the stack and serve `academy`,
+with `ACADEMY_ALLOWED_ORIGINS` set to `http://localhost:4322` and a separate
+local Auth secret passed in the function environment. Build the root preview and
+serve the output using the same origin allowed by the function:
+
+```bash
+SITE_ACADEMY_URL=http://127.0.0.1:54321/functions/v1/academy node build-pages.mjs
+python3 -m http.server --bind localhost 4322 --directory _site
 ```
 
 ---
@@ -169,7 +211,7 @@ Just write the HTML; `widgets.js` finds and wires it up.
 | `<div class="dspanel">` with `.ds-case` | **Driver Station trainer** — read the three lights, name the fault |
 | `<div class="canid" data-reserved="0,1">` with `.ci-row` | **CAN ID assigner** — checks duplicates, reserved IDs, 0–63 range |
 | `<div class="ftree">` with `.ft-row` | **File tree** — click a file to see what belongs in it |
-| `<ol class="checklist" data-key="...">` | Install checklist whose ticks persist in localStorage |
+| `<ol class="checklist" data-key="...">` | Install checklist with saved progress |
 | `<ul class="order-list">` with `.order-item[data-pos]` | Drag-to-order |
 | `<details class="reveal">` | Hint / reveal-solution accordion |
 | `.callout--why / --verified / --pitfall / --season / --tip / --note` | War-story & syntax sidebars |

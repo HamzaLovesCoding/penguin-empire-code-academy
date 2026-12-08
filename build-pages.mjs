@@ -15,11 +15,24 @@ import { cp, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { join, extname } from "node:path";
 
 const BASE = (process.argv[2] || process.env.SITE_BASE || "").replace(/\/$/, "");
+const accountUrl = process.env.SITE_ACADEMY_URL || "";
+if (accountUrl) {
+  const endpoint = new URL(accountUrl);
+  const local = process.env.GITHUB_ACTIONS !== "true" && endpoint.protocol === "http:" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(endpoint.hostname);
+  if ((!local && endpoint.protocol !== "https:") || endpoint.username || endpoint.password ||
+      endpoint.pathname !== "/functions/v1/academy" || endpoint.search || endpoint.hash) {
+    throw new Error("SITE_ACADEMY_URL must be the academy Edge Function endpoint");
+  }
+}
+const scriptValue = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 const SRC = "site";
 const OUT = "_site";
 
 /* Absolute URLs in markup: href="/x" src="/x" — but not "//host" or "/". */
 const ABS_ATTR = /((?:href|src)=")\/(?!\/)/g;
+const HIGHLIGHT_SCRIPT = '<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"';
+const HIGHLIGHT_SRI = "sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp";
 
 async function walk(dir) {
   const out = [];
@@ -33,10 +46,11 @@ async function walk(dir) {
 
 function rewriteHtml(src) {
   let out = src.replace(ABS_ATTR, `$1${BASE}/`);
+  out = out.replace(HIGHLIGHT_SCRIPT, `${HIGHLIGHT_SCRIPT} integrity="${HIGHLIGHT_SRI}" crossorigin="anonymous"`);
   // Tell site.js where the site is mounted so manifest-driven links resolve.
   out = out.replace(
     /<script([^>]*\bsrc="[^"]*\/assets\/js\/course\.js")/,
-    `<script>window.SITE_BASE=${JSON.stringify(BASE)};</script>\n  <script$1`
+    `<script>window.SITE_BASE=${scriptValue(BASE)};window.SITE_ACADEMY_URL=${scriptValue(accountUrl)};</script>\n  <script$1`
   );
   return out;
 }

@@ -26,6 +26,8 @@ jobs:
       # Project Pages sites are served from /<repo>/, so rebuild site/ into
       # _site/ with that base path baked in. See build-pages.mjs.
       - run: node build-pages.mjs "/${GITHUB_REPOSITORY#*/}"
+        env:
+          SITE_ACADEMY_URL: ${{ vars.SITE_ACADEMY_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

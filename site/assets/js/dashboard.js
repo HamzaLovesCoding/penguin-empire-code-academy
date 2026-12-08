@@ -23,8 +23,7 @@
     return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
 
-  function model() {
-    const rec = P.all();
+  function model(rec) {
     const lessons = C.allLessons();
     const ready = lessons.filter((l) => l.ready);
     const done = lessons.filter((l) => rec[l.id]);
@@ -246,13 +245,18 @@
   }
 
   /* ------------------------------------------------------------ render -- */
+  let renderedProgress;
   function render() {
-    const root = document.getElementById("dash-root");
-    if (!root) return;
-    const m = model();
+    const intro = document.getElementById("dash-intro");
+    const grid = document.getElementById("dash-grid");
+    if (!intro || !grid) return;
+    const progress = P.all();
+    const key = JSON.stringify([startOfDay(Date.now()), progress]);
+    if (key === renderedProgress) return;
+    renderedProgress = key;
+    const m = model(progress);
     const first = !m.done.length;
-    root.innerHTML = `
-      <header class="dash-head">
+    intro.innerHTML = `
         <div>
           <h1>${first ? "Welcome aboard" : "Dashboard"}</h1>
           <p>${first ? `${m.lessons.length} lessons stand between you and the competition robot. Here's where they start.`
@@ -262,22 +266,20 @@
           ${m.next ? `<a class="btn btn--primary" href="${url(m.next.href)}">${svg(I.play)} ${first ? "Start lesson 1" : "Continue"}</a>` : ""}
           <a class="btn btn--ghost" href="${url("/syllabus.html")}">${svg(I.map)} Curriculum</a>
         </div>
-      </header>
-      <div class="dash-grid">
+    `;
+    grid.innerHTML = `
         ${statCards(m)}
         ${activity(m)}
         ${upNext(m)}
         ${unitList(m)}
         ${recent(m)}
         ${gauge(m)}
-        ${examCard(m)}
-      </div>`;
+        ${examCard(m)}`;
   }
 
   const start = () => {
     render();
-    // Another tab finishing a lesson should show up here without a reload.
-    window.addEventListener("storage", (e) => { if (e.key === C.meta.storageKey) render(); });
+    P.onChange(render);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

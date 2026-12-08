@@ -5,6 +5,8 @@ node_modules/
 .shots/
 temporary screenshots/
 _site/
+supabase/.branches/
+supabase/.temp/
 *.log
 
 # raw photo originals — the resized derivatives that the site actually uses

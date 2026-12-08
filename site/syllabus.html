@@ -31,56 +31,40 @@
   </main>
 
   <script src="/assets/js/course.js"></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js"></script>
   <script>
     (function () {
       const C = window.COURSE;
-      const P = null; // progress read after site.js loads; we re-sync via data attrs
+      const P = window.Progress;
       const chev = '<svg class="syl-unit-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
       const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
       const root = document.getElementById("syllabus-root");
-      // Progress is read straight from storage here: this script runs before
-      // site.js (deferred) has defined window.Progress. Read-only.
-      let done = {};
-      try { done = JSON.parse(localStorage.getItem(C.meta.storageKey)) || {}; } catch {}
-      const next = C.readyList().find((l) => !done[l.id]);
-      const ring = (pct) => `<svg class="st-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - pct}"/></svg>`;
+      const ring = `<svg class="st-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>`;
       let html = "";
       C.tracks.forEach((tr, ti) => {
         const total = tr.units.reduce((n, u) => n + u.lessons.length, 0);
-        const doneN = tr.units.reduce((n, u) => n + u.lessons.filter((l) => done[l.id]).length, 0);
-        const pct = Math.round((doneN / Math.max(1, total)) * 100);
         html += `<section class="syl-track" id="${tr.id}">
           <div class="syl-track-head ${tr.id}">
             <span class="st-badge">${tr.tag}</span>
             <div><h2>${tr.label}</h2><p>${total} lessons · ${tr.units.length} units</p></div>
-            <div class="st-prog">${ring(pct)}<div><b>${pct}%</b><span>${doneN} of ${total} done</span></div></div>
+            <div class="st-prog">${ring}<div><b>0%</b><span>0 of ${total} done</span></div></div>
           </div>`;
         tr.units.forEach((u, ui) => {
-          const isCurrent = next ? u.lessons.some((l) => l.id === next.id) : false;
-          // Open the unit the student is in; first-timers see Unit J1 open.
-          const open = isCurrent || (!next && ti === 0 && ui === 0);
-          const ready = u.lessons.filter((l) => l.ready);
-          const n = ready.filter((l) => done[l.id]).length;
-          const complete = ready.length > 0 && n === ready.length;
-          const cls = ["syl-unit", complete ? "is-complete" : "", isCurrent ? "is-current" : ""].join(" ").trim();
-          html += `<div class="${cls}" aria-expanded="${open}">
+          html += `<div class="syl-unit" data-syl-unit="${ti}-${ui}" aria-expanded="false">
             <div class="syl-unit-head" role="button" tabindex="0">
-              <span class="syl-unit-num">${complete ? check : u.num}</span>
+              <span class="syl-unit-num"><span>${u.num}</span></span>
               <div class="syl-unit-info"><h3>${u.title}</h3><p>${u.sub}</p></div>
-              <span class="syl-unit-count">${n} / ${u.lessons.length} lessons<span class="syl-mini"><i style="width:${Math.round((n / u.lessons.length) * 100)}%"></i></span></span>
+              <span class="syl-unit-count"><span>0 / ${u.lessons.length} lessons</span><span class="syl-mini"><i style="width:0%"></i></span></span>
               ${chev}
             </div>
             <ul class="syl-lessons">`;
           u.lessons.forEach((l) => {
             const tag = l.ready ? `<span class="sl-tag">${l.dur || "Ready"}</span>` : `<span class="sl-tag">Locked</span>`;
-            const isNext = next && l.id === next.id;
-            const cls = [l.ready ? "" : "is-soon", isNext ? "is-next" : ""].join(" ").trim();
             // Manifest hrefs are real paths; SITE_BASE mounts the site on a sub-path.
             const href = l.ready ? (window.SITE_BASE || "") + l.href : "#";
-            html += `<li><a class="${cls}" href="${href}" data-syl-link="${l.id}">
+            html += `<li><a class="${l.ready ? "" : "is-soon"}" href="${href}" data-syl-link="${l.id}">
               <span class="sl-dot">${check}</span>
-              <span class="sl-title">${l.t}</span>${isNext ? `<span class="sl-next">Up next</span>` : ""}${tag}</a></li>`;
+              <span class="sl-title">${l.t}</span><span class="sl-next" hidden>Up next</span>${tag}</a></li>`;
           });
           html += `</ul></div>`;
         });
@@ -132,14 +116,53 @@
       }
 
       root.innerHTML = html;
+      let openedByStudent = false;
       root.querySelectorAll(".syl-unit-head").forEach((head) => {
-        const toggle = () => { const u = head.closest(".syl-unit"); u.setAttribute("aria-expanded", u.getAttribute("aria-expanded") === "true" ? "false" : "true"); };
+        const toggle = () => {
+          openedByStudent = true;
+          const u = head.closest(".syl-unit");
+          u.setAttribute("aria-expanded", u.getAttribute("aria-expanded") === "true" ? "false" : "true");
+        };
         head.addEventListener("click", toggle);
         head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
       });
-      // sync completed state once Progress exists
-      const sync = () => { if (window.Progress) root.querySelectorAll("[data-syl-link]").forEach((a) => a.classList.toggle("is-done", window.Progress.isDone(a.dataset.sylLink))); };
-      setTimeout(sync, 0); window.addEventListener("load", sync);
+      function sync() {
+        const done = P.all();
+        const next = C.readyList().find((lesson) => !done[lesson.id]);
+        root.querySelectorAll("[data-syl-link]").forEach((link) => {
+          const id = link.dataset.sylLink;
+          link.classList.toggle("is-done", !!done[id]);
+          link.classList.toggle("is-next", next?.id === id);
+          link.querySelector(".sl-next").hidden = next?.id !== id;
+        });
+        C.tracks.forEach((track, ti) => {
+          let trackTotal = 0;
+          let trackDone = 0;
+          track.units.forEach((unit, ui) => {
+            const panel = root.querySelector(`[data-syl-unit="${ti}-${ui}"]`);
+            const ready = unit.lessons.filter((lesson) => lesson.ready);
+            const complete = ready.filter((lesson) => done[lesson.id]).length;
+            const allDone = ready.length > 0 && complete === ready.length;
+            const current = ready.some((lesson) => lesson.id === next?.id);
+            const total = unit.lessons.length;
+            panel.classList.toggle("is-complete", allDone);
+            panel.classList.toggle("is-current", current);
+            panel.querySelector(".syl-unit-num").innerHTML = allDone ? check : unit.num;
+            panel.querySelector(".syl-unit-count > span").textContent = `${complete} / ${total} lessons`;
+            panel.querySelector(".syl-mini i").style.width = `${Math.round(complete / total * 100)}%`;
+            if (!openedByStudent) panel.setAttribute("aria-expanded", String(current || (!next && ti === 0 && ui === 0)));
+            trackTotal += total;
+            trackDone += unit.lessons.filter((lesson) => done[lesson.id]).length;
+          });
+          const pct = Math.round(trackDone / Math.max(1, trackTotal) * 100);
+          const summary = document.getElementById(track.id).querySelector(".st-prog");
+          summary.querySelector(".fg").setAttribute("stroke-dashoffset", 100 - pct);
+          summary.querySelector("b").textContent = `${pct}%`;
+          summary.querySelector("span").textContent = `${trackDone} of ${trackTotal} done`;
+        });
+      }
+      P.onChange(sync);
+      sync();
     })();
   </script>
 </body>

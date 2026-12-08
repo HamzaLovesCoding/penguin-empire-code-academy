@@ -203,3 +203,30 @@ a.drow:hover { background: var(--surface-2); }
 
 /* ============================ DARK MODE ================================== */
 [data-theme="dark"] .act-tip::after { background: var(--surface); }
+
+/* ------------------------------------------------------------ account --- */
+.academy-account[hidden] { display: none; }
+.academy-account h2 { font-family: var(--font-body); font-size: 1.18rem; }
+.academy-account p { color: var(--text-muted); margin-top: var(--s-2); }
+.account-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s-4);
+  max-width: 36rem;
+  margin-top: var(--s-4);
+}
+.account-fields label { display: flex; flex-direction: column; gap: var(--s-1); font-weight: 600; }
+.account-fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  font: inherit;
+}
+.account-fields small { color: var(--text-muted); font-size: .875rem; font-weight: 400; }
+.account-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
+.account-actions button { min-height: 44px; }
+.account-actions button[hidden], #academy-account-status:empty { display: none; }
