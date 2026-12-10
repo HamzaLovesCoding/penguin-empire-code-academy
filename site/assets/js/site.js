@@ -367,7 +367,7 @@
         <label class="tb-search-field">
           ${svg(I.search)}
           <span class="visually-hidden">Search lessons</span>
-          <input type="search" placeholder="Search lessons, units, reference…" autocomplete="off" spellcheck="false"
+          <input type="search" placeholder="Search lessons" autocomplete="off" spellcheck="false"
                  role="combobox" aria-expanded="false" aria-controls="tb-results" aria-autocomplete="list">
           <kbd class="tb-kbd">${isMac ? "⌘" : "Ctrl"} K</kbd>
         </label>

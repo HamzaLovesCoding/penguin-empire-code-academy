@@ -326,3 +326,17 @@ mark { background: linear-gradient(120deg, transparent 0, var(--ice-200) 0); col
 /* ------------------------------------------------------ Dark-mode fixes --- */
 [data-theme="dark"] .btn--ghost { border-color: var(--ocean-500); }
 [data-theme="dark"] .btn--ghost:hover { border-color: var(--ocean-400); }
+
+/* ------------------------------------------- Tokens for the newer pages --- */
+/* The home page, dashboard and curriculum use these on top of the base set. */
+:root {
+  --ink-on-ocean: #191919;   /* text on Ocean Blue: 6.7:1, white is 2.5:1 */
+  --ocean-hover:  #33c3e3;
+  --good-ink: #157a52; --bad-ink: #b3352e; --warn-ink: #8a560f;
+  --hover: rgba(25, 25, 25, .05);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme="dark"] {
+  --good-ink: #6fd8a8; --bad-ink: #ff9a92; --warn-ink: #edb766;
+  --hover: rgba(232, 238, 241, .05);
+}

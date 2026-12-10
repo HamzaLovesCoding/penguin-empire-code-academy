@@ -317,71 +317,112 @@
 }
 
 /* ============================ SYLLABUS PAGE =========================== */
-/* The .page-head banner itself lives in layout.css with the portal shell. */
-.syllabus { max-width: 980px; margin: var(--s-8) auto var(--s-6); padding-inline: var(--s-7); }
-.syl-track { margin-bottom: var(--s-9); scroll-margin-top: calc(var(--header-h) + 16px); }
-.syl-track-head { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
-.syl-track-head .st-badge { font-family: var(--font-body); font-weight: 700; font-size: .8rem; letter-spacing: .04em; color: #fff; padding: .55em 1em; border-radius: var(--r-pill); flex: none; }
-.syl-track-head.java .st-badge { background: var(--ink-800); }
-.syl-track-head.frc .st-badge { background: var(--ocean-700); }
-.syl-track-head.ref .st-badge { background: var(--slate-600); }
-.syl-track-head h2 { font-size: 1.55rem; }
-.syl-track-head p { color: var(--text-muted); font-size: .92rem; }
-.syl-track-head > div:not(.st-prog) { flex: 1; min-width: 0; }
-.st-prog { display: flex; align-items: center; gap: var(--s-3); flex: none; }
-.st-prog b { font-family: var(--font-accent); font-size: 1.35rem; color: var(--ink); line-height: 1; }
-.st-prog span { display: block; font-size: .74rem; color: var(--text-muted); }
-.st-ring { width: 48px; height: 48px; transform: rotate(-90deg); }
-.st-ring circle { fill: none; stroke-width: 5; }
-.st-ring .bg { stroke: var(--slate-100); }
-.st-ring .fg { stroke: var(--ocean-600); stroke-linecap: round; }
+/* The curriculum follows the home page's look inside the portal's white
+   panel, so its header drops the ocean banner the exam and reference pages
+   keep: the ocean mark, a quiet kicker, the title, one paragraph. */
+[data-page="syllabus"] .page-head {
+  margin: 0; padding: 56px 0 40px; border-radius: 0; background: none; color: inherit;
+  border-bottom: 1px solid var(--line);
+}
+[data-page="syllabus"] .page-head::before, [data-page="syllabus"] .page-head::after { display: none; }
+[data-page="syllabus"] .page-head .container { max-width: 1040px; padding-inline: 24px; }
+[data-page="syllabus"] .page-head .container::before {
+  content: ""; display: block; width: 32px; height: 4px; margin-bottom: 20px;
+  border-radius: 2px; background: var(--ocean);
+}
+[data-page="syllabus"] .page-head h1 { color: var(--ink); margin-bottom: 16px; }
+[data-page="syllabus"] .page-head p { color: var(--text-soft); font-size: 1.125rem; line-height: 1.6; max-width: 62ch; }
+[data-page="syllabus"] .page-head p b { color: var(--ink); font-weight: 600; }
+[data-page="syllabus"] .page-head .badge {
+  min-height: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font-family: var(--font-body); font-size: .9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--accent);
+}
+[data-page="syllabus"] .page-head .badge--dot::before { display: none; }
+/* Aldrich has one weight; the base 700 is a faux bold */
+[data-page="syllabus"] :is(h1, h2, h3) { font-weight: 400; }
 
-.syl-unit { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); margin-bottom: var(--s-3); overflow: hidden; transition: border-color var(--t-med), box-shadow var(--t-med); }
-.syl-unit:hover { border-color: var(--line-strong); }
-.syl-unit[aria-expanded="true"] { box-shadow: var(--shadow-panel); }
-.syl-unit-head { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5); cursor: pointer; user-select: none; transition: background var(--t-fast); }
+/* Same 1040px measure as the head, so the two left edges line up. */
+.syllabus { max-width: 1040px; margin: 48px auto 64px; padding-inline: 24px; }
+.syl-track { margin-bottom: 56px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.syl-track-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.syl-track-head .st-badge {
+  flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px;
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font-family: var(--font-body); font-size: .8125rem; font-weight: 600; color: var(--text-soft);
+}
+.syl-track-head h2 { font-size: 1.5rem; }
+.syl-track-head p { margin-top: 2px; color: var(--text-muted); font-size: .9375rem; }
+.syl-track-head > div:not(.st-prog) { flex: 1; min-width: 0; }
+.st-prog { display: flex; align-items: center; gap: 12px; flex: none; }
+.st-prog b { font-family: var(--font-accent); font-weight: 400; font-size: 1.375rem; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.st-prog span { display: block; margin-top: 2px; font-size: .8125rem; color: var(--text-muted); }
+.st-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
+.st-ring circle { fill: none; stroke-width: 4; }
+.st-ring .bg { stroke: var(--line); }
+.st-ring .fg { stroke: var(--ocean); stroke-linecap: round; }
+
+.syl-unit { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; transition: border-color 150ms var(--ease); }
+.syl-unit:hover, .syl-unit[aria-expanded="true"] { border-color: var(--line-strong); }
+.syl-unit-head { display: flex; align-items: center; gap: 16px; padding: 16px 20px; cursor: pointer; user-select: none; transition: background-color 150ms var(--ease); }
 .syl-unit-head:hover { background: var(--surface-2); }
-.syl-unit-num { font-family: var(--font-accent); font-size: 1rem; color: var(--accent-strong); width: 48px; height: 48px; border-radius: 14px; background: var(--ice-100); display: grid; place-items: center; flex: none; }
-.syl-unit-num svg { width: 22px; height: 22px; stroke: currentColor; }
-.syl-unit.is-complete .syl-unit-num { background: var(--good-bg); color: var(--good); }
-.syl-unit.is-current .syl-unit-num { background: var(--grad-ocean); color: #fff; }
+.syl-unit-num {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 8px;
+  font-family: var(--font-accent); font-size: .875rem; color: var(--text-soft);
+}
+.syl-unit-num svg { width: 18px; height: 18px; stroke: currentColor; }
+.syl-unit.is-complete .syl-unit-num { border-color: transparent; background: var(--good-bg); color: var(--good-ink); }
+.syl-unit.is-current .syl-unit-num { border-color: transparent; background: var(--ocean); color: var(--ink-on-ocean); }
 .syl-unit-info { flex: 1; min-width: 0; }
-.syl-unit-info h3 { font-size: 1.12rem; }
-.syl-unit-info p { font-size: .9rem; color: var(--text-muted); line-height: 1.45; margin-top: 2px; }
-.syl-unit-count { font-size: .8rem; font-weight: 600; color: var(--text-muted); display: grid; gap: 6px; justify-items: end; flex: none; font-variant-numeric: tabular-nums; }
-.syl-mini { width: 84px; height: 6px; border-radius: 6px; background: var(--slate-100); overflow: hidden; }
-.syl-mini i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--ice-400), var(--ocean-600)); }
+.syl-unit-info h3 { font-size: 1.125rem; }
+.syl-unit-info p { font-size: .9375rem; color: var(--text-muted); line-height: 1.45; margin-top: 2px; }
+.syl-unit-count { flex: none; display: grid; gap: 8px; justify-items: end; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.syl-mini { width: 80px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.syl-mini i { display: block; height: 100%; border-radius: 2px; background: var(--ocean); }
 .syl-unit.is-complete .syl-mini i { background: var(--good); }
-.syl-unit-chev { width: 20px; height: 20px; stroke: var(--slate-400); transition: transform var(--t-med) var(--ease-spring); transform: rotate(90deg); flex: none; }
-.syl-unit[aria-expanded="false"] .syl-unit-chev { transform: rotate(0deg); }
+.syl-unit-chev { width: 18px; height: 18px; flex: none; stroke: var(--text-muted); stroke-width: 1.75; transform: rotate(90deg); transition: transform 180ms var(--ease); }
+.syl-unit[aria-expanded="false"] .syl-unit-chev { transform: none; }
 .syl-unit[aria-expanded="false"] .syl-lessons { display: none; }
-.syl-lessons { list-style: none; padding: 0 var(--s-5) var(--s-3) calc(var(--s-5) + 48px + var(--s-4)); }
-.syl-lessons li a { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-2); margin-inline: calc(-1 * var(--s-2)); border-radius: var(--r-sm); border-top: 1px solid var(--line); color: var(--text); transition: background var(--t-fast), color var(--t-fast); }
+/* lessons start under the unit title, past the 40px number and its gap */
+.syl-lessons { list-style: none; padding: 0 20px 12px 76px; }
+.syl-lessons li a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 8px; margin-inline: -8px;
+  border-top: 1px solid var(--line); border-radius: 8px; color: var(--text);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
 .syl-lessons li:first-child a { border-top-color: transparent; }
-.syl-lessons li a:hover { color: var(--accent-strong); background: var(--surface-2); border-top-color: transparent; }
+.syl-lessons li a:hover { color: var(--ink); background: var(--surface-2); border-top-color: transparent; }
 .syl-lessons li:hover + li a { border-top-color: transparent; }
-.syl-lessons .sl-dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--slate-300); display: grid; place-items: center; flex: none; background: var(--white); }
+.syl-lessons .sl-dot { width: 20px; height: 20px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line-strong); }
 .syl-lessons .sl-dot svg { width: 12px; height: 12px; stroke: #fff; opacity: 0; }
 .syl-lessons a.is-done .sl-dot { background: var(--good); border-color: var(--good); }
 .syl-lessons a.is-done .sl-dot svg { opacity: 1; }
-.syl-lessons a.is-next .sl-dot { border-color: var(--ocean-600); box-shadow: 0 0 0 4px var(--ice-100); }
+.syl-lessons a.is-next .sl-dot { border: 2px solid var(--ocean); }
 .syl-lessons .sl-title { flex: 1; min-width: 0; }
-.syl-lessons .sl-next { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--ocean-700); padding: .25em .65em; border-radius: var(--r-pill); }
-.syl-lessons .sl-tag { font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); flex: none; }
+.syl-lessons .sl-next { flex: none; padding: 2px 8px; border-radius: 6px; font-size: .8125rem; font-weight: 600; background: var(--ocean); color: var(--ink-on-ocean); }
+.syl-lessons .sl-tag { flex: none; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); }
 .syl-lessons a.is-soon { opacity: .55; pointer-events: none; }
-.syl-lessons a.is-soon .sl-tag { color: var(--warn); }
+.syl-lessons a.is-soon .sl-tag { color: var(--warn-ink); }
 
 @media (max-width: 720px) {
-  .syllabus { padding-inline: var(--s-4); margin-top: var(--s-6); }
+  .syllabus { padding-inline: 20px; margin-top: 32px; }
   .syl-track-head { flex-wrap: wrap; }
   .st-prog { order: 3; width: 100%; }
-  .syl-unit-head { padding: var(--s-4); gap: var(--s-3); }
-  .syl-unit-num { width: 40px; height: 40px; font-size: .9rem; }
+  .syl-unit-head { padding: 16px; gap: 12px; }
+  .syl-unit-num { width: 36px; height: 36px; font-size: .8125rem; }
   .syl-unit-count .syl-mini { display: none; }
-  .syl-lessons { padding: 0 var(--s-4) var(--s-3); }
+  .syl-lessons { padding: 0 16px 12px; }
 }
-
-
-/* ============================ DARK MODE ================================== */
-/* The ink "Phase 1" pill would otherwise melt into the dark canvas. */
-[data-theme="dark"] .syl-track-head .st-badge { box-shadow: inset 0 0 0 1px var(--line-strong); }
+@media (max-width: 720px) {
+  [data-page="syllabus"] .page-head { padding: 36px 0 28px; }
+}
+@media (max-width: 560px) {
+  .syllabus { padding-inline: 16px; }
+  /* At phone width the badge and the count steal the title's width, so they get their own lines */
+  .syl-track-head > div:not(.st-prog) { flex-basis: 100%; }
+  .syl-unit-head { flex-wrap: wrap; row-gap: 8px; }
+  .syl-unit-count { order: 3; flex-basis: 100%; justify-items: start; padding-left: 48px; }
+  /* the Up next chip already marks this row; its minutes would squeeze the title to three lines */
+  .syl-lessons a.is-next .sl-tag { display: none; }
+  [data-page="syllabus"] .page-head .container { padding-inline: 16px; }
+}

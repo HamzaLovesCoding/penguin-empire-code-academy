@@ -74,7 +74,9 @@
 /* ============================ CALLOUTS =================================== */
 .callout {
   --c: var(--ocean-600); --c-bg: var(--ice-50);
-  display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-4);
+  /* minmax(0, …): a code block inside a callout would otherwise widen the
+     column to its longest line and push the page sideways */
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-4);
   padding: var(--s-5) var(--s-6) var(--s-5) var(--s-5); margin: var(--s-6) 0;
   background: var(--c-bg); border: 1px solid color-mix(in srgb, var(--c) 18%, transparent);
   border-radius: var(--r-lg);
@@ -82,7 +84,7 @@
 .callout .c-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--c); display: grid; place-items: center; flex: none; grid-row: span 1; box-shadow: 0 6px 14px -8px var(--c); }
 .callout .c-icon svg { width: 18px; height: 18px; stroke: #fff; }
 .callout .c-title { font-family: var(--font-body); font-weight: 700; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); align-self: center; }
-.callout .c-body { grid-column: 1 / -1; }
+.callout .c-body { grid-column: 1 / -1; min-width: 0; }
 .callout .c-body > * + * { margin-top: var(--s-3); }
 .callout .c-body p { max-width: none; }
 @media (min-width: 640px) { .callout .c-body { grid-column: 2 / -1; } }
@@ -238,6 +240,8 @@
 }
 .option:hover { border-color: var(--ocean-400); background: var(--ice-50); }
 .option input { position: absolute; opacity: 0; }
+/* the radio itself is hidden, so the label carries the keyboard focus ring */
+.option:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
 .option .opt-mark { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--slate-300); flex: none; display: grid; place-items: center; margin-top: 1px; transition: all var(--t-fast); }
 .option .opt-mark svg { width: 12px; height: 12px; opacity: 0; }
 .option .opt-text { line-height: 1.45; }
@@ -569,3 +573,7 @@ table.data td:first-child { color: var(--ink); font-weight: 600; }
 [data-theme="dark"] .feedback.good { color: #8fe3b8; }
 [data-theme="dark"] .feedback.bad  { color: #ffb3ad; }
 [data-theme="dark"] .sandbox-frame { background: #0c0f12; }
+
+/* Headings inside widget heads sit in .prose, which would otherwise give
+   them a section's top margin and push them off the head's centre line. */
+.prose :is(.challenge-head, .exercise-head, .checkpoint-head) :is(h3, h4) { margin-top: 0; }
