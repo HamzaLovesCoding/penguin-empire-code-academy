@@ -478,6 +478,57 @@ a.is-locked { opacity: .5; }
 [data-theme="dark"] .theme-toggle .ic-sun { display: block; }
 [data-theme="dark"] .theme-toggle .ic-moon { display: none; }
 
+/* ============================ ACCOUNT ===================================== */
+/* account.js fills [data-account] when the build has accounts configured. */
+.account { display: flex; align-items: center; }
+.account:empty { display: none; }
+.account--topbar { margin-left: var(--s-1); }
+.account-menu { position: relative; }
+.account-avatar {
+  list-style: none; cursor: pointer;
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--grad-ocean); color: #fff; font-weight: 700;
+}
+.account-avatar::-webkit-details-marker { display: none; }
+.account-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.account-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; width: 250px;
+  display: grid; gap: var(--s-2); padding: var(--s-4);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+}
+.account-name { font-size: .9rem; color: var(--text-soft); overflow-wrap: anywhere; }
+.account-name b { color: var(--ink); }
+.account-status { font-size: .8rem; color: var(--text-muted); }
+.account-status[data-state="offline"] { color: var(--warn); }
+.account-pop .btn { justify-self: start; margin-top: var(--s-1); }
+
+.account-dialog {
+  width: min(100% - 32px, 400px); margin: auto; padding: 0; border: 0; color: var(--text);
+  background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-xl);
+}
+.account-dialog::backdrop { background: rgba(12,40,48,.42); }
+.account-form { position: relative; display: grid; gap: var(--s-4); padding: var(--s-7) var(--s-6) var(--s-6); }
+.account-form h2 { font-size: 1.35rem; }
+.account-lede { margin-top: calc(-1 * var(--s-2)); font-size: .9rem; color: var(--text-muted); }
+.account-hint { font-size: .85rem; color: var(--text-muted); }
+.account-form label { display: grid; gap: var(--s-1); font-size: .9rem; font-weight: 600; color: var(--ink); }
+.account-form input {
+  min-height: 44px; padding: 0 var(--s-3); font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+}
+.account-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.account-error { font-size: .9rem; color: var(--bad); }
+.account-error:empty { display: none; }
+.account-submit { width: 100%; justify-content: center; }
+.account-switch { font-size: .9rem; color: var(--text-muted); text-align: center; }
+.link-button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--link); cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+.account-close {
+  position: absolute; top: var(--s-3); right: var(--s-3); width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.account-close:hover { background: var(--surface-2); color: var(--ink); }
+
 /* ---- desktop sidebar collapse (data-sidebar on <html>, set by site.js) ---- */
 @media (min-width: 1025px) {
   .layout-portal .menu-toggle { display: inline-flex; }

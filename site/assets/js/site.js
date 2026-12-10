@@ -95,109 +95,90 @@
   wideMQ.addEventListener("change", syncMenuToggle);
 
   /* ---------------------------------------------------- progress store -- */
+  // The storage keys and their shapes ({lessonId: completedAt}, and a list of
+  // ticked step indexes per checklist) are a contract with every student's
+  // browser. Changing either wipes their progress.
+  //
+  // localStorage is the source of truth for the page whether or not the
+  // student is signed in, so progress is instant and works offline. When the
+  // build has accounts, account.js mirrors it to the student's account.
   const KEY = C.meta.storageKey;
   const CHECKLIST = "pe2551.checklist.";
-  const endpoint = window.SITE_ACADEMY_URL;
-  const sessionKey = `pe2551.account:${BASE}:${endpoint}`;
-  const read = (key, fallback) => {
+  const readJSON = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
   };
-  const write = (key, value) => {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(value));
+  const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const lessons = () => readJSON(KEY, {});
+  const steps = (key) => { const s = readJSON(CHECKLIST + key, []); return Array.isArray(s) ? s : []; };
+  const checklistKeys = () => {
+    try { return Object.keys(localStorage).filter((k) => k.startsWith(CHECKLIST)).map((k) => k.slice(CHECKLIST.length)); }
+    catch { return []; }
   };
-  const session = () => endpoint ? read(sessionKey, null) : null;
-  const guestLessons = () => read(KEY, {});
-  const guestChecklist = (key) => {
-    const steps = read(CHECKLIST + key, []);
-    return Array.isArray(steps) ? steps : [];
-  };
-  const checkId = (key, step) => `check:${key}:${step}`;
-  let accounts;
-
-  function legacyProgress() {
-    const lessons = guestLessons();
-    const items = Object.create(null);
-    for (const { id } of C.allLessons()) {
-      const at = lessons[id];
-      if (at) items[id] = Number.isSafeInteger(at) && at > 0 && at <= Date.now() ? at : 0;
-    }
-    try {
-      for (const storageKey of Object.keys(localStorage)) {
-        if (!storageKey.startsWith(CHECKLIST)) continue;
-        const key = storageKey.slice(CHECKLIST.length);
-        if (!/^[a-z0-9_.-]{1,60}$/.test(key)) continue;
-        for (const step of guestChecklist(key)) {
-          if (Number.isInteger(step) && step >= 0 && step <= 99) items[checkId(key, step)] = 0;
-        }
-      }
-    } catch {}
-    return items;
-  }
+  // Account sync names each item: a lesson ID, or "check:<checklist key>:<step>".
+  const STEP_ITEM = /^check:(.+):(\d+)$/;
 
   const Progress = {
-    all() { return session() ? accounts?.lessons() || {} : { ...guestLessons() }; },
-    isDone(id) { return session() ? accounts?.completed(id) ?? false : !!guestLessons()[id]; },
-    signInUrl() { return endpoint && !session() ? url("/dashboard.html#academy-account") : null; },
-    async set(id, done) {
-      const active = session();
-      if (active) {
-        const api = accounts || await accountReady;
-        return api.save(active, id, done);
-      }
-      if (endpoint) throw new Error("Sign in to save progress.");
-      const lessons = { ...guestLessons() };
-      if (done) lessons[id] = Date.now();
-      else delete lessons[id];
-      write(KEY, lessons);
-      this._emit();
-      return done;
+    all() { return { ...lessons() }; },
+    isDone(id) { return !!lessons()[id]; },
+    set(id, done) {
+      const o = lessons();
+      if (done) o[id] = Date.now(); else delete o[id];
+      writeJSON(KEY, o);
+      this._emit({ id, completedAt: done ? o[id] : null });
     },
-    toggle(id) { return this.set(id, !this.isDone(id)); },
-    checklistDone(key, step) {
-      return session() ? accounts?.completed(checkId(key, step)) ?? false : guestChecklist(key).includes(step);
+    toggle(id) { this.set(id, !this.isDone(id)); return this.isDone(id); },
+    checklistDone(key, step) { return steps(key).includes(step); },
+    setChecklistStep(key, step, done) {
+      const s = steps(key).filter((n) => n !== step);
+      if (done) s.push(step);
+      writeJSON(CHECKLIST + key, s);
+      this._emit({ id: `check:${key}:${step}`, completedAt: done ? Date.now() : null });
     },
-    async toggleChecklist(key, step) {
-      const done = !this.checklistDone(key, step);
-      const active = session();
-      if (active) {
-        const api = accounts || await accountReady;
-        return api.save(active, checkId(key, step), done);
-      }
-      if (endpoint) throw new Error("Sign in to save progress.");
-      const steps = guestChecklist(key).filter((value) => value !== step);
-      if (done) steps.push(step);
-      write(CHECKLIST + key, steps);
-      this._emit();
-      return done;
-    },
-    doneCount() { const o = this.all(); return C.allLessons().filter((l) => o[l.id]).length; },
+    doneCount() { const o = lessons(); return C.allLessons().filter((l) => o[l.id]).length; },
     total() { return C.allLessons().length; },
     pct() { return Math.round((this.doneCount() / Math.max(1, this.total())) * 100); },
+
+    // Everything completed in this browser as {item: completedAt}. Checklists
+    // never recorded when a step was ticked, so their steps report 0.
+    items() {
+      const out = {};
+      const o = lessons();
+      C.allLessons().forEach((l) => { if (o[l.id]) out[l.id] = Number(o[l.id]) || 0; });
+      checklistKeys().forEach((key) => steps(key).forEach((n) => {
+        if (Number.isInteger(n) && n >= 0 && n < 100) out[`check:${key}:${n}`] = 0;
+      }));
+      return out;
+    },
+    // Overwrite everything with `items` (the shape items() returns). Used when
+    // the student's account holds the newer copy, and to clear on sign-out.
+    replaceItems(items) {
+      const ls = {}, lists = {};
+      for (const [id, at] of Object.entries(items)) {
+        const m = STEP_ITEM.exec(id);
+        if (m) (lists[m[1]] ||= []).push(Number(m[2]));
+        else ls[id] = at || Date.now();
+      }
+      writeJSON(KEY, ls);
+      checklistKeys().forEach((key) => { if (!lists[key]) try { localStorage.removeItem(CHECKLIST + key); } catch {} });
+      Object.entries(lists).forEach(([key, s]) => writeJSON(CHECKLIST + key, s));
+      this._emit();
+    },
+
     _subs: [],
     onChange(fn) { this._subs.push(fn); },
-    _emit() { this._subs.forEach((fn) => fn()); },
+    // `change` is passed only for an edit the student made on this page, so
+    // account sync knows what to upload. Renderers can ignore it.
+    _emit(change) { this._subs.forEach((fn) => fn(change)); },
   };
   window.Progress = Progress;
+  // Another tab, or account sync in another tab, changed progress.
   window.addEventListener("storage", ({ key }) => {
     if (key === null || key === KEY || key?.startsWith(CHECKLIST)) Progress._emit();
   });
-  const accountReady = endpoint ? import(url("/assets/js/accounts.js"))
-    .then(({ initAccounts }) => {
-      accounts = initAccounts({
-        endpoint, sessionKey, session, read, write, legacyProgress, legacyKey: KEY,
-        onChange: () => Progress._emit(),
-      });
-      return accounts;
-    })
-    .catch(() => {
-      const panel = document.getElementById("academy-account");
-      if (panel) {
-        panel.hidden = false;
-        panel.textContent = "Accounts could not load. Reload to try again.";
-      }
-      return { save() { throw new Error("Accounts could not load. Reload to try again."); } };
-    }) : null;
+
+  // Builds without Supabase settings stay guest-only and never load account.js.
+  const ACCOUNTS = window.SITE_SUPABASE || null;
+  const accountSlot = (cls) => ACCOUNTS ? `<span class="account ${cls}" data-account></span>` : "";
 
   // First ready lesson the student hasn't finished, or null when they're done.
   const nextLesson = (progress = Progress.all()) => C.readyList().find((l) => !progress[l.id]) || null;
@@ -243,6 +224,7 @@
         </nav>
         <div class="header-actions">
           ${themeButton()}
+          ${accountSlot("account--header")}
           ${cta}
           <button class="hdr-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">${svg(I.menu)}</button>
         </div>
@@ -404,7 +386,8 @@
           <img src="${url('/assets/img/logo-2551.png')}" alt="" width="30" height="30">
         </span>
         <span class="tb-me-t"><b data-rank></b><span data-me-count></span></span>
-      </a>`;
+      </a>
+      ${accountSlot("account--topbar")}`;
 
     const toggle = bar.querySelector(".menu-toggle");
     toggle.addEventListener("click", () => {
@@ -852,6 +835,12 @@
 
     Progress.onChange(refreshProgressUI);
     refreshProgressUI();
+    if (ACCOUNTS) {
+      import(url("/assets/js/account.js"))
+        .then((m) => m.start({ ...ACCOUNTS, progress: Progress, slots: document.querySelectorAll("[data-account]") }))
+        // Without accounts the site still works as a guest; just drop the slot.
+        .catch(() => document.querySelectorAll("[data-account]").forEach((el) => el.remove()));
+    }
     Theme.apply(document.documentElement.dataset.theme || "light");
     initReveal();
   }

@@ -27,7 +27,8 @@ jobs:
       # _site/ with that base path baked in. See build-pages.mjs.
       - run: node build-pages.mjs "/${GITHUB_REPOSITORY#*/}"
         env:
-          SITE_ACADEMY_URL: ${{ vars.SITE_ACADEMY_URL }}
+          SITE_SUPABASE_URL: ${{ vars.SITE_SUPABASE_URL }}
+          SITE_SUPABASE_ANON_KEY: ${{ vars.SITE_SUPABASE_ANON_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -15,16 +15,15 @@ import { cp, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { join, extname } from "node:path";
 
 const BASE = (process.argv[2] || process.env.SITE_BASE || "").replace(/\/$/, "");
-const accountUrl = process.env.SITE_ACADEMY_URL || "";
-if (accountUrl) {
-  const endpoint = new URL(accountUrl);
-  const local = process.env.GITHUB_ACTIONS !== "true" && endpoint.protocol === "http:" &&
-    ["localhost", "127.0.0.1", "[::1]"].includes(endpoint.hostname);
-  if ((!local && endpoint.protocol !== "https:") || endpoint.username || endpoint.password ||
-      endpoint.pathname !== "/functions/v1/academy" || endpoint.search || endpoint.hash) {
-    throw new Error("SITE_ACADEMY_URL must be the academy Edge Function endpoint");
-  }
+// Accounts are optional. With both set, the site offers sign-in and syncs
+// progress; without them it stays guest-only. The anon key is public by design:
+// the progress table's row-level security is what protects student data.
+const supabaseUrl = process.env.SITE_SUPABASE_URL || "";
+const supabaseKey = process.env.SITE_SUPABASE_ANON_KEY || "";
+if (!!supabaseUrl !== !!supabaseKey) {
+  throw new Error("Set both SITE_SUPABASE_URL and SITE_SUPABASE_ANON_KEY, or neither");
 }
+const accounts = supabaseUrl ? { url: new URL(supabaseUrl).origin, anonKey: supabaseKey } : null;
 const scriptValue = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 const SRC = "site";
 const OUT = "_site";
@@ -50,7 +49,7 @@ function rewriteHtml(src) {
   // Tell site.js where the site is mounted so manifest-driven links resolve.
   out = out.replace(
     /<script([^>]*\bsrc="[^"]*\/assets\/js\/course\.js")/,
-    `<script>window.SITE_BASE=${scriptValue(BASE)};window.SITE_ACADEMY_URL=${scriptValue(accountUrl)};</script>\n  <script$1`
+    `<script>window.SITE_BASE=${scriptValue(BASE)};window.SITE_SUPABASE=${scriptValue(accounts)};</script>\n  <script$1`
   );
   return out;
 }

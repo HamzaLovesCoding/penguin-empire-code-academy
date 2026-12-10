@@ -19,42 +19,6 @@
   <main id="main">
     <!-- dashboard.js renders here from the manifest + saved progress. -->
     <div class="dash" id="dash-root">
-      <header class="dash-head" id="dash-intro"></header>
-      <section class="dcard academy-account" id="academy-account" aria-labelledby="academy-account-title" tabindex="-1" hidden>
-        <h2 id="academy-account-title">Academy account</h2>
-        <form method="post" aria-describedby="academy-account-status">
-          <p>Sign in to sync lessons and checklist progress across devices.</p>
-          <div class="account-fields">
-            <label for="academy-username">
-              Username
-              <input id="academy-username" name="username" autocomplete="username" autocapitalize="none"
-                     spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,23}" required
-                     aria-describedby="academy-username-hint" />
-              <small id="academy-username-hint" data-username-hint hidden>3–24 letters, numbers, underscores, or hyphens. Start with a letter or number.</small>
-            </label>
-            <label for="academy-password">
-              Password
-              <input id="academy-password" name="password" type="password" autocomplete="current-password" maxlength="128"
-                     aria-describedby="academy-password-hint" required />
-              <small id="academy-password-hint" data-password-hint hidden>Use at least 5 characters. Save your password because email recovery is unavailable.</small>
-            </label>
-          </div>
-          <div class="account-actions">
-            <button class="btn btn--primary" type="submit">Sign in</button>
-            <button class="btn btn--ghost" type="button" data-switch-mode>Create an account</button>
-          </div>
-        </form>
-        <div data-signed-in hidden>
-          <p>Signed in as <strong data-account-username></strong>.</p>
-          <div class="account-actions">
-            <button class="btn btn--primary" type="button" data-import hidden>Import this browser’s progress</button>
-            <button class="btn btn--primary" type="button" data-reload-progress hidden>Retry sync</button>
-            <button class="btn btn--ghost" type="button" data-signout>Sign out</button>
-          </div>
-        </div>
-        <p role="status" aria-live="polite" id="academy-account-status" data-account-status></p>
-      </section>
-      <div class="dash-grid" id="dash-grid"></div>
       <noscript>
         <div class="dash-head"><div><h1>Dashboard</h1>
           <p>The dashboard needs JavaScript to read your saved progress. The <a href="/syllabus.html">full curriculum</a> works without it.</p></div></div>

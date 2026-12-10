@@ -23,7 +23,8 @@
     return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
 
-  function model(rec) {
+  function model() {
+    const rec = P.all();
     const lessons = C.allLessons();
     const ready = lessons.filter((l) => l.ready);
     const done = lessons.filter((l) => rec[l.id]);
@@ -245,18 +246,13 @@
   }
 
   /* ------------------------------------------------------------ render -- */
-  let renderedProgress;
   function render() {
-    const intro = document.getElementById("dash-intro");
-    const grid = document.getElementById("dash-grid");
-    if (!intro || !grid) return;
-    const progress = P.all();
-    const key = JSON.stringify([startOfDay(Date.now()), progress]);
-    if (key === renderedProgress) return;
-    renderedProgress = key;
-    const m = model(progress);
+    const root = document.getElementById("dash-root");
+    if (!root) return;
+    const m = model();
     const first = !m.done.length;
-    intro.innerHTML = `
+    root.innerHTML = `
+      <header class="dash-head">
         <div>
           <h1>${first ? "Welcome aboard" : "Dashboard"}</h1>
           <p>${first ? `${m.lessons.length} lessons stand between you and the competition robot. Here's where they start.`
@@ -266,19 +262,22 @@
           ${m.next ? `<a class="btn btn--primary" href="${url(m.next.href)}">${svg(I.play)} ${first ? "Start lesson 1" : "Continue"}</a>` : ""}
           <a class="btn btn--ghost" href="${url("/syllabus.html")}">${svg(I.map)} Curriculum</a>
         </div>
-    `;
-    grid.innerHTML = `
+      </header>
+      <div class="dash-grid">
         ${statCards(m)}
         ${activity(m)}
         ${upNext(m)}
         ${unitList(m)}
         ${recent(m)}
         ${gauge(m)}
-        ${examCard(m)}`;
+        ${examCard(m)}
+      </div>`;
   }
 
   const start = () => {
     render();
+    // Another tab or a device synced through the student's account can change
+    // progress after load; show it without a reload.
     P.onChange(render);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

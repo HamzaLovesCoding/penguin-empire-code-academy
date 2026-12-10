@@ -419,7 +419,6 @@
       const key = list.dataset.key || document.body.dataset.lesson || "x";
       const items = $$("li", list);
       const bar = list.parentElement?.querySelector(".cl-count");
-      const status = progressStatus(list);
 
       const paint = items.map((li, step) => {
         li.classList.add("cl-item");
@@ -428,7 +427,7 @@
         box.className = "cl-box";
         box.setAttribute("aria-label", "Mark step " + (step + 1));
         li.prepend(box);
-        box.addEventListener("click", () => saveProgress(box, status, () => progress.toggleChecklist(key, step)));
+        box.addEventListener("click", () => progress.setChecklistStep(key, step, !progress.checklistDone(key, step)));
         return () => {
           const done = progress.checklistDone(key, step);
           li.classList.toggle("checked", done);
@@ -673,55 +672,23 @@
   }
 
   /* ===================================================== mark complete = */
-  function progressStatus(element) {
-    const status = document.createElement("p");
-    status.className = "progress-save-status";
-    status.setAttribute("role", "status");
-    element.after(status);
-    return status;
-  }
-
-  async function saveProgress(button, status, save) {
-    button.disabled = true;
-    status.textContent = "Saving…";
-    try {
-      const done = await save();
-      status.textContent = "";
-      return done;
-    } catch (error) {
-      const signInUrl = window.Progress.signInUrl();
-      if (signInUrl) {
-        const link = document.createElement("a");
-        link.href = signInUrl;
-        link.textContent = "Sign in";
-        status.replaceChildren(link, " to save progress.");
-      } else {
-        status.textContent = error.message || "Progress could not be saved. Try again.";
-      }
-      return false;
-    } finally {
-      button.disabled = false;
-    }
-  }
-
   function markComplete() {
     const id = document.body.dataset.lesson;
     const progress = window.Progress;
     if (!id || !progress) return;
     $$(".complete-btn").forEach((btn) => {
-      const status = progressStatus(btn);
       const sync = () => {
         const done = progress.isDone(id);
         btn.classList.toggle("done", done);
         btn.setAttribute("aria-pressed", String(done));
         btn.querySelector("span").textContent = done ? "Completed" : "Mark as complete";
       };
-      btn.addEventListener("click", async () => {
-        const done = await saveProgress(btn, status, () => progress.toggle(id));
-        // Only animate a completion the student just saved.
-        if (done && btn.classList.contains("done") && !reduceMotion()) {
+      btn.addEventListener("click", () => {
+        // Pop the check only on the click that completes the lesson — never on
+        // load, so returning to a finished lesson stays calm.
+        if (progress.toggle(id) && !reduceMotion()) {
           btn.classList.remove("just-done");
-          void btn.offsetWidth;
+          void btn.offsetWidth;                 // restart the animation on re-complete
           btn.classList.add("just-done");
         }
       });
