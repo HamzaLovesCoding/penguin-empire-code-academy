@@ -127,13 +127,12 @@ Setup, once, in a Supabase project:
 
 There's no self-serve password reset. To reset a student, find
 `<username>@students.pe2551.invalid` under **Authentication → Users** and set a new password.
-Builds without the two variables (including `node serve.mjs`) stay guest-only.
+Builds and `node serve.mjs` runs without the two variables stay guest-only.
 
-To try it locally against a project:
+To try it locally, copy `.env.example` to `.env.local` (git-ignored), fill in the two values, and run:
 
 ```bash
-SITE_SUPABASE_URL=https://PROJECT.supabase.co SITE_SUPABASE_ANON_KEY=... node build-pages.mjs
-python3 -m http.server --bind localhost 4322 --directory _site
+node --env-file=.env.local serve.mjs
 ```
 
 ---

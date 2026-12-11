@@ -1,0 +1,3 @@
+{ "version": "0.0.1", "configurations": [
+  { "name": "site-accounts", "runtimeExecutable": "node", "runtimeArgs": ["--env-file=.env.local", "serve.mjs"], "port": 4400 }
+] }

@@ -7,6 +7,8 @@ import { extname, join, normalize } from "node:path";
 
 const ROOT = join(process.cwd(), "site");
 const PORT = process.env.PORT || 4321;
+const { SITE_SUPABASE_URL: SB_URL, SITE_SUPABASE_ANON_KEY: SB_KEY } = process.env;
+const ACCOUNTS = SB_URL && SB_KEY ? { url: new URL(SB_URL).origin, anonKey: SB_KEY } : null;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -31,7 +33,12 @@ const server = http.createServer(async (req, res) => {
     // Allow extensionless lesson URLs -> .html
     if (!existsSync(filePath) && existsSync(filePath + ".html")) filePath += ".html";
     if (existsSync(filePath) && statSync(filePath).isDirectory()) filePath = join(filePath, "index.html");
-    const data = await readFile(filePath);
+    let data = await readFile(filePath);
+    // Same account settings build-pages.mjs bakes in, so sign-in works locally.
+    if (ACCOUNTS && extname(filePath) === ".html") {
+      data = data.toString().replace(/<script([^>]*\bsrc="[^"]*\/assets\/js\/course\.js")/,
+        `<script>window.SITE_SUPABASE=${JSON.stringify(ACCOUNTS).replace(/</g, "\\u003c")};</script>\n  <script$1`);
+    }
     res.writeHead(200, { "Content-Type": TYPES[extname(filePath)] || "application/octet-stream" });
     res.end(data);
   } catch {

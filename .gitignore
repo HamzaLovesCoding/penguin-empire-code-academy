@@ -21,3 +21,6 @@ CLAUDE(2).md
 
 # os
 .DS_Store
+
+# local account settings (see README → Accounts)
+.env.local
