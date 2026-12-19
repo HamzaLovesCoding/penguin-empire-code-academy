@@ -1,0 +1,38 @@
+name: Keep Supabase project awake
+
+# Free Supabase projects pause after about a week with no activity. One
+# request a day keeps this one counted as active.
+on:
+  schedule:
+    - cron: "17 9 * * *" # daily, 09:17 UTC; off the hour because GitHub delays top-of-hour runs
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the database through the REST API
+        env:
+          SUPABASE_URL: ${{ vars.SITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "SITE_SUPABASE_URL or SITE_SUPABASE_ANON_KEY repo variable is missing" >&2
+            exit 1
+          fi
+          # The anon role has no grant on progress (RLS, authenticated only), so
+          # a 401/403 is expected: the request still reaches PostgREST and
+          # Postgres, which is the activity that matters. Only a 5xx or no
+          # response means the project is down or already paused.
+          status=$(curl -sS -o response.txt -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/progress?select=*&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "HTTP $status"
+          head -c 300 response.txt; echo
+          if [ "$status" -ge 500 ] || [ "$status" = "000" ]; then
+            echo "Supabase did not answer normally; the project may already be paused." >&2
+            exit 1
+          fi
