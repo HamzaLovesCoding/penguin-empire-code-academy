@@ -340,3 +340,6 @@ mark { background: linear-gradient(120deg, transparent 0, var(--ice-200) 0); col
   --good-ink: #6fd8a8; --bad-ink: #ff9a92; --warn-ink: #edb766;
   --hover: rgba(232, 238, 241, .05);
 }
+
+/* The logo's number is black, so dark grounds get a copy with a light one. */
+[data-theme="dark"] :is(.brand-lockup, .sb-brand, .tb-ring, .mod-brand) img { content: url("../img/logo-2551-dark.png"); }

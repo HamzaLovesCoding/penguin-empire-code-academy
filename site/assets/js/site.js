@@ -54,10 +54,9 @@
 
   /* ---------------------------------------------------- theme ---------- */
   // Each page's <head> sets data-theme before first paint (saved choice, else
-  // the OS setting). This only handles the toggle and live OS changes.
+  // dark). This only handles the toggle.
   const THEME_KEY = "pe-theme";
   const Theme = {
-    saved() { try { return localStorage.getItem(THEME_KEY); } catch { return null; } },
     apply(t) {
       document.documentElement.dataset.theme = t;
       document.querySelectorAll(".theme-toggle").forEach((b) => {
@@ -77,9 +76,6 @@
   const soundButton = (cls, label = "") => window.PEfeel
     ? `<button class="sound-toggle ${cls}" type="button"${label ? "" : ' aria-label="Sound"'} aria-pressed="true">${svg(I.sound, 'ic-on')}${svg(I.mute, 'ic-off')}${label && `<span>${label}</span>`}</button>` : "";
   document.addEventListener("click", (e) => { if (e.target.closest(".theme-toggle")) Theme.toggle(); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    if (!Theme.saved()) Theme.apply(e.matches ? "dark" : "light");
-  });
 
   /* ---------------------------------------------------- sidebar collapse - */
   // Desktop only: the menu button folds the sidebar away and the panel takes
