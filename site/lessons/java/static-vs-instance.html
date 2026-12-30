@@ -6,42 +6,34 @@
   <title>static vs. Instance · Penguin Empire 2551</title>
   <meta name="description" content="An instance field belongs to one object. A static field belongs to the class itself, one copy shared by every object. Static methods, static constants, and when to use each." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-static-vs-instance">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J5 · Object-Oriented Programming</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 23</span>
         <h1 class="lesson-title">static vs. Instance</h1>
         <p class="lesson-lede">An instance field belongs to one object. A <code>static</code> field belongs
           to the class itself, a single copy shared by every object made from it.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
+          <span class="meta-item">Lesson 23</span>
+          <span class="meta-item">20 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Add a static field shared by every object, a static constant, and explain why a static method
-            cannot touch an instance field directly.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Add a static field shared by every object, a static constant, and explain why a static method
+          cannot touch an instance field directly.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -62,14 +54,14 @@
 
       <div class="prose">
 
-        <h2 id="fields"><span class="section-h"><span class="num">1</span> Two kinds of fields</span></h2>
+        <h2 id="fields">Two kinds of fields</h2>
         <p>Every field you have written so far is an <strong>instance field</strong>. Each object gets its
           own separate copy, exactly like <code>canId</code> and <code>name</code> in the last three
           lessons. Adding <code>static</code> to a field changes that completely. A static field has exactly
           one copy, owned by the class, and every object made from that class shares it.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     static int flywheelCount = 0;
 
@@ -95,14 +87,14 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">3</code></pre>
         </div>
 
         <p>Three objects were built. Each one has its own <code>canId</code>, but there is only one
           <code>flywheelCount</code> in the whole program. Every constructor call adds to the same number.</p>
 
-        <h2 id="classname"><span class="section-h"><span class="num">2</span> Reached through the class name</span></h2>
+        <h2 id="classname">Reached through the class name</h2>
         <p><code>Flywheel.flywheelCount</code> reads the static field through the class name, not through
           any one object. That matches what the field actually is, a single value that belongs to
           <code>Flywheel</code> as a whole rather than to <code>shooter</code> or <code>climber</code>
@@ -113,13 +105,13 @@ public class Main {
           <div class="vocab-term"><dt>Static field</dt><dd>One copy per class. Reached with <code>ClassName.field</code>.</dd></div>
         </div>
 
-        <h2 id="methods"><span class="section-h"><span class="num">3</span> Static methods cannot see instance fields</span></h2>
+        <h2 id="methods">Static methods cannot see instance fields</h2>
         <p>Every method you wrote before lesson 22, and <code>main</code> itself, is <code>static</code>. A
           static method runs without any particular object behind it, so it has no way to reach an instance
           field. There is no object to ask.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     double currentRPM;
 
@@ -130,21 +122,21 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">error: non-static variable currentRPM cannot be referenced from a static context</code></pre>
         </div>
 
-        <p>This is the same error methods.html mentioned in the other direction. <code>main</code> is
+        <p>This is the same error the <a href="methods.html">Methods lesson</a> mentioned in the other direction. <code>main</code> is
           static, so it cannot call an instance method without an object either. A static method can only
           touch static fields and other static methods directly.</p>
 
-        <h2 id="constant"><span class="section-h"><span class="num">4</span> A static constant shared by every object</span></h2>
+        <h2 id="constant">A static constant shared by every object</h2>
         <p>A value that describes a rule for the whole class, not one object's own data, is a natural fit
           for <code>static final</code>. Every <code>Flywheel</code> should respect the same maximum speed,
           so the limit is written once.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     static final double MAX_RPM = 6000;
 
@@ -171,7 +163,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">5200.0
 6000.0</code></pre>
         </div>
@@ -181,7 +173,7 @@ public class Main {
           reason <code>final</code> showed up for ordinary constants back in lesson 3. <code>overdriven</code>
           asked for 9000 and was clamped down to the shared limit in the constructor.</p>
 
-        <h2 id="when"><span class="section-h"><span class="num">5</span> Which one to use</span></h2>
+        <h2 id="when">Which one to use</h2>
         <p>Two short rules cover almost every case.</p>
         <ol class="task-list">
           <li><b>Data that differs per object</b> is an instance field. <code>canId</code>,
@@ -193,14 +185,13 @@ public class Main {
         </ol>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">Math is a static-only class</div>
           <div class="c-body"><p><code>Math.max(3, 9)</code> never creates a <code>Math</code> object. Every
             method on <code>Math</code> is static, because none of them need an object's own state to do
             their job.</p></div>
         </div>
 
-        <h2 id="run"><span class="section-h"><span class="num">6</span> Run it yourself</span></h2>
+        <h2 id="run">Run it yourself</h2>
         <p>Create a fourth <code>Flywheel</code> and check that <code>flywheelCount</code> updates.</p>
 
         <div class="sandbox" data-compiler data-title="Live Java Sandbox" data-lang="java">
@@ -236,12 +227,12 @@ public class Main {
           </script>
         </div>
 
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
              data-win="Correct. Two constructor calls, each adding 1 to the one shared flywheelCount."
              data-lose="It is 2. Every constructor call adds 1 to the same shared flywheelCount, since there is only one copy for the whole class.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Counting objects</span></div>
+          <div class="challenge-head"><span class="ch-title">Counting objects</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What number is printed?</p>
             <pre class="fib">class Flywheel {
@@ -260,7 +251,7 @@ System.out.println(Flywheel.flywheelCount);</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the number…" data-answer="2" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -268,7 +259,7 @@ System.out.println(Flywheel.flywheelCount);</pre>
         <div class="challenge" data-kind="fib"
              data-win="Correct. final locks the value, and MAX_RPM names the shared limit used to clamp targetRPM."
              data-lose="static final double MAX_RPM declares the constant, and Math.min(targetRPM, MAX_RPM) is what clamps it.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">A shared, unchanging limit</span></div>
+          <div class="challenge-head"><span class="ch-title">A shared, unchanging limit</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete a constant every <code>Flywheel</code> shares, and use it to
               clamp <code>targetRPM</code>.</p>
@@ -288,7 +279,7 @@ Flywheel(int canId, String name, double targetRPM) {
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">A static method reaching for instance data</span></div>
+          <div class="challenge-head"><span class="ch-title">A static method reaching for instance data</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A <code>static</code> method tries to read an instance field
               directly, with no object in sight. What happens?</p>
@@ -302,32 +293,22 @@ Flywheel(int canId, String name, double targetRPM) {
           </div>
         </div>
 
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li>Reading or changing an instance field directly from a static method, which gives
-                <code>non-static variable cannot be referenced from a static context</code>.</li>
-              <li>Making a value that should be shared, like a counter or a shared limit, an ordinary
-                instance field. Each object then keeps its own separate copy instead of one shared value.</li>
-              <li>Reaching a static field through an object, such as <code>shooter.flywheelCount</code>. It
-                compiles, but the class name makes clear the value does not belong to <code>shooter</code>
-                alone.</li>
-              <li>Forgetting that a static field keeps its value for the entire run of the program, across
-                every object ever built.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li>Reading or changing an instance field directly from a static method, which gives
+            <code>non-static variable cannot be referenced from a static context</code>.</li>
+          <li>Making a value that should be shared, like a counter or a shared limit, an ordinary
+            instance field. Each object then keeps its own separate copy instead of one shared value.</li>
+          <li>Reaching a static field through an object, such as <code>shooter.flywheelCount</code>. It
+            compiles, but the class name makes clear the value does not belong to <code>shooter</code>
+            alone.</li>
+          <li>Forgetting that a static field keeps its value for the entire run of the program, across
+            every object ever built.</li>
+        </ul>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Exercise</div>
-              <h3>Counting the Fleet</h3>
-            </div>
+            <h3>Exercise: counting the fleet</h3>
           </div>
           <div class="exercise-body">
             <p>Add class-wide data to the <code>Motor</code> class from earlier lessons.</p>
@@ -367,7 +348,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">class Motor {
     static int motorCount = 0;
     static final int MAX_CAN_ID = 20;
@@ -401,7 +382,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Left Drive CAN 1
 Right Drive CAN 2
 Over Limit Motor CAN 20
@@ -417,14 +398,13 @@ Fleet size: 3 motors</code></pre>
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> How many copies of a static field exist while the program runs?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> How many copies of a static field exist while the program runs?</div>
               <div class="options">
                 <label class="option" data-explain="That describes an instance field. A static field is exactly the opposite of one-per-object."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One per object</span></label>
                 <label class="option" data-explain="A static field exists once the class is used, whether or not any object has been created yet."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Zero, until an object reads it</span></label>
@@ -434,7 +414,7 @@ Fleet size: 3 motors</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> How is a static field normally read?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> How is a static field normally read?</div>
               <div class="options">
                 <label class="option" data-explain="A field, static or not, is never called with parentheses. Those are for methods."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">With parentheses, like <code>flywheelCount()</code></span></label>
                 <label class="option" data-explain="This compiles, but it reads the same one shared value the class name would reach. The class name is the clearer style."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only through an object, like <code>shooter.flywheelCount</code></span></label>
@@ -444,7 +424,7 @@ Fleet size: 3 motors</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why can a static method not read an instance field directly?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why can a static method not read an instance field directly?</div>
               <div class="options">
                 <label class="option" data-explain="Order in the file never decides whether a field is reachable."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The field was declared below the method</span></label>
                 <label class="option" data-explain="private only limits other classes. Even a public instance field is out of reach from a static method, because there is no object to read it from."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Instance fields are always private to their object</span></label>
@@ -454,7 +434,7 @@ Fleet size: 3 motors</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> A value should be the same shared limit for every object of a class and never change. What should it be declared as?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> A value should be the same shared limit for every object of a class and never change. What should it be declared as?</div>
               <div class="options">
                 <label class="option" data-explain="A plain instance field gives every object its own separate copy, which is wasteful for one shared limit."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A plain instance field</span></label>
                 <label class="option" data-explain="void is a return type for a method with no result. It has no meaning on a field."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>void</code></span></label>
@@ -464,7 +444,7 @@ Fleet size: 3 motors</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why is every method on <code>Math</code>, such as <code>Math.max</code>, static?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why is every method on <code>Math</code>, such as <code>Math.max</code>, static?</div>
               <div class="options">
                 <label class="option" data-explain="Plenty of classes mix static and instance methods. Math simply has no need for the instance kind."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java requires every method in every class to be static</span></label>
                 <label class="option" data-explain="Static has no effect on how fast a method runs."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Static methods run faster</span></label>
@@ -473,12 +453,12 @@ Fleet size: 3 motors</code></pre>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Lesson complete.</b><span>Next: keeping fields private and controlling access through methods.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -486,8 +466,9 @@ Fleet size: 3 motors</code></pre>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

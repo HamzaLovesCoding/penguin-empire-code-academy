@@ -6,23 +6,23 @@
   <title>Java Syntax Cheat-Sheet · Penguin Empire 2551</title>
   <meta name="description" content="Every bit of Java syntax from Phase 1 on one page: types, operators, strings, control flow, methods, arrays, collections, exceptions, the whole of OOP, and lambdas." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="reference">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--dot">Reference</span>
-        <h1 style="margin-top:12px">Java Syntax Cheat-Sheet</h1>
+        <h1>Java Syntax Cheat-Sheet</h1>
         <p>Every bit of syntax from Phase 1, on one page. Unlike the WPILib sheet, none of this changes between
           seasons. Java from 2015 still compiles.</p>
       </div>
@@ -54,10 +54,10 @@
         </nav>
 
         <!-- ===================== SHAPE ===================== -->
-        <h2 id="shape"><span class="section-h"><span class="num">1</span> The shape of a program</span></h2>
+        <h2 id="shape">The shape of a program</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Main.java</span></div>
 <pre><code class="language-java">public class Main {                          // file name must match the class name
     public static void main(String[] args) { // where the program starts
         System.out.println("Hello");         // one statement, one semicolon
@@ -69,10 +69,10 @@
           <code>class Main</code>, which is the first error most people hit.</p>
 
         <!-- ===================== TYPES ===================== -->
-        <h2 id="types"><span class="section-h"><span class="num">2</span> Variables and types</span></h2>
+        <h2 id="types">Variables and types</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">types</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">int    ticks    = 20;          // whole numbers
 double speed    = 0.7;         // decimals. motor outputs are ALWAYS double
 boolean homed   = false;       // true or false
@@ -95,10 +95,10 @@ final double MAX_OUTPUT = 0.8; // final: cannot be reassigned</code></pre>
         </div>
 
         <!-- ===================== OPERATORS ===================== -->
-        <h2 id="operators"><span class="section-h"><span class="num">3</span> Operators</span></h2>
+        <h2 id="operators">Operators</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">operators</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">+  -  *  /  %          // arithmetic. % is the remainder
 =                      // assign
 ==  !=  &lt;  &gt;  &lt;=  &gt;=   // compare, gives a boolean
@@ -113,7 +113,6 @@ Math.max(-0.8, Math.min(0.8, speed))   // the clamp you use all season</code></p
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Integer division</div>
           <div class="c-body"><p><code>7 / 2</code> is <code>3</code>. Both sides are <code>int</code>, so Java does
             integer division and throws the remainder away. Make one side a decimal to fix it:
@@ -121,10 +120,10 @@ Math.max(-0.8, Math.min(0.8, speed))   // the clamp you use all season</code></p
         </div>
 
         <!-- ===================== STRINGS ===================== -->
-        <h2 id="strings"><span class="section-h"><span class="num">4</span> Strings</span></h2>
+        <h2 id="strings">Strings</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">strings</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">String s = "Penguin Empire";
 
 s.length()                 // 14
@@ -141,7 +140,6 @@ System.out.printf("pos %.2f%n", 9.0);  // "pos 9.00" and a newline</code></pre>
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">== compares identity, .equals() compares content</div>
           <div class="c-body"><p>Two Strings holding identical text can still be two different objects, so
             <code>==</code> returns false. It sometimes appears to work for short literals, which is what makes it
@@ -149,10 +147,10 @@ System.out.printf("pos %.2f%n", 9.0);  // "pos 9.00" and a newline</code></pre>
         </div>
 
         <!-- ===================== FLOW ===================== -->
-        <h2 id="flow"><span class="section-h"><span class="num">5</span> Decisions</span></h2>
+        <h2 id="flow">Decisions</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">if and switch</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">If and switch</span></div>
 <pre><code class="language-java">if (position &gt; 9.0) {
     arm.stop();
 } else if (position &gt; 4.5) {
@@ -172,10 +170,10 @@ switch (state) {
         </div>
 
         <!-- ===================== LOOPS ===================== -->
-        <h2 id="loops"><span class="section-h"><span class="num">6</span> Loops</span></h2>
+        <h2 id="loops">Loops</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">loops</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">for (int i = 0; i &lt; 4; i++) { }          // a known number of times
 
 while (!arm.atSetpoint()) { }            // until a condition changes
@@ -194,17 +192,17 @@ continue;   // skip to the next pass</code></pre>
           three is nine passes.</p>
 
         <!-- ===================== METHODS ===================== -->
-        <h2 id="methods"><span class="section-h"><span class="num">7</span> Methods</span></h2>
+        <h2 id="methods">Methods</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">methods</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">//  modifier  return-type  name  (parameters)
     public    double       clamp (double value, double limit) {
         return Math.max(-limit, Math.min(limit, value));   // return sends a value back
     }
 
     public void stop() {          // void returns nothing
-        motor.set(0);
+        motor.setThrottle(0);
     }
 
 // Overloading: same name, different parameter lists. The compiler picks by type.
@@ -217,10 +215,10 @@ public void setSpeed(double speed, boolean safe) { }</code></pre>
           you can clearly see, check which braces it lives inside.</p>
 
         <!-- ===================== ARRAYS ===================== -->
-        <h2 id="arrays"><span class="section-h"><span class="num">8</span> Arrays and collections</span></h2>
+        <h2 id="arrays">Arrays and collections</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">arrays</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">int[] canIds = new int[4];              // four slots, all 0
 int[] steer  = { 14, 15, 16, 17 };      // declared with values
 
@@ -253,10 +251,10 @@ parts.contains("arm");</code></pre>
         </div>
 
         <!-- ===================== EXCEPTIONS ===================== -->
-        <h2 id="exceptions"><span class="section-h"><span class="num">9</span> Exceptions and null</span></h2>
+        <h2 id="exceptions">Exceptions and null</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">exceptions</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">try {
     risky();
 } catch (ArrayIndexOutOfBoundsException e) {
@@ -284,10 +282,10 @@ if (name != null &amp;&amp; name.length() &gt; 0) { }   // guard first. && stops
         </div>
 
         <!-- ===================== CLASSES ===================== -->
-        <h2 id="classes"><span class="section-h"><span class="num">10</span> Classes and objects</span></h2>
+        <h2 id="classes">Classes and objects</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Intake.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Intake.java</span></div>
 <pre><code class="language-java">public class Intake {
 
     private double speed;              // field: state each object carries
@@ -310,7 +308,7 @@ intake.run(0.7);                  // call on the INSTANCE</code></pre>
           many <code>Intake</code> objects as you build with <code>new</code>.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">static vs instance</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Static vs instance</span></div>
 <pre><code class="language-java">public class Constants {
     public static final double kMaxOutput = 0.8;   // belongs to the CLASS
 }
@@ -320,7 +318,7 @@ intake.run(0.7);          // instance method: needs an object</code></pre>
         </div>
 
         <!-- ===================== ENCAPSULATION ===================== -->
-        <h2 id="encapsulation"><span class="section-h"><span class="num">11</span> Encapsulation</span></h2>
+        <h2 id="encapsulation">Encapsulation</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -337,10 +335,10 @@ intake.run(0.7);          // instance method: needs an object</code></pre>
           touches this motor" and have the compiler enforce it rather than everyone remembering.</p>
 
         <!-- ===================== INHERITANCE ===================== -->
-        <h2 id="inheritance"><span class="section-h"><span class="num">12</span> Inheritance and polymorphism</span></h2>
+        <h2 id="inheritance">Inheritance and polymorphism</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">inheritance</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">public class Appliance {
     public void use() { System.out.println("using an appliance"); }
 }
@@ -366,10 +364,10 @@ a.use();                    // prints "baking". the OBJECT decides, not the vari
           <code>Command</code> and still run your code.</p>
 
         <!-- ===================== INTERFACES ===================== -->
-        <h2 id="interfaces"><span class="section-h"><span class="num">13</span> Interfaces and abstract classes</span></h2>
+        <h2 id="interfaces">Interfaces and abstract classes</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">contracts</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Contracts</span></div>
 <pre><code class="language-java">public interface Cookable {          // a contract. no state, no bodies
     void cook();
 }
@@ -396,10 +394,10 @@ public abstract class Command {      // partly written. cannot be instantiated
         </div>
 
         <!-- ===================== ENUMS ===================== -->
-        <h2 id="enums"><span class="section-h"><span class="num">14</span> Enums</span></h2>
+        <h2 id="enums">Enums</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">enums</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">public enum ArmState { STOWED, RAISING, SCORING }
 
 ArmState state = ArmState.STOWED;
@@ -416,10 +414,10 @@ switch (state) {
           have used since Unit 4.</p>
 
         <!-- ===================== LAMBDAS ===================== -->
-        <h2 id="lambdas"><span class="section-h"><span class="num">15</span> Lambdas</span></h2>
+        <h2 id="lambdas">Lambdas</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">lambdas</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">() -&gt; intake.runRoller(0.7)      // no arguments, run this line
 
 (a, b) -&gt; a + b                 // two arguments, produce a value
@@ -436,7 +434,7 @@ intake::stop                    // method reference. shorthand for () -> intake.
           always a button binding: "run this when pressed."</p>
 
         <!-- ===================== ERRORS ===================== -->
-        <h2 id="errors"><span class="section-h"><span class="num">16</span> Errors you will actually see</span></h2>
+        <h2 id="errors">Errors you will actually see</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -453,7 +451,6 @@ intake::stop                    // method reference. shorthand for () -> intake.
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Read the first error, not the last</div>
           <div class="c-body"><p>One mistake often produces a cascade. Fix the top one and recompile before reading
             any of the others, because most of them will disappear on their own.</p>
@@ -466,6 +463,7 @@ intake::stop                    // method reference. shorthand for () -> intake.
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

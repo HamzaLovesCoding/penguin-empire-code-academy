@@ -44,10 +44,10 @@
               <div class="win-code" aria-label="Java source for an intake subsystem">
                 <div class="cl"><span class="tok-key">public class</span> <span class="tok-cls">IntakeSubsystem</span> <span class="tok-key">extends</span> <span class="tok-cls">SubsystemBase</span> {</div>
                 <div class="cl">  <span class="tok-key">private final</span> <span class="tok-cls">SparkMax</span> motor =</div>
-                <div class="cl">      <span class="tok-key">new</span> <span class="tok-cls">SparkMax</span>(<span class="tok-num">9</span>, <span class="tok-cls">MotorType</span>.kBrushless);</div>
+                <div class="cl">      <span class="tok-key">new</span> <span class="tok-cls">SparkMax</span>(<span class="tok-cls">CANPort</span>.CAN_S0, <span class="tok-num">2</span>, <span class="tok-cls">MotorType</span>.kBrushless);</div>
                 <div class="cl">&nbsp;</div>
                 <div class="cl">  <span class="tok-key">public void</span> <span class="tok-fn">runIntake</span>(<span class="tok-key">double</span> speed) {</div>
-                <div class="cl">    motor.<span class="tok-fn">set</span>(speed);</div>
+                <div class="cl">    motor.<span class="tok-fn">setThrottle</span>(speed);</div>
                 <div class="cl">  }</div>
                 <div class="cl">}</div>
               </div>
@@ -103,7 +103,7 @@
             <h3>FRC robot programming</h3>
             <p>Motors, encoders, PID, command-based structure, swerve drive, Limelight vision,
                and PathPlanner autonomous, built on real Team 2551 hardware.</p>
-            <span class="phase-meta"><span><b data-n="frc-units">13</b> units</span><span><b data-n="frc-lessons">31</b> lessons</span><span>WPILib verified</span></span>
+            <span class="phase-meta"><span><b data-n="frc-units">13</b> units</span><span><b data-n="frc-lessons">31</b> lessons</span><span>WPILib 2027 beta</span></span>
             <span class="phase-go">Preview Phase 2 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           </a>
         </div>
@@ -195,7 +195,7 @@
                flywheel, an arm, the drivetrain. The code you write maps directly to hardware
                that goes on the field, with the team's war stories and pitfalls baked in.</p>
             <ul class="sc-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Checked against WPILib, REV, CTRE and Limelight docs</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2027 beta examples with links to the official docs</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Real Team 2551 CAN IDs and wiring</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The fried-motor stories, so you don't repeat them</li>
             </ul>
@@ -226,8 +226,8 @@
           </div>
           <div class="extra">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            <h3>Verified WPILib syntax</h3>
-            <p>Code samples are checked against the official WPILib, REV, CTRE and Limelight docs instead of someone's memory.</p>
+            <h3>Season-specific examples</h3>
+            <p>See which examples target the 2027 beta, what changed, and where to check your team’s version.</p>
           </div>
           <div class="extra">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
@@ -261,7 +261,7 @@
         <ol class="path">
           <li><span class="path-n">1</span><div><h3>Learn to think in code</h3><p>Java fundamentals like variables, logic, loops, and methods, all runnable in your browser.</p></div></li>
           <li><span class="path-n">2</span><div><h3>Learn to think in objects</h3><p>Classes, objects, encapsulation, and inheritance: the model the entire WPILib library is built on.</p></div></li>
-          <li><span class="path-n">3</span><div><h3>Meet the robot</h3><p>RoboRIO, CAN bus, motors, the toolchain, and the project anatomy that everything hangs on.</p></div></li>
+          <li><span class="path-n">3</span><div><h3>Meet the robot</h3><p>Systemcore, CAN bus, motors, the toolchain, and the project anatomy that everything hangs on.</p></div></li>
           <li><span class="path-n">4</span><div><h3>Make it move and sense</h3><p>Spin a motor, read an encoder, and tame it with PID closed-loop control.</p></div></li>
           <li><span class="path-n">5</span><div><h3>Structure real behavior</h3><p>Commands, subsystems, button bindings, swerve driving, and Limelight vision.</p></div></li>
           <li><span class="path-n">6</span><div><h3>Run it yourself</h3><p>PathPlanner autonomous and a game-day playbook. Now you can program the robot.</p></div></li>
@@ -297,14 +297,11 @@
           </details>
           <details>
             <summary>Do I need a robot to learn?</summary>
-            <div class="faq-a">No. You learn all of Java and most robot concepts without any hardware. The
-              Phase 2 code samples are verified against the official WPILib, REV, CTRE, and Limelight docs,
-              and each unit ends with a buildable project you can apply to a real subsystem when hardware is available.</div>
+            <div class="faq-a">You can complete the Java track, run PenguinSim, and take both exams without a robot. Phase 2 uses the <a href="/reference/docs.html#season-2027">2027 beta</a>. Hardware setup and tuning need the real mechanism and a mentor.</div>
           </details>
           <details>
             <summary>What will I be able to do when I finish?</summary>
-            <div class="faq-a">Program a competition FRC robot in Java from scratch: motors, encoders, PID,
-              command-based structure, swerve drive, Limelight vision, and PathPlanner autonomous.</div>
+            <div class="faq-a">You’ll be able to write Java subsystems and commands, read encoders, tune a simulated PID loop, and plan autonomous routines. The advanced lessons show how swerve and vision fit into a team project.</div>
           </details>
           <details>
             <summary>Is this only for Team 2551 members?</summary>

@@ -1,0 +1,213 @@
+/* Neutral look for every page: black, white and grey, with the team's blues as
+   accent. It repoints the site's own variables, so it wins over brand.css
+   wherever it is loaded. Link it straight after layout.css. Lessons, exams and
+   reference pages also load lesson-neutral.css.
+
+   Greys, sizes and code colors come from Astryx's Neutral theme. They are
+   copied in because the published site has no npm packages. Ocean #00AED6 is
+   from the Branding Guide. It is only 2.5:1 on white, so it fills shapes and
+   --blue-text carries blue words. */
+
+/* Relative URLs: build-pages.mjs adds the project path to HTML, not to CSS. */
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(../fonts/figtree-400.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 500; font-display: swap; src: url(../fonts/figtree-500.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url(../fonts/figtree-600.woff2) format("woff2"); }
+
+:root[data-theme] {
+  /* ---- palette ---- */
+  --blue: #00aed6;
+  --blue-hover: #33c3e3;
+  --on-blue: #191919;
+  --blue-text: light-dark(#06768f, #34c8e8);
+  --blue-tint: light-dark(#e2f6f9, #153039);
+  --blue-tint-soft: light-dark(#f1fbfd, #12262c);
+  --blue-line: light-dark(#aee6ed, #1f4a57);
+  --fill: light-dark(#0000000f, #ffffff1a);
+  --fill-soft: light-dark(#00000009, #ffffff0c);
+  --edge: light-dark(#d4d4d4, #525252);
+  --control-edge: light-dark(#767676, #9e9e9e);
+  --on-status: light-dark(#fff, #111);
+
+  /* ---- the site's variables ---- */
+  --ink: light-dark(#000, #fff);
+  --paper: light-dark(#f1f1f1, #1b1b1b);
+  --white: light-dark(#fff, #1b1b1b);
+  --bg: var(--paper);
+  --surface: var(--white);
+  --surface-2: var(--fill-soft);
+  --surface-sunken: var(--paper);
+  --text: var(--ink);
+  --text-soft: light-dark(#474747, #9e9e9e);
+  --text-muted: var(--text-soft);
+  --line: light-dark(#00000014, #ffffff1a);
+  --line-strong: var(--edge);
+  --hover: var(--fill-soft);
+  --ring: var(--blue-text);
+
+  --ocean: var(--blue);
+  --ocean-300: var(--blue-text);
+  --ocean-400: var(--blue);
+  --ocean-500: var(--blue);
+  --ocean-600: var(--blue-text);
+  --ocean-700: var(--blue-text);
+  --ocean-800: var(--blue-text);
+  --ocean-900: var(--blue-text);
+  --ocean-hover: var(--blue-hover);
+  --ink-on-ocean: var(--on-blue);
+  --link: var(--blue-text);
+  --link-hover: var(--blue-text);
+  --accent: var(--blue-text);
+  --accent-strong: var(--blue-text);
+  --accent-deep: var(--blue-text);
+  --ice-50: var(--blue-tint-soft);
+  --ice-100: var(--blue-tint);
+  --ice-200: var(--blue-tint);
+  --ice-300: var(--edge);
+  --ice-400: var(--edge);
+  --ice-500: var(--edge);
+  --slate-100: var(--line);
+  --slate-200: var(--edge);
+  --slate-300: var(--edge);
+  --slate-400: var(--text-soft);
+  --slate-500: var(--text-soft);
+
+  --good: light-dark(#198100, #64af4c);
+  --good-bg: light-dark(#eaf6e9, #1f2d1f);
+  --good-ink: light-dark(#00490b, #90ca90);
+  --bad: light-dark(#c9303a, #ff705d);
+  --bad-bg: light-dark(#fff0ee, #382120);
+  --bad-ink: light-dark(#76000c, #ffaea7);
+  --warn: light-dark(#836700, #eec448);
+  --warn-bg: light-dark(#fdf4d9, #2f2917);
+  --warn-ink: light-dark(#4b3900, #eec448);
+
+  --font-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-accent: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --r-xs: .375rem;
+  --r-sm: .625rem;
+  --r-md: .625rem;
+  --r-lg: .75rem;
+  --r-xl: .75rem;
+  --r-2xl: .75rem;
+  --r-pill: .625rem;
+
+  --shadow-sm: 0 0 #0000;
+  --shadow-panel: 0 0 #0000;
+  --shadow-ocean: 0 0 #0000;
+  --shadow-md: 0 2px 4px light-dark(#0000000d, #00000059), 0 4px 12px light-dark(#0000001a, #00000080);
+  --shadow-lg: var(--shadow-md);
+  --shadow-xl: 0 4px 6px light-dark(#0000001a, #00000080), 0 12px 24px light-dark(#00000026, #000000b3);
+  --grad-ocean: var(--blue);
+  --grad-ink: var(--paper);
+
+  /* The embedded compiler is always dark, so its frame is too. */
+  --code-bg: #111;
+  --code-bg-2: #1b1b1b;
+  --code-line: #333;
+  --code-text: #e2e2e2;
+  --code-dim: #b9b9b9;
+
+  --small: .75rem;
+  --ui: .875rem;
+  --read: 1.0625rem;
+  --gap: 12px;
+  --control: 36px;
+
+  body { font-size: var(--ui); line-height: 1.4286; }
+  ::selection { background: var(--blue); color: var(--on-blue); }
+  :focus-visible { outline-width: 2px; }
+  h1, h2, h3, h4, b, strong { font-weight: 600; letter-spacing: 0; }
+  :not(pre) > code { padding: .1em .35em; border: 0; border-radius: var(--r-xs); background: var(--fill); color: var(--ink); }
+
+  /* =============================================================== shell */
+  .sidebar, .topbar, .sb-card, .panel { border: 1px solid var(--line); }
+  .topbar, .panel { border-radius: var(--r-lg); }
+  .sb-brand img { filter: none; }
+  .sb-label, .nav-track-title, .sb-brand-sub, .sb-card-k, .toc-rail-k, .tb-result-tag {
+    font-size: var(--small); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-soft);
+  }
+  .sb-link, .nav-unit-btn, .nav-lessons a, .toc-rail a, .tb-search input { font-size: var(--ui); }
+  .sb-link.is-active { background: var(--fill); font-weight: 600; }
+  .sb-link.is-active::before { display: none; }
+  .sb-link.is-active svg { color: var(--blue-text); }
+  .sb-count { background: var(--blue); color: var(--on-blue); }
+  .nav-unit-num { background: var(--fill); color: var(--text-soft); border-radius: var(--r-xs); }
+  .nav-unit.is-complete .nav-unit-num { background: var(--good-bg); color: var(--good-ink); }
+  .nav-unit.has-current .nav-unit-num { background: var(--blue); color: var(--on-blue); }
+  .nav-lessons a.is-current { background: var(--blue-tint); color: var(--blue-text); border-left-color: var(--blue); font-weight: 600; }
+  a.is-done .nav-check svg { stroke: var(--on-status); }
+  .sb-card { color: var(--ink); }
+  .sb-card::before, .sb-card::after { display: none; }
+  .sb-card-pct { font-weight: 600; }
+  .sb-card-pct small { color: var(--text-soft); }
+  .sb-card .progress-track { background: var(--edge); }
+  .sb-card .progress-fill, .topbar::after { background: var(--blue); }
+
+  .topbar { min-height: 56px; padding-block: 9px; }
+  .tb-search-field { height: var(--control); background: var(--surface); border: 1px solid var(--edge); }
+  .tb-search-field:focus-within { border-color: var(--blue-text); box-shadow: 0 0 0 1px var(--blue-text); }
+  .tb-kbd { border-radius: var(--r-xs); font-weight: 500; }
+  .tb-icon, .menu-toggle, .account-avatar { width: var(--control); height: var(--control); border-radius: var(--r-sm); }
+  .tb-icon, .menu-toggle { background: transparent; }
+  .tb-icon:hover, .menu-toggle:hover { background: var(--fill); }
+  .account-avatar { color: var(--on-blue); }
+  .tb-credits { min-height: var(--control); }
+  .tb-ring .ring-fg { stroke: var(--blue); }
+  .account-pop .btn--ghost, .account-signin { border: 0; background: var(--fill); color: var(--ink); }
+  .account-signin:hover { background: var(--edge); transform: none; box-shadow: none; }
+  .account-form .account-submit { background: var(--blue); color: var(--on-blue); }
+  .account-form .account-submit:hover { background: var(--blue-hover); }
+  .sb-close, .account-close { border-radius: var(--r-sm); }
+  .scrim, .account-dialog::backdrop { background: rgba(0, 0, 0, .42); }
+  .toc-rail a.is-active { font-weight: 600; }
+  .toc-rail a.is-active::before { background: var(--blue); }
+
+  /* ============================================================= buttons */
+  .btn, .complete-btn {
+    min-height: var(--control); padding: 0 14px; border: 0; border-radius: var(--r-sm);
+    background: var(--blue); color: var(--on-blue); box-shadow: none;
+    font-size: var(--ui); font-weight: 500;
+  }
+  .btn:hover, .complete-btn:hover { background: var(--blue-hover); transform: none; }
+  .btn--ghost { background: var(--fill); color: var(--ink); }
+  .btn--ghost:hover { background: var(--edge); }
+
+  /* A label that has to stay a label: plain words, no pill. */
+  .badge { padding: 0; border: 0; background: none; color: var(--text-soft); font-size: var(--ui); font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+  /* =============================================== sound, packs, bursts */
+  .sound-toggle { border: 0; cursor: pointer; }
+  .sound-toggle .ic-off, .sound-toggle[aria-pressed="false"] .ic-on { display: none; }
+  .sound-toggle[aria-pressed="false"] .ic-off { display: block; }
+  .sb-sound { display: none; width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+  .sb-dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--blue); }
+  .sb-dot[hidden] { display: none; }
+  @media (max-width: 720px) {
+    /* The phone's top bar is full, so the mute button moves into the menu. */
+    .tb-sound { display: none; }
+    .sb-sound { display: flex; }
+  }
+
+  @media (max-width: 1024px) { --gap: 8px; }
+  @media (pointer: coarse) { --control: 44px; }
+}
+
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; }
+
+/* site.js wraps the page in the menu and top bar. Hold the first paint until
+   it has, so the bare page never flashes. If the script fails to load, the
+   content still appears. */
+@media (scripting: enabled) {
+  body[data-page]:not(.layout-portal, .layout-page) > main { visibility: hidden; animation: late-page 0s 1.5s forwards; }
+  @keyframes late-page { to { visibility: visible; } }
+}
+
+/* Moving between pages fades the content and leaves the menu in place. */
+@view-transition { navigation: auto; }
+.sidebar { view-transition-name: sidebar; }
+.topbar { view-transition-name: topbar; }
+::view-transition-group(*) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

@@ -23,15 +23,16 @@ const supabaseKey = process.env.SITE_SUPABASE_ANON_KEY || "";
 if (!!supabaseUrl !== !!supabaseKey) {
   throw new Error("Set both SITE_SUPABASE_URL and SITE_SUPABASE_ANON_KEY, or neither");
 }
-const accounts = supabaseUrl ? { url: new URL(supabaseUrl).origin, anonKey: supabaseKey } : null;
+const accounts = supabaseUrl ? {
+  url: new URL(supabaseUrl).origin, anonKey: supabaseKey,
+  recoveryEnabled: process.env.SITE_ACCOUNT_RECOVERY === "true",
+} : null;
 const scriptValue = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 const SRC = "site";
 const OUT = "_site";
 
 /* Absolute URLs in markup: href="/x" src="/x" — but not "//host" or "/". */
 const ABS_ATTR = /((?:href|src)=")\/(?!\/)/g;
-const HIGHLIGHT_SCRIPT = '<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"';
-const HIGHLIGHT_SRI = "sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp";
 
 async function walk(dir) {
   const out = [];
@@ -45,7 +46,6 @@ async function walk(dir) {
 
 function rewriteHtml(src) {
   let out = src.replace(ABS_ATTR, `$1${BASE}/`);
-  out = out.replace(HIGHLIGHT_SCRIPT, `${HIGHLIGHT_SCRIPT} integrity="${HIGHLIGHT_SRI}" crossorigin="anonymous"`);
   // Tell site.js where the site is mounted so manifest-driven links resolve.
   out = out.replace(
     /<script([^>]*\bsrc="[^"]*\/assets\/js\/course\.js")/,
@@ -60,7 +60,8 @@ function rewriteHtml(src) {
 let n = 0;
 
 await rm(OUT, { recursive: true, force: true });
-await cp(SRC, OUT, { recursive: true });
+// Keep the unlinked layout experiments available only on the dev server.
+await cp(SRC, OUT, { recursive: true, filter: (path) => path !== join(SRC, "hero-lab.html") });
 
 for (const file of await walk(OUT)) {
   if (extname(file) !== ".html") continue;

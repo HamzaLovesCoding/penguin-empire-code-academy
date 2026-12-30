@@ -6,42 +6,34 @@
   <title>Fields, Constructors &amp; this · Penguin Empire 2551</title>
   <meta name="description" content="A constructor runs automatically when new builds an object, so every field gets set in one place. The keyword this, and why parameter names that match field names need it." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-fields-constructors">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J5 · Object-Oriented Programming</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 21</span>
         <h1 class="lesson-title">Fields, Constructors &amp; this</h1>
         <p class="lesson-lede">A constructor runs automatically the moment <code>new</code> builds an object,
           so every field can be set in one call instead of several separate lines.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
+          <span class="meta-item">Lesson 21</span>
+          <span class="meta-item">25 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Write a constructor that sets every field, use <code>this</code> correctly, and overload a
-            constructor the way you already overload methods.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Write a constructor that sets every field, use <code>this</code> correctly, and overload a
+          constructor the way you already overload methods.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -61,12 +53,12 @@
 
       <div class="prose">
 
-        <h2 id="problem"><span class="section-h"><span class="num">1</span> The problem with plain fields</span></h2>
+        <h2 id="problem">The problem with plain fields</h2>
         <p>Lesson 20 built an object, then set each field with a separate dot-assignment line. Forgetting one
           of those lines is easy, and Java never warns you. The field just keeps its default value.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">Flywheel shooter = new Flywheel();
 shooter.canId = 5;
 // name never set
@@ -75,7 +67,7 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">null on CAN 5</code></pre>
         </div>
 
@@ -83,13 +75,13 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</code></pre>
           line. A constructor closes that gap by setting every field at the same instant the object is
           built.</p>
 
-        <h2 id="constructor"><span class="section-h"><span class="num">2</span> A constructor runs when new does</span></h2>
+        <h2 id="constructor">A constructor runs when new does</h2>
         <p>A constructor is a block of code that runs automatically every time <code>new</code> builds an
           object. It looks like a method with two differences. It has no return type, not even
           <code>void</code>, and its name must match the class name exactly.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     int canId;
     String name;
@@ -109,7 +101,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Shooter Flywheel on CAN 5</code></pre>
         </div>
 
@@ -118,7 +110,6 @@ public class Main {
           the constructor asks for.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">Writing any constructor removes the empty one</div>
           <div class="c-body"><p>Before you write a constructor, <code>new Flywheel()</code> with no
             arguments compiles on its own. Once you declare
@@ -127,12 +118,12 @@ public class Main {
             arguments.</p></div>
         </div>
 
-        <h2 id="this"><span class="section-h"><span class="num">3</span> The keyword this</span></h2>
+        <h2 id="this">The keyword this</h2>
         <p>A common style names constructor parameters exactly the same as the fields they fill. That reads
           well, but it creates a name clash inside the constructor body.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     int canId;
     String name;
@@ -150,7 +141,7 @@ public class Main {
           Building a <code>Flywheel</code> this way leaves both fields at their default values.</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">null on CAN 0</code></pre>
         </div>
 
@@ -158,7 +149,7 @@ public class Main {
           reaches the field, no matter what the parameter is called.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     int canId;
     String name;
@@ -172,24 +163,24 @@ public class Main {
 
         <p>Now <code>this.canId</code> names the field on the left, and the plain <code>canId</code> on the
           right names the parameter that was just passed in. The value moves from parameter into field, and
-          <code>new Flywheel(5, "Shooter Flywheel")</code> produces the same object as the version in section
-          2.</p>
+          <code>new Flywheel(5, "Shooter Flywheel")</code> produces the same object as the version in the section
+          <a href="#constructor">A constructor runs when new does</a>.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">this is only needed when names clash</div>
-          <div class="c-body"><p>Section 2 used <code>id</code> and <code>flywheelName</code> as parameter
+          <div class="c-body"><p>The example in the section
+            <a href="#constructor">A constructor runs when new does</a> used <code>id</code> and <code>flywheelName</code> as parameter
             names and never needed <code>this</code>. It only matters when a parameter shares a name with a
             field. Either style compiles. Matching names plus <code>this</code> is the more common style in
             real Java code.</p></div>
         </div>
 
-        <h2 id="overload"><span class="section-h"><span class="num">4</span> Multiple constructors</span></h2>
+        <h2 id="overload">Multiple constructors</h2>
         <p>You already overload methods, same name, different parameter lists. A constructor overloads the
           same way, since its name is fixed to the class name anyway.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">class Flywheel {
     int canId;
     String name;
@@ -220,7 +211,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Shooter Flywheel target 5200.0
 Climber Flywheel target 4000.0</code></pre>
         </div>
@@ -229,7 +220,7 @@ Climber Flywheel target 4000.0</code></pre>
           constructor. Two arguments call the second, which fills <code>targetRPM</code> with a sensible
           default instead of leaving it at <code>0.0</code>.</p>
 
-        <h2 id="run"><span class="section-h"><span class="num">5</span> Run it yourself</span></h2>
+        <h2 id="run">Run it yourself</h2>
         <p>Add a third <code>Flywheel</code>, built with whichever constructor you like, and print its
           <code>targetRPM</code>.</p>
 
@@ -268,12 +259,12 @@ public class Main {
           </script>
         </div>
 
-        <h2 id="challenges"><span class="section-h"><span class="num">6</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
              data-win="Correct. canId = canId assigns the parameter to itself, so the field stays at its default 0, and name = name does the same with null."
              data-lose="It is null on CAN 0. Neither line reaches the field. Without this, canId = canId only assigns the parameter to itself.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">A constructor without this</span></div>
+          <div class="challenge-head"><span class="ch-title">A constructor without this</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What is printed?</p>
             <pre class="fib">class Flywheel {
@@ -291,7 +282,7 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the output…" data-answer="null on CAN 0" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -299,7 +290,7 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</pre>
         <div class="challenge" data-kind="fib"
              data-win="Correct. this.canId is the field, and the plain canId on the right is the parameter."
              data-lose="Use this.canId and this.name on the left so the field is the one being assigned, not the parameter.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Fix the constructor</span></div>
+          <div class="challenge-head"><span class="ch-title">Fix the constructor</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Make the constructor actually reach the fields.</p>
 <pre class="fib">Flywheel(int canId, String name) {
@@ -315,7 +306,7 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The vanished empty constructor</span></div>
+          <div class="challenge-head"><span class="ch-title">The vanished empty constructor</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A class declares only
               <code>Flywheel(int canId, String name)</code>. What happens when the program calls
@@ -330,32 +321,22 @@ System.out.println(shooter.name + " on CAN " + shooter.canId);</pre>
           </div>
         </div>
 
-        <h2 id="mistakes"><span class="section-h"><span class="num">7</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li>Giving a constructor a return type. Even <code>void</code> turns it into an ordinary
-                method that never runs automatically.</li>
-              <li>Spelling the constructor name differently from the class name, even by one letter.</li>
-              <li>Writing <code>canId = canId;</code> when the parameter and field share a name, instead of
-                <code>this.canId = canId;</code>.</li>
-              <li>Calling <code>new ClassName()</code> after adding a constructor with parameters, and being
-                surprised it no longer compiles.</li>
-              <li>Writing two constructors with the exact same parameter types, which the compiler rejects
-                as a duplicate.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li>Giving a constructor a return type. Even <code>void</code> turns it into an ordinary
+            method that never runs automatically.</li>
+          <li>Spelling the constructor name differently from the class name, even by one letter.</li>
+          <li>Writing <code>canId = canId;</code> when the parameter and field share a name, instead of
+            <code>this.canId = canId;</code>.</li>
+          <li>Calling <code>new ClassName()</code> after adding a constructor with parameters, and being
+            surprised it no longer compiles.</li>
+          <li>Writing two constructors with the exact same parameter types, which the compiler rejects
+            as a duplicate.</li>
+        </ul>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Exercise</div>
-              <h3>A Constructor For Motor</h3>
-            </div>
+            <h3>Exercise: a constructor for Motor</h3>
           </div>
           <div class="exercise-body">
             <p>Rebuild the <code>Motor</code> class from lesson 20 so it can never be created with missing
@@ -391,7 +372,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">class Motor {
     int canId;
     String name;
@@ -421,7 +402,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Left Drive on CAN 1
 Right Drive on CAN 2
 Unnamed Motor on CAN 9</code></pre>
@@ -435,14 +416,13 @@ Unnamed Motor on CAN 9</code></pre>
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> When does a constructor run?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> When does a constructor run?</div>
               <div class="options">
                 <label class="option" data-explain="Declaring a class does not run any code. A constructor only runs while an object is being built."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">As soon as the class is declared</span></label>
                 <label class="option" data-explain="Constructors are never called with a dot the way ordinary methods are."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only when you call it with a dot, like any method</span></label>
@@ -452,7 +432,7 @@ Unnamed Motor on CAN 9</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What return type does a constructor declare?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What return type does a constructor declare?</div>
               <div class="options">
                 <label class="option" data-explain="void marks an ordinary method that returns nothing. A constructor has no return type at all, not even that one."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>void</code></span></label>
                 <label class="option" data-explain="A constructor does not hand back a value the way a method with a return type does."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The same type as the class</span></label>
@@ -462,7 +442,7 @@ Unnamed Motor on CAN 9</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Inside a constructor, what does a plain <code>canId</code> refer to when the parameter is also named <code>canId</code>?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Inside a constructor, what does a plain <code>canId</code> refer to when the parameter is also named <code>canId</code>?</div>
               <div class="options">
                 <label class="option" data-explain="Reaching the field when a parameter shares its name needs this.canId, not the plain name."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The field</span></label>
                 <label class="option" data-correct data-explain="Correct. The parameter is the closer variable, so the plain name refers to it, not the field."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The parameter</span></label>
@@ -472,7 +452,7 @@ Unnamed Motor on CAN 9</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What does <code>this</code> refer to inside a constructor?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What does <code>this</code> refer to inside a constructor?</div>
               <div class="options">
                 <label class="option" data-explain="this refers to a single object, the one under construction, not to the class as a whole."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The class itself</span></label>
                 <label class="option" data-correct data-explain="Correct. this always points at the object the constructor is currently building."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The object currently being built</span></label>
@@ -482,7 +462,7 @@ Unnamed Motor on CAN 9</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> A class has two constructors with different parameter lists. What decides which one runs for a given <code>new</code> call?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> A class has two constructors with different parameter lists. What decides which one runs for a given <code>new</code> call?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. Java matches the number and types of arguments in the call to the matching constructor, the same rule used for overloaded methods."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The number and types of arguments in the call</span></label>
                 <label class="option" data-explain="Constructors have no name of their own to choose between. Both share the class name."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Whichever one is written first in the file</span></label>
@@ -491,12 +471,12 @@ Unnamed Motor on CAN 9</code></pre>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Lesson complete.</b><span>Next: writing methods that act on an object's own fields.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -504,8 +484,9 @@ Unnamed Motor on CAN 9</code></pre>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

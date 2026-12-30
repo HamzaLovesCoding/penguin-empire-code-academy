@@ -6,14 +6,15 @@
   <title>Field-Centric Swerve · Penguin Empire 2551</title>
   <meta name="description" content="What a swerve module is, what field-centric control actually means, why the gyro has to be zeroed facing a known direction, and why there is no code in this lesson." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-swerve-concept">
   <main id="main" class="content">
@@ -21,31 +22,22 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 9 · Driving</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 9</span>
         <h1 class="lesson-title">Field-Centric Swerve</h1>
         <p class="lesson-lede">Every new driver arrives with an instinct from video games, and swerve does not
           work that way. Understanding the difference before you touch a robot is the difference between driving
           and crashing.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Advanced</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Unit 8</span>
+          <span class="meta-item">Unit 9</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: Unit 8</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Explain what field-centric control means, and predict how a swerve robot moves for a given stick input
-            and robot heading.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Explain what field-centric control means, and predict how a swerve robot moves for a given stick input
+          and robot heading.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -68,10 +60,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Swerve is not a video game</div>
           <div class="c-body">
             <p>In a game you push the stick forward and the vehicle goes the way it is pointing. Turn, and forward
@@ -88,7 +79,7 @@
         </div>
 
         <!-- ===================== MODULE ===================== -->
-        <h2 id="module"><span class="section-h"><span class="num">2</span> What a swerve module is</span></h2>
+        <h2 id="module">What a swerve module is</h2>
         <p>Each corner of the robot has a module. <strong>One motor drives the wheel, and a second motor steers
           it.</strong> Four modules means <strong>eight motors</strong>, plus an encoder per module so the code
           knows which way each wheel is currently pointing.</p>
@@ -105,7 +96,6 @@
 </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Unit 5 was building to this</div>
           <div class="c-body"><p>A swerve wheel can be pointing in any direction when the robot powers on, and
             there is no hard stop to home against, because the module can spin freely forever.</p>
@@ -115,7 +105,7 @@
         </div>
 
         <!-- ===================== BUYS ===================== -->
-        <h2 id="buys"><span class="section-h"><span class="num">3</span> What swerve buys you</span></h2>
+        <h2 id="buys">What swerve buys you</h2>
         <p>A tank drivetrain can only drive forward and turn.</p>
         <p>A swerve can <strong>translate in any direction while simultaneously rotating</strong>. It can strafe
           sideways while spinning to face the goal. It can approach a scoring position from any angle without a
@@ -125,7 +115,7 @@
           independence is what makes eight motors and a pile of trigonometry worth the trouble.</p>
 
         <!-- ===================== FRAMES ===================== -->
-        <h2 id="frames"><span class="section-h"><span class="num">4</span> Two frames of reference</span></h2>
+        <h2 id="frames">Two frames of reference</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -146,11 +136,11 @@
           direction</strong>. Those are two separate channels of control that never interfere with each other.</p>
 
         <!-- ===================== DIAGRAMS ===================== -->
-        <h2 id="diagrams"><span class="section-h"><span class="num">5</span> The same input, three ways</span></h2>
+        <h2 id="diagrams">The same input, three ways</h2>
         <p>In all three of these the driver does exactly one thing: pushes the left stick straight up. What changes
           is the robot's heading and which mode is on.</p>
 
-        <h3>A · Robot facing north, field-centric</h3>
+        <h3>Diagram A: robot facing north, field-centric</h3>
         <div class="diagram">   NORTH (far end of the field)
    ^
    |                          stick:  up
@@ -162,7 +152,7 @@
    +------------------------> EAST
 </div>
 
-        <h3>B · Robot facing west, field-centric</h3>
+        <h3>Diagram B: robot facing west, field-centric</h3>
         <div class="diagram">   NORTH
    ^
    |                          stick:  up
@@ -176,13 +166,12 @@
 </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Diagram B is the entire lesson</div>
           <div class="c-body"><p><strong>The robot slides north. It is still facing west the whole time.</strong>
             If you understand that one sentence you understand field-centric control.</p></div>
         </div>
 
-        <h3>C · Robot facing west, robot-centric</h3>
+        <h3>Diagram C: robot facing west, robot-centric</h3>
         <div class="diagram">   NORTH
    ^
    |                          stick:  up
@@ -217,7 +206,7 @@
           kinematics does.</p>
 
         <!-- ===================== GYRO ===================== -->
-        <h2 id="gyro"><span class="section-h"><span class="num">6</span> The gyro, and how it goes wrong</span></h2>
+        <h2 id="gyro">The gyro, and how it goes wrong</h2>
         <p>The maths in diagram B only works if the robot knows which way it is facing. A <strong>gyro</strong>
           measures that heading. Here is the mental model for a single stick push.</p>
 
@@ -232,11 +221,11 @@ The robot is currently facing WEST.
 The robot slides north-east. It is still facing west the whole time.
 </div>
 
+        <p>In WPILib’s 2027 field frame, a heading of 0° points toward the blue wall. A blue robot starting pointed toward the red wall faces 180°. Account for that starting pose when you align the gyro. Driver-relative forward depends on the alliance.</p>
         <p>Everything in that trace depends on the heading being correct, which has two entirely practical
           consequences.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Zero the gyro facing a known direction</div>
           <div class="c-body"><p>The gyro has to be zeroed with the robot pointing somewhere you have agreed on,
             normally at the start of a match. Zero it while the robot is facing sideways and every subsequent stick
@@ -250,7 +239,6 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>Which gyro or inertial measurement unit a team runs, and the API for reading its
             heading and zeroing it, are both hardware and vendor specific. This lesson deliberately names no device
@@ -259,7 +247,7 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <!-- ===================== NOCODE ===================== -->
-        <h2 id="nocode"><span class="section-h"><span class="num">7</span> Why there is no code in this lesson</span></h2>
+        <h2 id="nocode">Why there is no code in this lesson</h2>
         <p>Two reasons, and both are worth being explicit about.</p>
         <ul>
           <li><b>You will not write this maths.</b> Swerve kinematics involves real trigonometry per module, and
@@ -274,10 +262,10 @@ The robot slides north-east. It is still facing west the whole time.
           generator matches your hardware and what it produces.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The core behaviour</span></div>
+          <div class="challenge-head"><span class="ch-title">The core behaviour</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The robot is facing <b>west</b>. The driver pushes the left stick straight
               up, meaning north. Field-centric is on. What does the robot do?</p>
@@ -293,7 +281,7 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The other frame</span></div>
+          <div class="challenge-head"><span class="ch-title">The other frame</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Same setup, but field-centric is <b>off</b>. What does the robot do?</p>
             <div class="options">
@@ -310,7 +298,7 @@ The robot slides north-east. It is still facing west the whole time.
         <div class="challenge" data-kind="text"
              data-win="Eight. IDs 10 to 13 for drive and 14 to 17 for steering on PenguinBot's map, which is why the grouped ID scheme from Unit 2 earns its keep."
              data-lose="Eight. Four modules times two motors each. And with a grouped ID scheme, an error naming CAN ID 16 immediately reads as back-left steering.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Count the IDs</span></div>
+          <div class="challenge-head"><span class="ch-title">Count the IDs</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">PenguinBot's swerve has four modules, each with a drive motor and a
               steering motor. How many CAN IDs do the drivetrain motors need?</p>
@@ -323,7 +311,7 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The gyro bug</span></div>
+          <div class="challenge-head"><span class="ch-title">The gyro bug</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A driver zeroes the gyro while the robot is facing <b>sideways</b> on the
               field. What happens when they push the stick forward?</p>
@@ -339,7 +327,7 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Which encoder</span></div>
+          <div class="challenge-head"><span class="ch-title">Which encoder</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why do swerve steering motors use absolute encoders?</p>
             <div class="options">
@@ -354,37 +342,27 @@ The robot slides north-east. It is still facing west the whole time.
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking field-centric means the robot always faces forward.</strong> The robot can face
-                any direction it likes. Field-centric is about which way it translates, not which way it points.</li>
-              <li><strong>Thinking you have to turn before you can drive that way.</strong> That is a car. A swerve
-                translates in any direction instantly, without changing its heading.</li>
-              <li><strong>Thinking the right stick changes the direction of travel.</strong> It rotates the body.
-                Translation is unaffected, and that decoupling is the whole reason swerve is worth the
-                complexity.</li>
-              <li><strong>Thinking swerve is four independently driven wheels.</strong> Each wheel is also steered
-                by its own motor. Eight motors, not four.</li>
-              <li><strong>Thinking the gyro is set up once and then fine.</strong> It has to be zeroed facing a
-                known direction, and drivers need a re-zero button.</li>
-              <li><strong>Planning to write the kinematics yourself.</strong> Almost nobody does, and the next
-                lesson is about choosing a generator.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Thinking field-centric means the robot always faces forward.</strong> The robot can face
+            any direction it likes. Field-centric is about which way it translates, not which way it points.</li>
+          <li><strong>Thinking you have to turn before you can drive that way.</strong> That is a car. A swerve
+            translates in any direction instantly, without changing its heading.</li>
+          <li><strong>Thinking the right stick changes the direction of travel.</strong> It rotates the body.
+            Translation is unaffected, and that decoupling is the whole reason swerve is worth the
+            complexity.</li>
+          <li><strong>Thinking swerve is four independently driven wheels.</strong> Each wheel is also steered
+            by its own motor. Eight motors, not four.</li>
+          <li><strong>Thinking the gyro is set up once and then fine.</strong> It has to be zeroed facing a
+            known direction, and drivers need a re-zero button.</li>
+          <li><strong>Planning to write the kinematics yourself.</strong> Almost nobody does, and the next
+            lesson is about choosing a generator.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Predict the robot on paper</h3>
-            </div>
+            <h3>Project: Predict the robot on paper</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot can score from one button press and cannot move across the field. Before you generate a
@@ -442,13 +420,12 @@ The robot slides north-east. It is still facing west the whole time.
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> How many motors does a four-module swerve drivetrain have?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> How many motors does a four-module swerve drivetrain have?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="One drive and one steer per module, which is why the CAN map needs eight IDs."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Eight</span></label>
                 <label class="option" data-explain="One per module would drive but never steer, which is a tank drive with extra steps."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Four</span></label>
@@ -458,7 +435,7 @@ The robot slides north-east. It is still facing west the whole time.
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Field-centric means what?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Field-centric means what?</div>
               <div class="options">
                 <label class="option" data-explain="It can face anywhere. Field-centric is about translation, not heading."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The robot always faces the far end of the field</span></label>
                 <label class="option" data-correct data-explain="Yes. The driver points at the map, not at the robot."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The stick points in field directions</span></label>
@@ -468,7 +445,7 @@ The robot slides north-east. It is still facing west the whole time.
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> What does the right stick do?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> What does the right stick do?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, and that independence is swerve's main advantage over every other drivetrain."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Rotates the robot without changing its path</span></label>
                 <label class="option" data-explain="That is the left stick. The two are deliberately independent."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Changes the direction the robot travels</span></label>
@@ -478,17 +455,17 @@ The robot slides north-east. It is still facing west the whole time.
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Why does field-centric control need a gyro?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Why does field-centric control need a gyro?</div>
               <div class="options">
                 <label class="option" data-explain="Encoders measure speed. A gyro measures orientation."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To measure how fast the robot is driving</span></label>
                 <label class="option" data-correct data-explain="Exactly. No heading, no field frame to work in, and no way to convert a field direction into wheel angles."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To know which way the robot faces on the field</span></label>
                 <label class="option" data-explain="Not what it is for here, though a sharp change in reading can be a hint that something hit you."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To detect collisions with other robots</span></label>
-                <label class="option" data-explain="Without a heading there is no field frame at all, so field-centric simply cannot be computed."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It does not; the gyro is optional extra data</span></label>
+                <label class="option" data-explain="Without a heading there is no field frame at all, so field-centric simply cannot be computed."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It does not. The gyro is optional extra data</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why is there no code in this lesson?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why is there no code in this lesson?</div>
               <div class="options">
                 <label class="option" data-explain="It needs a great deal of code. That is not the reason."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Swerve does not need any code of its own</span></label>
                 <label class="option" data-explain="The concept is right here and you have just learned it. The code is the easy part to acquire."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is too advanced for this point in the course</span></label>
@@ -497,13 +474,13 @@ The robot slides north-east. It is still facing west the whole time.
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You can predict what a swerve will do.</b><span>Next: where the code that does it comes from.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -511,8 +488,9 @@ The robot slides north-east. It is still facing west the whole time.
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

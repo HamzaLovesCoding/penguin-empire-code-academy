@@ -6,14 +6,15 @@
   <title>Constants · Penguin Empire 2551</title>
   <meta name="description" content="One home for every tunable number on the robot. Nested static classes, the k prefix, what belongs there and what does not, and a sandbox where changing one line changes the robot." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-constants">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 7 · Structuring Behavior</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 7</span>
         <h1 class="lesson-title">Constants</h1>
         <p class="lesson-lede">One idea, no new syntax, and it is the difference between a one line change and
           searching four files while a match is being called.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Subsystem Anatomy</span>
+          <span class="meta-item">Unit 7</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Subsystem Anatomy</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Move every hard-coded number in PenguinBot into <code>Constants.java</code>, organised so a teammate
-            can find any value in one guess.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Move every hard-coded number in PenguinBot into <code>Constants.java</code>, organised so a teammate
+          can find any value in one guess.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -66,10 +58,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Hunting down every hard-coded zero</div>
           <div class="c-body">
             <p>The generated project template writes <code>OperatorConstants.kDriverControllerPort</code> where a
@@ -79,13 +70,13 @@
               <code>0</code> by hand. With a constant you change it once.</p>
             <p>Now make that concrete. Here are the numbers currently sitting in your own PenguinBot code.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">numbers you have written so far</span><span class="code-spacer"></span></div>
-<pre><code>new SparkMax(2, ...)             the intake's CAN ID
-new SparkMax(3, ...)             the arm's CAN ID
+              <div class="code-head"><span class="code-file">Numbers you have written so far</span></div>
+<pre><code>new SparkMax(CANPort.CAN_S0, 2, ...)             the intake's CAN ID
+new SparkMax(CANPort.CAN_S0, 3, ...)             the arm's CAN ID
 new PIDController(0.2, 0, 0)     the tuned gain, and two zeros that are not the port
 moveToward(9.0)                  the scoring setpoint
 Math.min(0.8, ...)               the team's power limit
-new CommandPS5Controller(0)      the controller port</code></pre>
+new CommandDualSenseController(0)      the controller port</code></pre>
             </div>
             <p>Two of those zeros mean completely different things and one of them is a controller port. It is
               nine in the morning on a Saturday, between matches, with the drive team waiting. That is when you find
@@ -94,7 +85,7 @@ new CommandPS5Controller(0)      the controller port</code></pre>
         </div>
 
         <!-- ===================== BELONGS ===================== -->
-        <h2 id="belongs"><span class="section-h"><span class="num">2</span> What belongs there</span></h2>
+        <h2 id="belongs">What belongs there</h2>
         <p>A constant here is nothing more than a <code>public static final</code> value stored in one file. There is
           no new language feature in this lesson. The idea is organisational, not technical.</p>
         <p>Our curriculum states the textbook rule as <strong>a value used in multiple places that rarely
@@ -114,18 +105,17 @@ new CommandPS5Controller(0)      the controller port</code></pre>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">The one test that settles it</div>
           <div class="c-body"><p>Would you ever change this value while standing next to the robot? If yes, it goes
             in <code>Constants</code>.</p></div>
         </div>
 
         <!-- ===================== PATTERN ===================== -->
-        <h2 id="pattern"><span class="section-h"><span class="num">3</span> The pattern</span></h2>
+        <h2 id="pattern">The pattern</h2>
         <p>One outer class, one nested static class per mechanism, and a <code>k</code> on the front of every name.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Constants.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Constants.java</span></div>
 <pre><code class="language-java">public final class Constants {
 
     private Constants() { }        // never instantiated. it is all static
@@ -178,7 +168,6 @@ new CommandPS5Controller(0)      the controller port</code></pre>
         </ul>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>The generated Command Robot template creates <code>Constants.java</code> with an
             <code>OperatorConstants</code> nested class. Check what your season's template actually scaffolds and
@@ -186,18 +175,18 @@ new CommandPS5Controller(0)      the controller port</code></pre>
         </div>
 
         <!-- ===================== BEFORE ===================== -->
-        <h2 id="before"><span class="section-h"><span class="num">4</span> Before and after</span></h2>
+        <h2 id="before">Before and after</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">ArmSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">ArmSubsystem.java</span></div>
 <pre><code class="language-java">// BEFORE
-private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 private final PIDController pid = new PIDController(0.2, 0.0, 0.0);
 public void goToScore() { moveToward(9.0); }
 
 // AFTER
 private final SparkMax pivot =
-    new SparkMax(ArmConstants.kPivotCanId, MotorType.kBrushless);
+    new SparkMax(CANPort.CAN_S0, ArmConstants.kPivotCanId, MotorType.kBrushless);
 private final PIDController pid =
     new PIDController(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD);
 public void goToScore() { moveToward(ArmConstants.kScoreRotations); }</code></pre>
@@ -208,7 +197,7 @@ public void goToScore() { moveToward(ArmConstants.kScoreRotations); }</code></pr
           pits.</p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">5</span> Change one line, change the robot</span></h2>
+        <h2 id="run">Change one line, change the robot</h2>
         <p>Run this three times, changing exactly one constant each time. Watch what you never have to touch.</p>
 
         <div class="sandbox" data-compiler data-sim data-title="Constants driving a subsystem">
@@ -233,19 +222,19 @@ public class Main {
     // Nothing below this line changes in any of the three runs.
     static class ArmSubsystem extends SubsystemBase {
         private final SparkMax pivot =
-            new SparkMax(ArmConstants.kPivotCanId, MotorType.kBrushless);
+            new SparkMax(CANPort.CAN_S0, ArmConstants.kPivotCanId, MotorType.kBrushless);
         private final PIDController pid =
             new PIDController(ArmConstants.kP, 0.0, 0.0);
 
         ArmSubsystem() { pid.setTolerance(ArmConstants.kTolerance); }
 
-        double  getPosition() { return pivot.getEncoder().getPosition(); }
+        double  getPosition() { return pivot.getEncoder().getPosition().get(); }
         boolean atSetpoint()  { return pid.atSetpoint(); }
 
         void goToScore() {
             double out = pid.calculate(getPosition(), ArmConstants.kScoreRotations);
             double max = RobotConstants.kMaxOutput;
-            pivot.set(Math.max(-max, Math.min(max, out)));
+            pivot.setThrottle(Math.max(-max, Math.min(max, out)));
         }
 
         @Override public void periodic() { }
@@ -274,7 +263,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 1 · defaults</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Run 1, defaults</span></div>
 <pre><code>target 50.00   kP 0.020   maxOut 0.80
 tick  20   pos  20.73   atSetpoint false
 tick  40   pos  40.63   atSetpoint false
@@ -284,7 +273,7 @@ tick 100   pos  49.99   atSetpoint true</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 2 · kScoreRotations = 25.0</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Run 2, kScoreRotations = 25.0</span></div>
 <pre><code>target 25.00   kP 0.020   maxOut 0.80
 tick  20   pos  11.45   atSetpoint false
 tick  40   pos  20.89   atSetpoint false
@@ -294,7 +283,7 @@ tick 100   pos  24.93   atSetpoint true</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 3 · kMaxOutput = 0.4</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Run 3, kMaxOutput = 0.4</span></div>
 <pre><code>target 50.00   kP 0.020   maxOut 0.40
 tick  20   pos  10.59   atSetpoint false
 tick  40   pos  26.17   atSetpoint false
@@ -304,7 +293,6 @@ tick 100   pos  49.69   atSetpoint true</code></pre>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">The headline</div>
           <div class="c-body"><p><code>ArmSubsystem</code> is byte for byte identical in all three runs. The arm
             stopped somewhere else, and then moved at half power robot-wide, and the class that drives it was never
@@ -316,7 +304,7 @@ tick 100   pos  49.69   atSetpoint true</code></pre>
           had already arrived at tick 67. One number in one place changed the timing of the whole mechanism.</p>
 
         <!-- ===================== LIMITS ===================== -->
-        <h2 id="limits"><span class="section-h"><span class="num">6</span> Where this does not help</span></h2>
+        <h2 id="limits">Where this does not help</h2>
         <p>Three honest limits, so you do not apply this everywhere out of habit.</p>
         <ul>
           <li><b>A value used in exactly one place, with an obvious meaning, is fine inline.</b> Moving it adds a hop
@@ -329,16 +317,16 @@ tick 100   pos  49.69   atSetpoint true</code></pre>
         </ul>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Does it belong</span></div>
+          <div class="challenge-head"><span class="ch-title">Does it belong</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which of these should move into <code>Constants.java</code>?</p>
             <div class="options">
               <label class="option" data-explain="A loop bound with an obvious meaning. Naming it kFour would be worse than leaving it."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>for (int i = 0; i &lt; 4; i++)</code>, looping over modules</span></label>
-              <label class="option" data-explain="Zero meaning stop is universally readable. Naming it adds a hop and clarifies nothing."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>pivot.set(0)</code>, to stop the arm</span></label>
-              <label class="option" data-correct data-explain="Yes. It is a device address, it will be referenced in more than one place eventually, and you will change it the first time a controller is swapped."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new SparkMax(3, ...)</code>, the arm's CAN ID</span></label>
+              <label class="option" data-explain="Zero meaning stop is universally readable. Naming it adds a hop and clarifies nothing."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>pivot.setThrottle(0)</code>, to stop the arm</span></label>
+              <label class="option" data-correct data-explain="Yes. It is a device address, it will be referenced in more than one place eventually, and you will change it the first time a controller is swapped."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new SparkMax(CANPort.CAN_S0, 3, ...)</code>, the arm's CAN ID</span></label>
               <label class="option" data-explain="That is a computation, not a value. There is nothing there to store."><input type="radio" name="q-bel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Math.abs(error)</code> in the PID check</span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
@@ -349,7 +337,7 @@ tick 100   pos  49.69   atSetpoint true</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="A k-prefixed name, grouped in a nested class named for the mechanism."
              data-lose="The k prefix marks it as a configured constant, and the nested class is named for the mechanism so you can type Constants.ArmConstants. and see everything the arm has.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The pattern</span></div>
+          <div class="challenge-head"><span class="ch-title">The pattern</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the constant and the reference to it.</p>
 <pre class="fib">public final class Constants {
@@ -370,7 +358,7 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
         <div class="challenge" data-kind="text"
              data-win="One. That is why constants live in one file."
              data-lose="One, the constant's definition. Without it you would be searching for the digit 0 across every file and trying to work out which zeros are ports.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Moving the port</span></div>
+          <div class="challenge-head"><span class="ch-title">Moving the port</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">PenguinBot's controller moves from port 0 to port 1. Your code uses
               <code>Constants.OperatorConstants.kDriverControllerPort</code> everywhere. How many lines do you
@@ -384,7 +372,7 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The limit of the idea</span></div>
+          <div class="challenge-head"><span class="ch-title">The limit of the idea</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You move <code>kIntakeCanId = 2</code> into <code>Constants.java</code>, but
               the physical SparkMax is still set to ID 5. What have you fixed?</p>
@@ -400,7 +388,7 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why no object</span></div>
+          <div class="challenge-head"><span class="ch-title">Why no object</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why can you write <code>Constants.ArmConstants.kP</code> without creating an
               object?</p>
@@ -416,37 +404,27 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Treating this as tidiness.</strong> It is the difference between a one line change and a
-                search across four files while a match is being called.</li>
-              <li><strong>Making every number a constant.</strong> A number used once with an obvious meaning is
-                clearer inline.</li>
-              <li><strong>Believing a constant makes the value correct.</strong> It makes it easy to change. Nothing
-                more.</li>
-              <li><strong>Trying to instantiate <code>Constants</code>.</strong> It is all static, which is why the
-                class has a private constructor.</li>
-              <li><strong>Assuming the constant reaches the hardware.</strong> Your code requests an ID. The device
-                is told its ID in the vendor client.</li>
-              <li><strong>Flat naming with no nesting.</strong> Then <code>kP</code> can only mean one mechanism, and
-                you end up with <code>kArmP</code> and <code>kDriveP</code>, which is the nesting you avoided,
-                spelled worse.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Treating this as tidiness.</strong> It is the difference between a one line change and a
+            search across four files while a match is being called.</li>
+          <li><strong>Making every number a constant.</strong> A number used once with an obvious meaning is
+            clearer inline.</li>
+          <li><strong>Believing a constant makes the value correct.</strong> It makes it easy to change. Nothing
+            more.</li>
+          <li><strong>Trying to instantiate <code>Constants</code>.</strong> It is all static, which is why the
+            class has a private constructor.</li>
+          <li><strong>Assuming the constant reaches the hardware.</strong> Your code requests an ID. The device
+            is told its ID in the vendor client.</li>
+          <li><strong>Flat naming with no nesting.</strong> Then <code>kP</code> can only mean one mechanism, and
+            you end up with <code>kArmP</code> and <code>kDriveP</code>, which is the nesting you avoided,
+            spelled worse.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>The numbers move into one file</h3>
-            </div>
+            <h3>Project: The numbers move into one file</h3>
           </div>
           <div class="exercise-body">
             <p><code>IntakeSubsystem</code> and <code>ArmSubsystem</code> are real subsystems now, with CAN IDs,
@@ -469,7 +447,7 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Constants.java · solution</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Constants.java</span></div>
 <pre><code class="language-java">public final class Constants {
 
     private Constants() { }        // never instantiated, it is all static
@@ -521,16 +499,16 @@ moveToward(Constants.<span class="blank" data-answer="ArmConstants"></span>.kSco
                 </div>
 
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">subsystems/ArmSubsystem.java · after</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">subsystems/ArmSubsystem.java (after)</span></div>
 <pre><code class="language-java">import static frc.robot.Constants.ArmConstants;
 import static frc.robot.Constants.RobotConstants;
 
 public class ArmSubsystem extends SubsystemBase {
 
     private final SparkMax pivot =
-        new SparkMax(ArmConstants.kPivotCanId, MotorType.kBrushless);
+        new SparkMax(CANPort.CAN_S0, ArmConstants.kPivotCanId, MotorType.kBrushless);
     private final SparkMax follower =
-        new SparkMax(ArmConstants.kFollowerCanId, MotorType.kBrushless);
+        new SparkMax(CANPort.CAN_S0, ArmConstants.kFollowerCanId, MotorType.kBrushless);
 
     private final PIDController pid =
         new PIDController(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD);
@@ -542,8 +520,8 @@ public class ArmSubsystem extends SubsystemBase {
     public void setSpeed(double speed) {
         double max  = RobotConstants.kMaxOutput;
         double safe = Math.max(-max, Math.min(max, speed));
-        pivot.set(safe);
-        follower.set(safe);
+        pivot.setThrottle(safe);
+        follower.setThrottle(safe);
     }
 
     public void goToScore()  { moveToward(ArmConstants.kScoreRotations);  }
@@ -554,7 +532,7 @@ public class ArmSubsystem extends SubsystemBase {
 
                 <p><b>The gearbox change is one line.</b></p>
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Constants.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Constants.java</span></div>
 <pre><code class="language-java">public static final double kScoreRotations = 14.0;</code></pre>
                 </div>
                 <p>Nothing in <code>ArmSubsystem</code>, <code>ArmToScoreCommand</code> or
@@ -579,23 +557,22 @@ public class ArmSubsystem extends SubsystemBase {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What is the main argument for <code>Constants.java</code>?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What is the main argument for <code>Constants.java</code>?</div>
               <div class="options">
-                <label class="option" data-explain="It makes the code slightly longer. The before and after in section 4 is honest about that."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes the code shorter and easier to read</span></label>
-                <label class="option" data-explain="There is no runtime difference at all. These compile to the same thing."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes the code run faster on the roboRIO</span></label>
+                <label class="option" data-explain="It makes the code slightly longer. The Before and after section is honest about that."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes the code shorter and easier to read</span></label>
+                <label class="option" data-explain="There is no runtime difference at all. These compile to the same thing."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes the code run faster on the Systemcore</span></label>
                 <label class="option" data-correct data-explain="Yes, and it is the reason that saves you at a competition rather than in the shop."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Change a shared value in one place</span></label>
                 <label class="option" data-explain="It is a convention the template encourages, not something the library requires."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">WPILib requires a Constants file to build</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does the <code>k</code> in <code>kScoreRotations</code> mean?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does the <code>k</code> in <code>kScoreRotations</code> mean?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, so you can tell at a glance that it is not a local variable."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A naming habit that marks a configured constant</span></label>
                 <label class="option" data-explain="That is the k in kP, which is a different use of the letter in a different context."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Constant of proportionality, as in physics</span></label>
@@ -605,7 +582,7 @@ public class ArmSubsystem extends SubsystemBase {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why nested classes instead of one flat list?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why nested classes instead of one flat list?</div>
               <div class="options">
                 <label class="option" data-explain="No performance difference. Both compile to the same static fields."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is faster</span></label>
                 <label class="option" data-explain="Java does not require it. A flat list of static finals compiles perfectly."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java requires nesting for <code>static final</code> fields</span></label>
@@ -615,7 +592,7 @@ public class ArmSubsystem extends SubsystemBase {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Which of these is <em>not</em> fixed by using constants?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Which of these is <em>not</em> fixed by using constants?</div>
               <div class="options">
                 <label class="option" data-explain="That is exactly what it fixes. It is the main argument for constants."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Changing the controller port in one place</span></label>
                 <label class="option" data-explain="It is now called kIntakeSpeed, so there is nothing to work out."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Knowing which <code>0.7</code> is the intake speed</span></label>
@@ -624,13 +601,13 @@ public class ArmSubsystem extends SubsystemBase {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 7 done. Every number has a name and one home.</b><span>Next: connecting a controller so a human can actually drive this thing.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -638,8 +615,9 @@ public class ArmSubsystem extends SubsystemBase {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

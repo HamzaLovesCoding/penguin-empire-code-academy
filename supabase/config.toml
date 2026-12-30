@@ -9,3 +9,8 @@ minimum_password_length = 6
 enable_signup = true
 # Usernames map to placeholder addresses that can't receive mail (account.js).
 enable_confirmations = false
+
+# Students who lost their password have no session. The function verifies a
+# single-use recovery code before calling the server-only Auth admin API.
+[functions.reset-password]
+verify_jwt = false

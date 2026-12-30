@@ -6,61 +6,43 @@
   <title>Phase 1 Exam · Java &amp; OOP · Penguin Empire 2551</title>
   <meta name="description" content="Twenty-five questions across five sections. Each section scores separately, so a weak score tells you exactly which unit to re-read before starting robot code." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
-<body data-page="exam">
+<body data-page="exam" data-exam="java">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--ocean">Phase 1 exam</span>
-        <h1 style="margin-top:12px">Java &amp; Object-Oriented Programming</h1>
-        <p>Prove you are ready for robot code. Twenty-five questions across five sections, mostly reading code
-          rather than reciting definitions.</p>
+        <h1>Java &amp; Object-Oriented Programming</h1>
+        <p>Read Java, trace the output and write the missing code. Take each section at your own pace.</p>
+        <div class="lesson-meta"><span class="meta-item">Phase 1 exam</span></div>
       </div>
     </div>
 
-    <div class="container" style="padding-block: var(--s-8)">
+    <div class="container">
+      <div data-exam-summary></div>
       <div class="prose">
 
-        <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
-          <div class="c-title">How this is scored</div>
-          <div class="c-body">
-            <p>Each section scores separately and on purpose. One overall number tells you almost nothing. Five
-              section scores tell you <strong>which unit to re-read</strong>.</p>
-            <ul>
-              <li><b>4 or 5 out of 5</b> in a section means you are solid there.</li>
-              <li><b>3 out of 5</b> means re-skim that unit before build season.</li>
-              <li><b>2 or fewer</b> means work back through that unit properly. It will cost you an hour now and
-                save you a weekend in February.</li>
-            </ul>
-            <p>Nothing is timed and nothing is recorded. Wrong answers explain themselves, so read the explanation
-              even when you guessed right.</p>
-          </div>
-        </div>
-
         <!-- ===================== SECTION 1 ===================== -->
-        <h2 id="s1"><span class="section-h"><span class="num">1</span> Types, operators and strings</span></h2>
+        <h2 id="s1">Section 1: Types, operators and strings</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 1</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What does <code>System.out.println(7 / 2);</code> print?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What does <code>System.out.println(7 / 2);</code> print?</div>
               <div class="options">
                 <label class="option" data-explain="That would be true if either side were a decimal. Both are int, so Java does integer division."><input type="radio" name="j1q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">3.5</span></label>
                 <label class="option" data-correct data-explain="Correct. Both operands are int, so the remainder is discarded rather than rounded. Write 7 / 2.0 to get 3.5."><input type="radio" name="j1q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">3</span></label>
@@ -71,7 +53,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Two <code>String</code> variables both hold the text <code>"arm"</code>. Which comparison reliably returns true?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Two <code>String</code> variables both hold the text <code>"arm"</code>. Which comparison reliably returns true?</div>
               <div class="options">
                 <label class="option" data-explain="== compares whether they are the same object in memory. It sometimes appears to work for short literals, which is what makes it dangerous."><input type="radio" name="j1q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>a == b</code></span></label>
                 <label class="option" data-explain="That is not a Java operator. Java has no === at all."><input type="radio" name="j1q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>a === b</code></span></label>
@@ -82,7 +64,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> What type should a motor output be?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> What type should a motor output be?</div>
               <div class="options">
                 <label class="option" data-explain="An int could only ever be -1, 0 or 1, which throws away every speed in between."><input type="radio" name="j1q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>int</code></span></label>
                 <label class="option" data-correct data-explain="Yes. Outputs run from -1.0 to 1.0 with everything in between, so they need a decimal type."><input type="radio" name="j1q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>double</code></span></label>
@@ -93,7 +75,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> <code>double x = 0.6;</code> Which expression clamps <code>x</code> to at most 0.8 in either direction?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> <code>double x = 0.6;</code> Which expression clamps <code>x</code> to at most 0.8 in either direction?</div>
               <div class="options">
                 <label class="option" data-explain="That caps the top but lets any negative value through, so full reverse is unprotected."><input type="radio" name="j1q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Math.min(0.8, x)</code></span></label>
                 <label class="option" data-explain="That caps the bottom but lets any large positive value through."><input type="radio" name="j1q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Math.max(-0.8, x)</code></span></label>
@@ -104,7 +86,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> How many times does the inner body run?
+              <div class="cp-prompt"><span class="qn">5.</span> How many times does the inner body run?
                 <div class="code" style="margin-top:10px"><pre><code>for (int r = 0; r &lt; 3; r++)
     for (int c = 0; c &lt; 4; c++)
         System.out.println(r + "," + c);</code></pre></div>
@@ -123,18 +105,16 @@
         </div>
 
         <!-- ===================== SECTION 2 ===================== -->
-        <h2 id="s2"><span class="section-h"><span class="num">2</span> Methods and scope</span></h2>
+        <h2 id="s2">Section 2: Methods and scope</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 2</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q6.</span> What is wrong with this method?
+              <div class="cp-prompt"><span class="qn">6.</span> What is wrong with this method?
                 <div class="code" style="margin-top:10px"><pre><code>public double clamp(double value) {
     if (value &gt; 0.8) {
         return 0.8;
@@ -151,7 +131,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q7.</span> A variable declared inside a <code>for</code> loop body is used after the loop closes. What happens?</div>
+              <div class="cp-prompt"><span class="qn">7.</span> A variable declared inside a <code>for</code> loop body is used after the loop closes. What happens?</div>
               <div class="options">
                 <label class="option" data-explain="It keeps its last value only inside the block where it was declared. Outside, it does not exist at all."><input type="radio" name="j2q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It holds the last value from the loop</span></label>
                 <label class="option" data-explain="This is caught at compile time, not at runtime. You never get to run it."><input type="radio" name="j2q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A NullPointerException at runtime</span></label>
@@ -162,7 +142,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q8.</span> Two methods are named <code>setSpeed</code>, one taking a <code>double</code> and one taking a <code>double</code> and a <code>boolean</code>. What is that?</div>
+              <div class="cp-prompt"><span class="qn">8.</span> Two methods are named <code>setSpeed</code>, one taking a <code>double</code> and one taking a <code>double</code> and a <code>boolean</code>. What is that?</div>
               <div class="options">
                 <label class="option" data-explain="Overriding is replacing a parent class's method in a subclass. These are in the same class."><input type="radio" name="j2q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Overriding</span></label>
                 <label class="option" data-explain="It compiles fine. Duplicate names are only an error when the parameter lists match too."><input type="radio" name="j2q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A compile error</span></label>
@@ -173,7 +153,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q9.</span> What does a <code>void</code> method return?</div>
+              <div class="cp-prompt"><span class="qn">9.</span> What does a <code>void</code> method return?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. It does work rather than producing a value, though a bare return can still be used to exit early."><input type="radio" name="j2q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing</span></label>
                 <label class="option" data-explain="null is a value you can return from a method whose return type is an object. void returns nothing at all."><input type="radio" name="j2q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>null</code></span></label>
@@ -184,7 +164,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q10.</span> Why put the clamp inside a subsystem's <code>setSpeed</code> method rather than at each call site?</div>
+              <div class="cp-prompt"><span class="qn">10.</span> Why put the clamp inside a subsystem's <code>setSpeed</code> method rather than at each call site?</div>
               <div class="options">
                 <label class="option" data-explain="Speed is identical. It is the same arithmetic wherever it runs."><input type="radio" name="j2q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It runs faster inside the subsystem</span></label>
                 <label class="option" data-explain="It adds a method rather than removing code. The benefit is correctness, not brevity."><input type="radio" name="j2q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes each file shorter and tidier</span></label>
@@ -199,18 +179,16 @@
         </div>
 
         <!-- ===================== SECTION 3 ===================== -->
-        <h2 id="s3"><span class="section-h"><span class="num">3</span> Arrays, collections and errors</span></h2>
+        <h2 id="s3">Section 3: Arrays, collections and errors</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 3</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q11.</span> <code>int[] ids = { 14, 15, 16, 17 };</code> What is <code>ids[4]</code>?</div>
+              <div class="cp-prompt"><span class="qn">11.</span> <code>int[] ids = { 14, 15, 16, 17 };</code> What is <code>ids[4]</code>?</div>
               <div class="options">
                 <label class="option" data-explain="Indexes start at zero, so the valid range is 0 to 3 and 17 is at index 3."><input type="radio" name="j3q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">17, the last value in the array</span></label>
                 <label class="option" data-correct data-explain="Right. Four slots means indexes 0 through 3, and asking for 4 throws at runtime rather than at compile time."><input type="radio" name="j3q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An ArrayIndexOutOfBoundsException</span></label>
@@ -221,7 +199,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q12.</span> How do you get the number of items in an <code>ArrayList</code> versus an array?</div>
+              <div class="cp-prompt"><span class="qn">12.</span> How do you get the number of items in an <code>ArrayList</code> versus an array?</div>
               <div class="options">
                 <label class="option" data-explain="Reversed. The array is the one with the field."><input type="radio" name="j3q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>.length</code> for the ArrayList, <code>.size()</code> for the array</span></label>
                 <label class="option" data-explain="A String uses .length(), which is a third variation and worth keeping straight."><input type="radio" name="j3q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>.length()</code> for both</span></label>
@@ -232,7 +210,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q13.</span> What causes a <code>NullPointerException</code>?</div>
+              <div class="cp-prompt"><span class="qn">13.</span> What causes a <code>NullPointerException</code>?</div>
               <div class="options">
                 <label class="option" data-explain="That is an ArithmeticException, and only for integer division. Dividing a double by zero gives infinity."><input type="radio" name="j3q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Dividing an int by zero</span></label>
                 <label class="option" data-explain="Assigning null is completely legal. It is what you do with it afterwards that throws."><input type="radio" name="j3q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Assigning null to a variable that had a value</span></label>
@@ -243,7 +221,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q14.</span> Why does <code>if (s != null &amp;&amp; s.length() &gt; 0)</code> not throw when <code>s</code> is null?</div>
+              <div class="cp-prompt"><span class="qn">14.</span> Why does <code>if (s != null &amp;&amp; s.length() &gt; 0)</code> not throw when <code>s</code> is null?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. && stops as soon as the left side is false, because the whole expression cannot possibly be true. The right side never runs."><input type="radio" name="j3q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>&amp;&amp;</code> stops evaluating once the left side is false</span></label>
                 <label class="option" data-explain="Java does not reorder your conditions. It evaluates them left to right as written."><input type="radio" name="j3q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java reorders the checks so null comes first</span></label>
@@ -254,7 +232,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q15.</span> Which structure suits a fixed list of four swerve module CAN IDs that never changes size?</div>
+              <div class="cp-prompt"><span class="qn">15.</span> Which structure suits a fixed list of four swerve module CAN IDs that never changes size?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. The size is known and fixed, so an array says that plainly and costs nothing."><input type="radio" name="j3q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An array</span></label>
                 <label class="option" data-explain="It would work, and you would be paying for growth you will never use and signalling that the size might change."><input type="radio" name="j3q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An ArrayList</span></label>
@@ -269,18 +247,16 @@
         </div>
 
         <!-- ===================== SECTION 4 ===================== -->
-        <h2 id="s4"><span class="section-h"><span class="num">4</span> Object-oriented programming</span></h2>
+        <h2 id="s4">Section 4: Object-oriented programming</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 4</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q16.</span> What does this print?
+              <div class="cp-prompt"><span class="qn">16.</span> What does this print?
                 <div class="code" style="margin-top:10px"><pre><code>class Appliance { public void use() { System.out.println("appliance"); } }
 class Oven extends Appliance { public void use() { System.out.println("baking"); } }
 
@@ -297,18 +273,18 @@ a.use();</code></pre></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q17.</span> What is the difference between a class and an object?</div>
+              <div class="cp-prompt"><span class="qn">17.</span> What is the difference between a class and an object?</div>
               <div class="options">
                 <label class="option" data-explain="They are not interchangeable words. One is a description, the other is a thing that exists at runtime."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing, they are two words for the same thing</span></label>
-                <label class="option" data-explain="Reversed. You write classes and create objects from them with new."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An object is the blueprint; a class is built from it</span></label>
-                <label class="option" data-correct data-explain="Right. One ArmSubsystem class, and exactly one ArmSubsystem object, which is the rule that stops two objects fighting over one motor."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A class is the blueprint; an object is built from it</span></label>
+                <label class="option" data-explain="Reversed. You write classes and create objects from them with new."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An object is the blueprint and a class is built from it</span></label>
+                <label class="option" data-correct data-explain="Right. One ArmSubsystem class, and exactly one ArmSubsystem object, which is the rule that stops two objects fighting over one motor."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A class is the blueprint and an object is built from it</span></label>
                 <label class="option" data-explain="Both live in files. The distinction is about blueprint versus instance, not about where the code sits."><input type="radio" name="j4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A class is in a file, an object is not</span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q18.</span> Why does <code>Constants.kMaxOutput</code> need no <code>new</code>?</div>
+              <div class="cp-prompt"><span class="qn">18.</span> Why does <code>Constants.kMaxOutput</code> need no <code>new</code>?</div>
               <div class="options">
                 <label class="option" data-explain="final means it cannot be reassigned. That is a separate property and does not affect how you reach it."><input type="radio" name="j4q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because it is <code>final</code> and never changes</span></label>
                 <label class="option" data-explain="The type has nothing to do with it. An instance double would still need an object."><input type="radio" name="j4q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because it is a <code>double</code></span></label>
@@ -319,7 +295,7 @@ a.use();</code></pre></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q19.</span> A field is <code>private</code>. What does that buy you?</div>
+              <div class="cp-prompt"><span class="qn">19.</span> A field is <code>private</code>. What does that buy you?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, and it is what lets a subsystem promise that nothing else touches its motor and have the compiler enforce it."><input type="radio" name="j4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only the class's own methods can reach it</span></label>
                 <label class="option" data-explain="Access modifiers have no runtime cost. This is about what other code is permitted to do."><input type="radio" name="j4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Faster access from inside the class</span></label>
@@ -330,7 +306,7 @@ a.use();</code></pre></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q20.</span> When would you choose an interface over an abstract class?</div>
+              <div class="cp-prompt"><span class="qn">20.</span> When would you choose an interface over an abstract class?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. An interface says 'can do this', an abstract class says 'is a kind of this', and you can implement many interfaces but extend only one class."><input type="radio" name="j4q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When unrelated classes all need the same capability</span></label>
                 <label class="option" data-explain="Interfaces hold no state at all. If you need fields, that is an abstract class."><input type="radio" name="j4q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When you need to store fields shared by children</span></label>
@@ -345,13 +321,13 @@ a.use();</code></pre></div>
         </div>
 
         <!-- ===================== SECTION 5 ===================== -->
-        <h2 id="s5"><span class="section-h"><span class="num">5</span> Writing code yourself</span></h2>
+        <h2 id="s5">Section 5: Writing code yourself</h2>
         <p>Five short pieces of code to complete. These are graded the same way the lesson challenges are.</p>
 
         <div class="challenge" data-kind="fib"
              data-win="That is a complete class skeleton: a private field, a constructor that sets it, and a method that uses it."
              data-lose="A constructor has the same name as the class and no return type. Use this to tell the field apart from the parameter when they share a name.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q21 · A class with a constructor</span></div>
+          <div class="challenge-head"><span class="ch-title">21. A class with a constructor</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the class.</p>
 <pre class="fib">public class Intake {
@@ -372,7 +348,7 @@ a.use();</code></pre></div>
         <div class="challenge" data-kind="fib"
              data-win="Extends the parent, marks the replacement with @Override, and calls the parent's version through super."
              data-lose="extends names the parent class. @Override tells the compiler you meant to replace a method, so it errors if you misspell the name. super calls the parent's version.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q22 · Inheritance</span></div>
+          <div class="challenge-head"><span class="ch-title">22. Inheritance</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the subclass.</p>
 <pre class="fib">public class Oven <span class="blank" data-answer="extends"></span> Appliance {
@@ -394,7 +370,7 @@ a.use();</code></pre></div>
         <div class="challenge" data-kind="text"
              data-win="6. The loop runs while i is less than 4, so i takes the values 0, 1, 2 and 3, and 0 + 1 + 2 + 3 is 6."
              data-lose="6. i takes the values 0, 1, 2 and 3, because the loop stops as soon as i reaches 4. Adding those gives 6, not 10.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Q23 · Trace the loop</span></div>
+          <div class="challenge-head"><span class="ch-title">23. Trace the loop</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What does this print?</p>
             <div class="code" style="margin-bottom:12px"><pre><code>int total = 0;
@@ -413,7 +389,7 @@ System.out.println(total);</code></pre></div>
         <div class="challenge" data-kind="text"
              data-win="3. Both operands are int, so Java does integer division and discards the remainder."
              data-lose="3. This is the integer division trap. Both sides are int, so 7 / 2 is 3 and the .5 is thrown away rather than rounded.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Q24 · Types matter</span></div>
+          <div class="challenge-head"><span class="ch-title">24. Types matter</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What does this print?</p>
             <div class="code" style="margin-bottom:12px"><pre><code>int a = 7;
@@ -430,7 +406,7 @@ System.out.println(a / b);</code></pre></div>
         <div class="challenge" data-kind="fib"
              data-win="A lambda with no arguments, running one line when something else decides to. You will write hundreds of these in Phase 2."
              data-lose="A lambda with no parameters starts with an empty pair of parentheses, then the arrow, then the code to run.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q25 · A lambda</span></div>
+          <div class="challenge-head"><span class="ch-title">25. A lambda</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the lambda that runs the intake when something calls it.</p>
 <pre class="fib">Runnable r = <span class="blank" data-answer="()"></span> <span class="blank" data-answer="->"></span> intake.runRoller(0.7);</pre>
@@ -442,24 +418,25 @@ System.out.println(a / b);</code></pre></div>
           </div>
         </div>
 
+        <div data-exam-finish></div>
+
         <!-- ===================== AFTER ===================== -->
-        <h2 id="after"><span class="section-h"><span class="num">6</span> What your scores mean</span></h2>
+        <h2 id="after">What your scores mean</h2>
 
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Weak section</th><th>Go back to</th></tr></thead>
             <tbody>
-              <tr><td>1 · Types, operators and strings</td><td>Java units J1 and J2</td></tr>
-              <tr><td>2 · Methods and scope</td><td>Java unit J3</td></tr>
-              <tr><td>3 · Arrays, collections and errors</td><td>Java unit J4</td></tr>
-              <tr><td>4 · Object-oriented programming</td><td>Java unit J5. This is the one that matters most for Phase 2</td></tr>
-              <tr><td>5 · Writing code</td><td>The Alice's Kitchen capstone, J6</td></tr>
+              <tr><td>1. Types, operators and strings</td><td>Java units J1 and J2</td></tr>
+              <tr><td>2. Methods and scope</td><td>Java unit J3</td></tr>
+              <tr><td>3. Arrays, collections and errors</td><td>Java unit J4</td></tr>
+              <tr><td>4. Object-oriented programming</td><td>Java unit J5. This is the one that matters most for Phase 2</td></tr>
+              <tr><td>5. Writing code</td><td>The Alice's Kitchen capstone, J6</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Section 4 is the one to take seriously</div>
           <div class="c-body"><p>Phase 2 is object-oriented from its second lesson onward. A subsystem is a class
             with private fields. A command extends an abstract class and overrides four methods. The scheduler holds
@@ -475,6 +452,7 @@ System.out.println(a / b);</code></pre></div>
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

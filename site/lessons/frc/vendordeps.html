@@ -6,14 +6,15 @@
   <title>Vendor Libraries (REVLib) · Penguin Empire 2551</title>
   <meta name="description" content="Why SparkMax does not exist in a fresh WPILib project, how to install REVLib as a vendordep, and how to tell a missing library from a class that was removed for good." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-vendordeps">
   <main id="main" class="content">
@@ -21,29 +22,20 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 2 · The Toolchain</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 2</span>
         <h1 class="lesson-title">Vendor Libraries (REVLib)</h1>
         <p class="lesson-lede">Type <code>SparkMax</code> into a brand new project and it will not resolve. Nothing is
           wrong with your spelling. The class is not there yet.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 15 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: WPILib + VS Code</span>
+          <span class="meta-item">Unit 2</span>
+          <span class="meta-item">15 min</span>
+          <span class="meta-item">Needs: WPILib + VS Code</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Install REVLib into a robot project and explain why <code>SparkMax</code> does not exist until you do.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Install REVLib into a robot project and explain why <code>SparkMax</code> does not exist until you do.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -65,10 +57,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The import that will never resolve</div>
           <div class="c-body">
             <p>The team sat down to program the ChairBot with the Jaguar motor controllers they already owned. They
@@ -86,8 +77,8 @@
         </div>
 
         <!-- ===================== WHAT ===================== -->
-        <h2 id="what"><span class="section-h"><span class="num">2</span> What a vendor library is</span></h2>
-        <p>WPILib is the core framework. It knows about the roboRIO, the Driver Station, timing, math, and the
+        <h2 id="what">What a vendor library is</h2>
+        <p>WPILib is the core framework. It knows about the Systemcore, the Driver Station, timing, math, and the
           command based structure. It knows nothing at all about REV's or CTRE's hardware.</p>
         <p>Each hardware vendor ships a <strong>vendor library</strong> so their devices can be used from Java.</p>
 
@@ -112,22 +103,21 @@
         </ul>
 
         <!-- ===================== READ ===================== -->
-        <h2 id="read"><span class="section-h"><span class="num">3</span> Reading a package root</span></h2>
+        <h2 id="read">Reading a package root</h2>
         <p>You can tell where a class comes from without looking anything up. Read the start of the package name.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">imports, decoded</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.math.controller.PIDController;   // edu.wpi.first = WPILib, always present
-import com.revrobotics.spark.SparkMax;                // com.revrobotics = REV, needs REVLib
-import com.ctre.phoenix6.hardware.TalonFX;            // com.ctre = CTRE, needs Phoenix</code></pre>
+          <div class="code-head"><span class="code-file">Imports, decoded</span></div>
+<pre><code class="language-java">import org.wpilib.math.controller.PIDController; // WPILib
+import org.wpilib.hardware.bus.CANPort;          // WPILib
+import com.revrobotics.spark.SparkMax;           // REVLib
+import com.ctre.phoenix6.hardware.TalonFX;       // Phoenix 6</code></pre>
         </div>
 
-        <p>When an import will not resolve, read the root first. <code>edu.wpi.first</code> failing is unusual and
-          usually means a broken project. <code>com.</code> anything failing almost always means a vendor library is
-          not installed.</p>
+        <p>Check the package root. In 2027, WPILib imports begin with <code>org.wpilib</code>. An older <code>edu.wpi.first</code> import may need migration. If the failing class starts with <code>com.revrobotics</code> or <code>com.ctre</code>, check that vendor’s dependency and version.</p>
 
         <!-- ===================== INSTALL ===================== -->
-        <h2 id="install"><span class="section-h"><span class="num">4</span> Installing REVLib</span></h2>
+        <h2 id="install">Installing REVLib</h2>
         <p>WPILib's VS Code has a vendor dependency manager. There are two routes and both end in the same place.</p>
 
         <p><strong>From the list.</strong> Open the WPILib vendor dependencies view, find REVLib under the available
@@ -138,30 +128,29 @@ import com.ctre.phoenix6.hardware.TalonFX;            // com.ctre = CTRE, needs 
           <strong>Install new library (online)</strong>, and paste the vendor's JSON URL. REV's is:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">REVLib · online install URL</span><span class="code-spacer"></span></div>
-<pre><code>https://software-metadata.revrobotics.com/REVLib-2026.json</code></pre>
+          <div class="code-head"><span class="code-file">REVLib online install URL</span></div>
+<pre><code>https://software-metadata.revrobotics.com/REVLib-2027.json</code></pre>
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Verify for current season</div>
-          <div class="c-body"><p>That URL has the season in it. Next year it will be a different number, and using an
-            old one silently installs an old library. Take the URL from REV's current documentation rather than from
-            a lesson, a forum post, or a teammate's notes.</p></div>
+          <div class="c-title">Match the project year</div>
+          <div class="c-body"><p>This URL is for the <a href="/reference/docs.html#season-2027">2027 beta project</a>.
+            Check the version in your installed vendor file against the team's project before deploying.</p></div>
         </div>
 
         <p>After installing, rebuild. Then type <code>SparkMax</code> and take the autocomplete. The import appears at
           the top of the file on its own:</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">IntakeSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">IntakeSubsystem.java</span></div>
 <pre><code class="language-java">// added for you when you accept the autocomplete
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
         </div>
 
         <!-- ===================== JSON ===================== -->
-        <h2 id="json"><span class="section-h"><span class="num">5</span> What the vendordep file is</span></h2>
+        <h2 id="json">What the vendordep file is</h2>
         <p>Installing a vendor library does not copy source code into your project. It writes one short JSON file
           into <code>vendordeps/</code> naming the library, its version, and where Gradle should fetch it from.
           Gradle downloads the actual library at build time.</p>
@@ -181,7 +170,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
         </div>
 
         <!-- ===================== GONE ===================== -->
-        <h2 id="gone"><span class="section-h"><span class="num">6</span> Missing, or gone for good</span></h2>
+        <h2 id="gone">Missing, or gone for good</h2>
         <p>Back to the two problems from the top of the page. Here is how to tell them apart in under a minute.</p>
 
         <div class="tablewrap">
@@ -200,17 +189,17 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
           If one class out of many is red, that class moved or was removed.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- predict -->
         <div class="challenge" data-kind="text"
              data-win="REVLib. SparkMax is not part of WPILib. It arrives with REV's vendor library, per project."
              data-lose="Nothing is wrong with the code. SparkMax lives in REVLib, which is not installed in this project yet.">
-          <div class="challenge-head"><span class="ch-kind">Predict the error</span><span class="ch-title">What is missing?</span></div>
+          <div class="challenge-head"><span class="ch-title">What is missing?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You typed this into a brand new project and both class names are underlined
               in red.</p>
-            <pre class="fib">SparkMax roller = new SparkMax(2, MotorType.kBrushless);</pre>
+            <pre class="fib">SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);</pre>
             <p class="challenge-prompt">In a few words, what is missing?</p>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="e.g. the something library" data-answer="revlib|rev lib|the rev library|vendordep|the vendor library|revlib isn't installed|rev library|revlib is not installed|the revlib vendordep" aria-label="Your answer" />
@@ -222,11 +211,11 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
 
         <!-- mcq wpilib class -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Which one is WPILib?</span></div>
+          <div class="challenge-head"><span class="ch-title">Which one is WPILib?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which of these classes needs <em>no</em> vendor library?</p>
             <div class="options">
-              <label class="option" data-correct data-explain="Yes. edu.wpi.first is WPILib's package root, so it is present in every project with no vendordep at all."><input type="radio" name="q-pkg" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>edu.wpi.first.math.controller.PIDController</code></span></label>
+              <label class="option" data-correct data-explain="Yes. org.wpilib is WPILib’s 2027 package root, so it is present in every project with no vendordep at all."><input type="radio" name="q-pkg" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>org.wpilib.math.controller.PIDController</code></span></label>
               <label class="option" data-explain="com.revrobotics is REV's package root, so this is a vendor class."><input type="radio" name="q-pkg" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>com.revrobotics.spark.config.SparkMaxConfig</code></span></label>
               <label class="option" data-explain="com.ctre is CTRE's package root. That one needs the Phoenix library."><input type="radio" name="q-pkg" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>com.ctre.phoenix6.hardware.TalonFX</code></span></label>
               <label class="option" data-explain="Still REV. The class name changed but the package root did not."><input type="radio" name="q-pkg" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>com.revrobotics.RelativeEncoder</code></span></label>
@@ -238,7 +227,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
 
         <!-- mcq gone -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Two kinds of missing</span></div>
+          <div class="challenge-head"><span class="ch-title">Two kinds of missing</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your import will not resolve. Which of these means the class is gone for
               good, rather than just uninstalled?</p>
@@ -257,7 +246,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="Those three facts explain why the same class has two different names in two of your team's repositories."
              data-lose="Per project, recorded as a JSON file in vendordeps, pinned to a version. That is why an old repo still compiles against an old API.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Three facts</span></div>
+          <div class="challenge-head"><span class="ch-title">Three facts</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the sentence.</p>
 <pre class="fib">Vendor libraries are installed <span class="blank" data-answer="per project|per-project|by project|perproject"></span>,
@@ -271,37 +260,27 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking SparkMax is part of WPILib.</strong> It is REV's class from REV's library. WPILib
-                knows nothing about SparkMaxes until you install REVLib.</li>
-              <li><strong>"I installed REVLib last time."</strong> Vendordeps are per project. Every new project
-                starts empty.</li>
-              <li><strong>Reading a red squiggle as a typo.</strong> Check whether the library is installed before
-                you doubt your spelling, and read the package root.</li>
-              <li><strong>Assuming last year's code compiles this year.</strong> Last year's project pins last year's
-                library. <code>CANSparkMax</code> became <code>SparkMax</code>, and Jaguar support disappeared
-                entirely.</li>
-              <li><strong>Expecting to edit the vendor's code.</strong> Installing writes a small JSON record.
-                Gradle fetches the library at build time and you never touch it.</li>
-              <li><strong>Leaving <code>vendordeps/</code> out of version control.</strong> The next person to clone
-                your project gets imports that fail for no visible reason.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Thinking SparkMax is part of WPILib.</strong> It is REV's class from REV's library. WPILib
+            knows nothing about SparkMaxes until you install REVLib.</li>
+          <li><strong>"I installed REVLib last time."</strong> Vendordeps are per project. Every new project
+            starts empty.</li>
+          <li><strong>Reading a red squiggle as a typo.</strong> Check whether the library is installed before
+            you doubt your spelling, and read the package root.</li>
+          <li><strong>Assuming last year's code compiles this year.</strong> Last year's project pins last year's
+            library. <code>CANSparkMax</code> became <code>SparkMax</code>, and Jaguar support disappeared
+            entirely.</li>
+          <li><strong>Expecting to edit the vendor's code.</strong> Installing writes a small JSON record.
+            Gradle fetches the library at build time and you never touch it.</li>
+          <li><strong>Leaving <code>vendordeps/</code> out of version control.</strong> The next person to clone
+            your project gets imports that fail for no visible reason.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Make SparkMax resolve</h3>
-            </div>
+            <h3>Project: Make SparkMax resolve</h3>
           </div>
           <div class="exercise-body">
             <p>You created the <code>PenguinBot</code> project last lesson and it builds clean. It cannot talk to a
@@ -324,8 +303,9 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
                   type. After installing REVLib and rebuilding, the same word autocompletes and this line appears at
                   the top of the file:</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">RobotContainer.java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import com.revrobotics.spark.SparkMax;</code></pre>
+                  <div class="code-head"><span class="code-file">RobotContainer.java</span></div>
+<pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;</code></pre>
                 </div>
                 <p>The <code>vendordeps/</code> folder now holds a JSON file naming the library, its version, and
                   where Gradle fetches it from. That file is the entire installation.</p>
@@ -341,13 +321,12 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Why does <code>SparkMax</code> not exist in a brand new WPILib project?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Why does <code>SparkMax</code> not exist in a brand new WPILib project?</div>
               <div class="options">
                 <label class="option" data-explain="You cannot import a class that is not in the project at all."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">You just need to add the import line</span></label>
                 <label class="option" data-correct data-explain="Correct. Install REVLib, rebuild, and it appears."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It lives in REVLib, which is not installed yet</span></label>
@@ -357,7 +336,7 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Where is the record of an installed vendor library kept?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Where is the record of an installed vendor library kept?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes, and Gradle reads it at build time to fetch the library."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A JSON file in the <code>vendordeps/</code> folder</span></label>
                 <label class="option" data-explain="Constants.java is for your tunable numbers, which is Unit 7."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In <code>Constants.java</code>, with the IDs</span></label>
@@ -367,7 +346,7 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Reading <code>com.revrobotics.spark.SparkMax</code>, how do you know it is a vendor class?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Reading <code>com.revrobotics.spark.SparkMax</code>, how do you know it is a vendor class?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Exactly. That prefix is the tell, every time."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Its package root is <code>com.revrobotics</code></span></label>
                 <label class="option" data-explain="That is your own folder, not a package root."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It gets used in <code>subsystems/</code> files</span></label>
@@ -377,22 +356,22 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> An import worked in last season's repository and fails in yours. Most likely reason?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> An import worked in last season's repository and fails in yours. Most likely reason?</div>
               <div class="options">
                 <label class="option" data-explain="Possible, and it is not the first thing to suspect when a whole season has passed."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">You typed the import wrong</span></label>
                 <label class="option" data-explain="Java version is rarely the cause of a single unresolved vendor class."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">You are on a different Java version</span></label>
-                <label class="option" data-explain="The roboRIO is not involved in whether your project compiles."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your roboRIO needs imaging for this season</span></label>
+                <label class="option" data-explain="The Systemcore is not involved in whether your project compiles."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your Systemcore needs imaging for this season</span></label>
                 <label class="option" data-correct data-explain="Right. Each project pins its own version, and class names change or disappear between seasons."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">That repo pins an older library version</span></label>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Your project can see REV hardware now.</b><span>Next: the desktop tools that configure that hardware directly.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -400,8 +379,9 @@ recorded in a <span class="blank" data-answer="json|JSON|json file|vendordep"></
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

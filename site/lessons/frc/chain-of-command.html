@@ -6,14 +6,15 @@
   <title>The Chain of Command · Penguin Empire 2551</title>
   <meta name="description" content="RobotContainer to Command to Subsystem to Motor. The four layers of a command-based robot, why a behaviour needs an end, and a live scheduler you can watch run." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-chain-of-command">
   <main id="main" class="content">
@@ -21,29 +22,20 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 3 · Project Anatomy</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 3</span>
         <h1 class="lesson-title">The Chain of Command</h1>
         <p class="lesson-lede">Four layers, in one direction, every time. This is the most important idea in Phase 2,
           and everything from Unit 7 onward is built on it.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: The src Tree</span>
+          <span class="meta-item">Unit 3</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: The src Tree</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Given any piece of robot behaviour, say which of the four layers it belongs in and why.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Given any piece of robot behaviour, say which of the four layers it belongs in and why.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -66,10 +58,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The flywheel</div>
           <div class="c-body">
             <p>A flywheel is a heavy spinning disc. It is hard to get moving and, once moving, it stays moving. You
@@ -87,7 +78,7 @@
         </div>
 
         <!-- ===================== FOUR ===================== -->
-        <h2 id="four"><span class="section-h"><span class="num">2</span> The four layers</span></h2>
+        <h2 id="four">The four layers</h2>
         <p>This diagram is the backbone of the whole track. Learn it in this exact order.</p>
 
         <div class="diagram">
@@ -108,16 +99,16 @@
         </ul>
 
         <!-- ===================== SUBSYSTEM ===================== -->
-        <h2 id="subsystem"><span class="section-h"><span class="num">3</span> Subsystems own hardware</span></h2>
+        <h2 id="subsystem">Subsystems own hardware</h2>
         <p>A <strong>subsystem</strong> is one mechanism. It holds the motor objects for that mechanism, and it
           exposes methods that describe what the mechanism can do. Nothing outside it ever sees a motor.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">IntakeSubsystem.java · shape only</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">IntakeSubsystem.java, shape only</span></div>
 <pre><code class="language-java">public class IntakeSubsystem extends SubsystemBase {
 
     // 1. the hardware this mechanism owns, and nobody else touches
-    private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
+    private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
 
     // 2. verbs the rest of the robot is allowed to use
     public void runRoller(double speed) { }
@@ -134,7 +125,7 @@
           project keeps working, because none of them knew there was one motor to begin with.</p>
 
         <!-- ===================== COMMAND ===================== -->
-        <h2 id="command"><span class="section-h"><span class="num">4</span> Commands have an end</span></h2>
+        <h2 id="command">Commands have an end</h2>
         <p>A <strong>command</strong> is one behaviour, and its defining feature is that it can say when it is done.
           It has four methods, and WPILib runs them on the robot's 20 ms loop.</p>
 
@@ -151,7 +142,6 @@
         </div>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
           <div class="c-title">Two names people mix up</div>
           <div class="c-body"><p><code>execute()</code> belongs to a <strong>command</strong> and only runs while
             that command is scheduled. <code>periodic()</code> belongs to a <strong>subsystem</strong> and always
@@ -164,7 +154,7 @@
           when it is done.</p>
 
         <!-- ===================== CONTAINER ===================== -->
-        <h2 id="container"><span class="section-h"><span class="num">5</span> RobotContainer wires it up</span></h2>
+        <h2 id="container">RobotContainer wires it up</h2>
         <p><code>RobotContainer</code> creates one instance of each subsystem, creates the commands, and connects
           controller inputs to those commands. It runs once at startup and then mostly sits there. It does not run
           the robot. It wires it.</p>
@@ -182,16 +172,15 @@
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">6</span> Watch it run</span></h2>
+        <h2 id="run">Watch it run</h2>
         <p>Everything above is abstract until you see the loop turning. Below is all four layers in one runnable
           file. Press Run and read the trace: one row per 20 ms cycle, showing which subsystem's
           <code>periodic()</code> ran, which command's <code>execute()</code> ran, and what
           <code>isFinished()</code> answered.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">One line here is next lesson's topic</div>
-          <div class="c-body"><p>Inside the subsystem you will see <code>roller.set(speed)</code>. Unit 4 covers that line in full, and you are not expected to understand it yet. For today, read it as "tell the motor to
+          <div class="c-body"><p>Inside the subsystem you will see <code>roller.setThrottle(speed)</code>. Unit 4 covers that line in full, and you are not expected to understand it yet. For today, read it as "tell the motor to
             spin at this speed." It is here only so the code actually runs.</p></div>
         </div>
 
@@ -201,13 +190,13 @@ public class Main {
 
     // ===== LAYER 3 · SUBSYSTEM =====  owns the hardware, exposes verbs
     static class IntakeSubsystem extends SubsystemBase {
-        private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
+        private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
 
         public void runRoller(double speed) {
-            roller.set(speed);          // the ONLY line in the project that touches a motor
+            roller.setThrottle(speed);          // the ONLY line in the project that touches a motor
         }
         public void stop() {
-            roller.set(0);
+            roller.setThrottle(0);
         }
         @Override public void periodic() {
             // runs every 20 ms whether or not a command is scheduled
@@ -254,7 +243,7 @@ public class Main {
         <p>The output you should see:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 2 (kBrushless) is alive.
 
   [sim] CommandScheduler — one row per 20 ms robot loop.
@@ -280,7 +269,6 @@ public class Main {
         </ul>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Try this in the sandbox</div>
           <div class="c-body">
             <ul>
@@ -298,7 +286,7 @@ public class Main {
           piece is in, and reading a sensor is Unit 5.</p>
 
         <!-- ===================== OWNERSHIP ===================== -->
-        <h2 id="ownership"><span class="section-h"><span class="num">7</span> The ownership rule</span></h2>
+        <h2 id="ownership">The ownership rule</h2>
         <p>Here is why the layers are worth the trouble. Suppose two commands both write directly to the arm motor,
           each every 20 ms. One wants 0.5 and one wants minus 0.3.</p>
         <p>The code compiles. Nothing errors. The bus is fine. The arm judders, because on each cycle whichever
@@ -316,13 +304,13 @@ public class Main {
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- match -->
         <div class="challenge" data-kind="match"
              data-win="That is the sorting instinct to build. Hardware and verbs go in the subsystem, end conditions go in the command, wiring goes in RobotContainer."
              data-lose="Not that one. Ask what kind of thing it is: hardware or a verb about a mechanism, a decision about when something is done, or a connection between an input and a behaviour.">
-          <div class="challenge-head"><span class="ch-kind">Match them up</span><span class="ch-title">Where does it go?</span></div>
+          <div class="challenge-head"><span class="ch-title">Where does it go?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Click a piece of code, then click the layer it belongs in.</p>
             <div class="match">
@@ -351,7 +339,7 @@ public class Main {
 
         <!-- order -->
         <div class="challenge" data-kind="order">
-          <div class="challenge-head"><span class="ch-kind">Put them in order</span><span class="ch-title">One button press</span></div>
+          <div class="challenge-head"><span class="ch-title">One button press</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order they actually happen.</p>
             <ul class="order-list">
@@ -368,7 +356,7 @@ public class Main {
 
         <!-- mcq end -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why an end at all?</span></div>
+          <div class="challenge-head"><span class="ch-title">Why an end at all?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why does a command have an <code>isFinished()</code> at all?</p>
             <div class="options">
@@ -384,7 +372,7 @@ public class Main {
 
         <!-- mcq ownership -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Two commands, one motor</span></div>
+          <div class="challenge-head"><span class="ch-title">Two commands, one motor</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Two different commands both write directly to the arm motor, each every
               20 ms. What happens?</p>
@@ -403,7 +391,7 @@ public class Main {
         <div class="challenge" data-kind="text"
              data-win="Never. isFinished() would keep returning false, so the command runs forever and nothing after it in a sequence ever starts."
              data-lose="Never. Returning false means the command has no end of its own. Try it in the sandbox above and read what the simulator tells you.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Always false</span></div>
+          <div class="challenge-head"><span class="ch-title">Always false</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You change <code>isFinished()</code> to <code>return false;</code>. When does
               the command end on its own?</p>
@@ -416,36 +404,26 @@ public class Main {
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Treating commands and subsystems as the same thing.</strong> A subsystem is a noun that
-                owns hardware. A command is a verb that has an end. One arm, many things you can ask it to do.</li>
-              <li><strong>Calling the motor from RobotContainer because it is shorter.</strong> It works right up
-                until two pieces of code want the arm at once, and then it fails with no error at all.</li>
-              <li><strong>Thinking every behaviour needs a command class.</strong> Instantaneous behaviour can bind
-                straight to a subsystem method. The ChairBot never used a single command. Commands earn their place
-                when behaviour takes time and has to finish.</li>
-              <li><strong>Calling <code>execute()</code> the subsystem's periodic.</strong> Two different methods on
-                the same loop. <code>periodic()</code> always runs. <code>execute()</code> runs only while its
-                command is scheduled.</li>
-              <li><strong>Thinking RobotContainer runs the robot.</strong> It wires the robot. It runs once at
-                startup and then mostly sits there.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Treating commands and subsystems as the same thing.</strong> A subsystem is a noun that
+            owns hardware. A command is a verb that has an end. One arm, many things you can ask it to do.</li>
+          <li><strong>Calling the motor from RobotContainer because it is shorter.</strong> It works right up
+            until two pieces of code want the arm at once, and then it fails with no error at all.</li>
+          <li><strong>Thinking every behaviour needs a command class.</strong> Instantaneous behaviour can bind
+            straight to a subsystem method. The ChairBot never used a single command. Commands earn their place
+            when behaviour takes time and has to finish.</li>
+          <li><strong>Calling <code>execute()</code> the subsystem's periodic.</strong> Two different methods on
+            the same loop. <code>periodic()</code> always runs. <code>execute()</code> runs only while its
+            command is scheduled.</li>
+          <li><strong>Thinking RobotContainer runs the robot.</strong> It wires the robot. It runs once at
+            startup and then mostly sits there.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Design it · PenguinBot</div>
-              <h3>Design PenguinBot's layers</h3>
-            </div>
+            <h3>Project: Design PenguinBot's layers</h3>
           </div>
           <div class="exercise-body">
             <p>You have the project map. Next lesson you write your first real motor code, so decide now where each
@@ -494,13 +472,12 @@ public class Main {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Which layer is the only one allowed to touch a motor?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Which layer is the only one allowed to touch a motor?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct, and it is the rule with no exceptions in this whole course."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Subsystem</span></label>
                 <label class="option" data-explain="A command asks a subsystem to do something. It does not touch hardware itself."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Command</span></label>
@@ -510,7 +487,7 @@ public class Main {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What makes a command a command, rather than just a method?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What makes a command a command, rather than just a method?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes. Having an end is what makes sequencing possible."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It runs over time and can say when it is done</span></label>
                 <label class="option" data-explain="Commands live in a folder called commands, and the folder is not what makes them useful."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It lives in the commands folder of the project</span></label>
@@ -520,9 +497,9 @@ public class Main {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> <code>periodic()</code> and <code>execute()</code> differ how?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> <code>periodic()</code> and <code>execute()</code> differ how?</div>
               <div class="options">
-                <label class="option" data-correct data-explain="Right. You saw both of them on every row of the trace, doing different jobs."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>periodic()</code> always runs; <code>execute()</code> only while scheduled</span></label>
+                <label class="option" data-correct data-explain="Right. You saw both of them on every row of the trace, doing different jobs."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>periodic()</code> runs each scheduler cycle, and <code>execute()</code> runs only while scheduled</span></label>
                 <label class="option" data-explain="They run on the same 20 ms loop. Timing is not the difference."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>execute()</code> runs every 20 ms, <code>periodic()</code> every 50 ms</span></label>
                 <label class="option" data-explain="They are two different methods with two different owners, not two names for one thing."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">They are two names for the same method on a subsystem</span></label>
                 <label class="option" data-explain="Both run in every mode the robot is enabled in."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>periodic()</code> runs only in autonomous, <code>execute()</code> in teleop</span></label>
@@ -530,7 +507,7 @@ public class Main {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Where does a button binding live?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Where does a button binding live?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes. Wiring inputs to behaviour is RobotContainer's entire job."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In RobotContainer</span></label>
                 <label class="option" data-explain="A command does not know what started it, and that is a feature. The same command can be started by a button or by autonomous."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In the command</span></label>
@@ -540,7 +517,7 @@ public class Main {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why is the flywheel a good argument for commands?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why is the flywheel a good argument for commands?</div>
               <div class="options">
                 <label class="option" data-explain="Flywheels do use a lot of power, and that is not what makes a command necessary."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It draws a lot of current when it spins up</span></label>
                 <label class="option" data-explain="It has one motor like most mechanisms. Motor count is not the issue."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It needs more motors than other mechanisms</span></label>
@@ -549,13 +526,13 @@ public class Main {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You have the mental model the rest of the course hangs on.</b><span>Unit 4 next: the line of code that makes a motor spin.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -563,8 +540,9 @@ public class Main {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

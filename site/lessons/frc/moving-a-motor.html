@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moving a Motor with motor.set() · Penguin Empire 2551</title>
-  <meta name="description" content="Create a SparkMax motor object and spin it with motor.set(). Percent output, safe power limits, and a real intake mechanism. Verified against the REV/WPILib docs." />
+  <title>Moving a Motor with motor.setThrottle() · Penguin Empire 2551</title>
+  <meta name="description" content="Create a SparkMax motor object and spin it with motor.setThrottle(). Percent output, safe power limits, and a real intake mechanism. Verified against the REV/WPILib docs." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-moving-a-motor">
   <main id="main" class="content">
@@ -21,30 +22,20 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 4 · Moving a Motor</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 4</span>
-        <h1 class="lesson-title">Moving a Motor with <span class="u-mono" style="font-size:.8em">motor.set()</span></h1>
-        <p class="lesson-lede">This is the moment code becomes a robot. You'll create a motor in software and spin it at a
-          speed you choose. You will use that method all season.</p>
+        <h1 class="lesson-title">Moving a Motor with <span class="u-mono" style="font-size:.8em">motor.setThrottle()</span></h1>
+        <p class="lesson-lede">Address a controller on the right CAN bus. Then ask for a fraction of the available output and predict which way the roller turns.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Java basics, Project Anatomy</span>
+          <span class="meta-item">Unit 4</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: Java basics, Project Anatomy</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Create a <code>SparkMax</code> motor object, spin it with <code>motor.set()</code>, and explain what
-            “percent output” means, including how to do it without frying the motor.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Create a <code>SparkMax</code> motor object, spin it with <code>motor.setThrottle()</code>, and explain what
+          “percent output” means, including how to do it without frying the motor.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -53,11 +44,11 @@
           <li><a href="#why">Why this matters</a></li>
           <li><a href="#path">The signal path</a></li>
           <li><a href="#create">Creating a motor object</a></li>
-          <li><a href="#set">motor.set() and percent output</a></li>
+          <li><a href="#set">motor.setThrottle() and percent output</a></li>
           <li><a href="#safe">Staying under 80%</a></li>
           <li><a href="#challenges">Practice challenges</a></li>
           <li><a href="#mistakes">Common mistakes</a></li>
-          <li><a href="#exercise">Project: Program the intake</a></li>
+          <li><a href="#exercise">Project: Program the Intake</a></li>
           <li><a href="#checkpoint">Checkpoint</a></li>
         </ol>
       </nav>
@@ -65,13 +56,12 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
         <p>Whole robots have been driven with nothing but this one method. The cardboard “kitbot” that many rookies
-          build? Programmed entirely with <code>motor.set()</code>. Once you can spin a motor on command, you can run an
+          build? Programmed entirely with <code>motor.setThrottle()</code>. Once you can spin a motor on command, you can run an
           intake, a feeder, a shooter wheel, or a climber. Any mechanism whose job is to turn on until something happens.</p>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The two-day voltage bug</div>
           <div class="c-body">
             <p>The team once set a motor's power far too high. The motor “spazzed out” and quit running. They spent
@@ -83,12 +73,12 @@
         </div>
 
         <!-- ===================== PATH ===================== -->
-        <h2 id="path"><span class="section-h"><span class="num">2</span> The signal path</span></h2>
-        <p>Before code, picture where your command actually goes. When you call <code>motor.set(0.7)</code>, the
+        <h2 id="path">The signal path</h2>
+        <p>Before code, picture where your command actually goes. When you call <code>motor.setThrottle(0.7)</code>, the
           instruction travels a physical path through the robot:</p>
 
         <div class="diagram">
-<span class="hl">RoboRIO</span>  →  <span class="hl">CAN bus</span>  →  <span class="hl">SparkMax</span>  →  <span class="hl">Neo motor</span>  →  <span class="hl">spin</span>
+<span class="hl">Systemcore</span>  →  <span class="hl">CAN bus</span>  →  <span class="hl">SparkMax</span>  →  <span class="hl">Neo motor</span>  →  <span class="hl">spin</span>
  <span class="dim">(your        (twisted     (motor        (the          (the
   code)        pair wire)   controller)   actual         mechanism
                             addressed     spinning       moves)
@@ -99,64 +89,54 @@
           <strong>CAN ID</strong> you set in the REV Hardware Client, so your code can say “motor number 2, specifically.”</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Where do CAN IDs start?</div>
-          <div class="c-body"><p>By the team's convention, <strong>ID 0</strong> is the RoboRIO/system and <strong>ID 1</strong> is the PDH,
+          <div class="c-body"><p>By the team's convention, <strong>ID 0</strong> is Systemcore and <strong>ID 1</strong> is the PDH,
             so motor IDs usually start at <strong>2</strong>. Treat this as a practical convention and always confirm the
             reserved IDs for your own setup.</p></div>
         </div>
 
         <!-- ===================== CREATE ===================== -->
-        <h2 id="create"><span class="section-h"><span class="num">3</span> Creating a motor object</span></h2>
-        <p>Remember from Phase 1 that creating an object means <em>instantiating a class</em>. A motor is no
-          different. A <code>SparkMax</code> object needs two things: the <strong>CAN ID</strong> you assigned it, and
-          the <strong>motor type</strong>, which is brushless for a Neo.</p>
+        <h2 id="create">Creating a motor object</h2>
+        <p>The 2027 REVLib constructor needs three things. Choose the <strong>CAN port</strong> on Systemcore, the <strong>device ID</strong> set on that controller, and the <strong>motor type</strong>. Our intake is a brushless NEO on port S0 with ID 2.</p>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">Verified syntax · REVLib 2025</div>
+          <div class="c-title">REVLib 2027 beta</div>
           <div class="c-body">
             <div class="code with-lines">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">IntakeSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">IntakeSubsystem.java</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 // id = the CAN ID you set in the REV Hardware Client
 // kBrushless = a Neo (brushless) motor
-SparkMax motor1 = new SparkMax(2, MotorType.kBrushless);</code></pre>
+SparkMax motor1 = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);</code></pre>
             </div>
-            <p style="margin-top:12px"><strong>Heads up:</strong> in the onboarding video the narrator wrote
-              <code>new SparkMax(ID, brushless)</code>. The real motor type is <code>MotorType.kBrushless</code>.
-              Older code may use the class <code>CANSparkMax</code> instead of <code>SparkMax</code>, which is the
-              previous REVLib naming.</p>
+            <p style="margin-top:12px">Read the arguments left to right. <code>CANPort.CAN_S0</code> selects the physical bus. The <code>2</code> selects a device on that bus. <code>MotorType.kBrushless</code> matches the NEO connected to it.</p>
           </div>
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Verify for current season</div>
-          <div class="c-body"><p>WPILib and vendor libraries change <em>every year</em>. <code>SparkMax</code> and <code>CANSparkMax</code>,
-            import paths, and class names can shift between REVLib versions. Always confirm against the current season's
-            REV docs and the version your project's vendordeps pull in.</p></div>
+          <div class="c-title">Moving from an older project</div>
+          <div class="c-body"><p>Older projects may use a two-argument constructor or <code>CANSparkMax</code>. Check your REVLib version and the <a href="/reference/docs.html#season-2027">course release notes</a> before copying code.</p></div>
         </div>
 
         <!-- ===================== SET ===================== -->
-        <h2 id="set"><span class="section-h"><span class="num">4</span> motor.set() and percent output</span></h2>
-        <p>Now the star of the show. <code>motor.set(x)</code> takes a <strong>percent output</strong> from
+        <h2 id="set">motor.setThrottle() and percent output</h2>
+        <p>Now the star of the show. <code>motor.setThrottle(x)</code> takes a <strong>percent output</strong> from
           <code>-1.0</code> to <code>1.0</code>:</p>
         <ul>
           <li><code>1.0</code> = 100% power in one direction</li>
           <li><code>-1.0</code> = 100% power in the <em>other</em> direction</li>
           <li><code>0.0</code> = stop</li>
         </ul>
-        <p>Which physical direction counts as positive? You will not know until you test, so run it <strong>slowly</strong>
-          first and watch which way the mechanism moves.</p>
+        <p>Positive direction depends on the mechanism and inversion settings. Check it with a mentor during a controlled, low-output test. These three lines illustrate separate requests.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">IntakeSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">motor1.set(0.7);    // run at 70% power, one direction
-motor1.set(0.0);    // stop
-motor1.set(-0.5);   // run at 50% power, the other direction</code></pre>
+          <div class="code-head"><span class="code-file">IntakeSubsystem.java</span></div>
+<pre><code class="language-java">motor1.setThrottle(0.7);    // run at 70% power, one direction
+motor1.setThrottle(0.0);    // stop
+motor1.setThrottle(-0.5);   // run at 50% power, the other direction</code></pre>
         </div>
 
         <div class="vocab">
@@ -167,35 +147,33 @@ motor1.set(-0.5);   // run at 50% power, the other direction</code></pre>
         </div>
 
         <!-- ===================== SAFE ===================== -->
-        <h2 id="safe"><span class="section-h"><span class="num">5</span> Staying under 80%</span></h2>
+        <h2 id="safe">Staying under 80%</h2>
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The fried motor</div>
           <div class="c-body">
             <p>Pushing a motor at about <strong>90% power</strong> once fried it so badly it wouldn't run for more than
-              ~5 seconds. The team's rule of thumb ever since:</p>
-            <p><strong>Keep output under about 80%. If you need more, add another motor rather than pushing one harder.</strong></p>
+              ~5 seconds. That experience led to a team convention.</p>
+            <p><strong>PenguinBot limits example outputs to 0.8.</strong> That is a team convention. A stalled mechanism can overheat at much lower outputs.</p>
           </div>
         </div>
-        <p>So <code>set(0.7)</code> is a healthy go value for many mechanisms. <code>set(0.95)</code> is asking for
-          smoke. When a mechanism needs more force, teams add a second motor rather than redline one.</p>
+        <p>Before moving hardware, review current limits, gearing, travel stops and the load with a mentor. If a mechanism struggles, disable it and inspect the cause. A larger number in software can hide a mechanical fault.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">6</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
         <p>This is robot code and it needs a real robot and WPILib to run, so these challenges test your understanding
           instead of a live compiler.</p>
 
         <!-- predict -->
         <div class="challenge" data-kind="text"
-             data-win="Right. The magnitude 0.5 means 50% power, and the minus sign flips the direction."
-             data-lose="The number is the percent, so 0.5 is 50%, and the sign is the direction. A negative runs it the other way.">
-          <div class="challenge-head"><span class="ch-kind">Predict the behavior</span><span class="ch-title">What does this do?</span></div>
+             data-win="Right. The controller requests 50% output in the negative direction. Actual speed depends on the load."
+             data-lose="The magnitude gives the fraction of full output. The minus sign reverses the direction relative to a positive command.">
+          <div class="challenge-head"><span class="ch-title">What does this do?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A roller motor is at rest. You call:</p>
-            <pre class="fib">motor1.set(-0.5);</pre>
-            <p class="challenge-prompt">In a few words, how fast and which way does it run? Think about the percent and the sign.</p>
+            <pre class="fib">motor1.setThrottle(-0.5);</pre>
+            <p class="challenge-prompt">What percentage and direction does the controller request? Use positive output as forward.</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="e.g. 50% power, reverse direction" data-answer="50% reverse|50 percent reverse|50% backwards|50% power reverse|reverse 50%|50% the other direction" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="percent and direction" data-answer="50% reverse|50 percent reverse|50% backwards|50% power reverse|reverse 50%|50% the other direction|50% in reverse|50% output in reverse|50% output reverse|50% power in reverse|50% negative|50% reverse direction" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -204,13 +182,13 @@ motor1.set(-0.5);   // run at 50% power, the other direction</code></pre>
 
         <!-- fill in blank -->
         <div class="challenge" data-kind="fib"
-             data-win="That's a valid SparkMax! CAN ID 2, brushless Neo, running at a safe 70%."
-             data-lose="Check both parts. The constructor needs a CAN ID number and MotorType.kBrushless, and set() takes a value from -1.0 to 1.0.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Build &amp; run an intake motor</span></div>
+             data-win="S0 selects the bus, 2 selects the controller, and kBrushless matches the NEO. A throttle of 0.7 requests 70% output."
+             data-lose="The port is supplied. Use the numeric device ID, the brushless motor type and a fraction between -1.0 and 1.0.">
+          <div class="challenge-head"><span class="ch-title">Build &amp; run an intake motor</span></div>
           <div class="challenge-body">
-            <p class="challenge-prompt">Create a brushless motor on <strong>CAN ID 2</strong> and run it at a safe <strong>70%</strong>.</p>
-<pre class="fib">SparkMax intake = new SparkMax(<span class="blank" data-answer="2"></span>, MotorType.<span class="blank" data-answer="kBrushless"></span>);
-intake.set(<span class="blank" data-answer="0.7|.7"></span>);</pre>
+            <p class="challenge-prompt">Create a brushless motor on <strong>CAN ID 2</strong> and run it at <strong>70%</strong>.</p>
+<pre class="fib">SparkMax intake = new SparkMax(CANPort.CAN_S0, <span class="blank" data-answer="2"></span>, MotorType.<span class="blank" data-answer="kBrushless"></span>);
+intake.setThrottle(<span class="blank" data-answer="0.7|.7"></span>);</pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
               <button class="btn btn--sm btn--ghost reset-btn" type="button">Reset</button>
@@ -218,22 +196,21 @@ intake.set(<span class="blank" data-answer="0.7|.7"></span>);</pre>
             <div class="feedback"></div>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Hint</summary>
-              <div class="reveal-body"><p>The first argument is the CAN ID, a whole number. The motor type for a Neo is
-                <code>kBrushless</code>. A safe percent output is <code>0.7</code>, which stays under 0.8.</p></div>
+              <div class="reveal-body"><p>The port is already filled in. Enter <code>2</code> for the ID, <code>kBrushless</code> for the motor type and <code>0.7</code> for the requested output.</p></div>
             </details>
           </div>
         </div>
 
         <!-- mcq -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Stop the motor</span></div>
+          <div class="challenge-head"><span class="ch-title">Stop the motor</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which call <em>stops</em> the motor?</p>
             <div class="options">
-              <label class="option" data-explain="Minus 1.0 is full power the other way, not a stop."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.set(-1.0);</code></span></label>
-              <label class="option" data-explain="That is 100% power in one direction, the opposite of stopping."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.set(1.0);</code></span></label>
-              <label class="option" data-correct data-explain="Correct. 0 means zero percent output, which is a stop."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.set(0);</code></span></label>
-              <label class="option" data-explain="2.0 is outside the valid -1.0 to 1.0 range. It does not give you extra power."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.set(2.0);</code></span></label>
+              <label class="option" data-explain="Minus 1.0 is full power the other way, not a stop."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.setThrottle(-1.0);</code></span></label>
+              <label class="option" data-explain="That is 100% power in one direction, the opposite of stopping."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.setThrottle(1.0);</code></span></label>
+              <label class="option" data-correct data-explain="Correct. 0 means zero percent output, which is a stop."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.setThrottle(0);</code></span></label>
+              <label class="option" data-explain="2.0 is outside the valid -1.0 to 1.0 range. It does not give you extra power."><input type="radio" name="q-stop" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor1.setThrottle(2.0);</code></span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -241,44 +218,35 @@ intake.set(<span class="blank" data-answer="0.7|.7"></span>);</pre>
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">7</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Wrong CAN ID.</strong> If the ID in your code doesn't match the one set in the REV client, the
-                motor does nothing and the console may print <code>CAN ID 16 timed out</code>. Check the ID first.</li>
-              <li><strong>Going too hard.</strong> Values above ~0.8 risk overheating or frying a motor. Start low, raise slowly.</li>
-              <li><strong>Assuming a direction.</strong> Positive is not always forward. Test at low power and watch before trusting the sign.</li>
-              <li><strong>Out of range values.</strong> <code>set(2.0)</code> does not give double power. The valid range is only <code>-1.0</code> to <code>1.0</code>.</li>
-              <li><strong>Wrong class or import.</strong> Mixing up <code>SparkMax</code> and the older <code>CANSparkMax</code>, or forgetting <code>MotorType.kBrushless</code>, will not compile.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Wrong CAN ID.</strong> If the ID in your code doesn't match the one set in the REV client, the
+            motor does nothing and the console may print <code>CAN ID 16 timed out</code>. Check the ID first.</li>
+          <li><strong>Going too hard.</strong> Values above ~0.8 risk overheating or frying a motor. Start low, raise slowly.</li>
+          <li><strong>Assuming a direction.</strong> Positive is not always forward. Test at low power and watch before trusting the sign.</li>
+          <li><strong>Out of range values.</strong> <code>setThrottle(2.0)</code> does not give double power. The valid range is only <code>-1.0</code> to <code>1.0</code>.</li>
+          <li><strong>Wrong class or import.</strong> Mixing up <code>SparkMax</code> and the older <code>CANSparkMax</code>, or forgetting <code>MotorType.kBrushless</code>, will not compile.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · real mechanism</div>
-              <h3>Program the Intake</h3>
-            </div>
+            <h3>Project: Program the Intake</h3>
           </div>
           <div class="exercise-body">
-            <p>An <strong>intake</strong> is a motor driving a pulley that spins roller wheels. <code>set(0.7)</code> pulls a
-              game piece in and <code>set(0)</code> stops it. Fill in the class below so it controls a real intake.</p>
+            <p>An <strong>intake</strong> is a motor driving a pulley that spins roller wheels. <code>setThrottle(0.7)</code> pulls a
+              game piece in and <code>setThrottle(0)</code> stops it. Fill in the class below so it controls a real intake.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Intake.java · your turn</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Intake.java, your turn</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Intake {
     // 1) create the motor on CAN ID 2, brushless
     private final SparkMax roller = /* TODO */;
 
-    // 2) pull a game piece IN at a safe 70%
+    // 2) pull a game piece IN at 70%
     public void intake() {
         // TODO
     }
@@ -290,33 +258,34 @@ public class Intake {
 }</code></pre>
             </div>
             <ol class="task-list">
-              <li><b>Create the motor</b> with <code>new SparkMax(2, MotorType.kBrushless)</code>.</li>
-              <li><b>intake()</b> should call <code>roller.set(0.7)</code>.</li>
-              <li><b>stop()</b> should call <code>roller.set(0)</code>.</li>
+              <li><b>Create the motor</b> with <code>new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless)</code>.</li>
+              <li><b>intake()</b> should call <code>roller.setThrottle(0.7)</code>.</li>
+              <li><b>stop()</b> should call <code>roller.setThrottle(0)</code>.</li>
               <li><b>Bonus.</b> Add an <code>outtake()</code> method that spits the piece back out at <code>-0.5</code>.</li>
             </ol>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Intake.java · solution</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Intake.java</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Intake {
-    private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
+    private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
 
     public void intake() {
-        roller.set(0.7);   // pull the game piece in
+        roller.setThrottle(0.7);   // pull the game piece in
     }
 
     public void stop() {
-        roller.set(0);     // stop the roller
+        roller.setThrottle(0);     // stop the roller
     }
 
     // Bonus: reverse to spit the piece out
     public void outtake() {
-        roller.set(-0.5);
+        roller.setThrottle(-0.5);
     }
 }</code></pre>
                 </div>
@@ -330,50 +299,49 @@ public class Intake {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What does the argument to <code>motor.set()</code> represent?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What does the argument to <code>motor.setThrottle()</code> represent?</div>
               <div class="options">
-                <label class="option" data-explain="No. set() knows nothing about RPM. It is a fraction of full power, and reading actual RPM is the encoder's job."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A speed in RPM, up to the motor's max</span></label>
+                <label class="option" data-explain="No. setThrottle() knows nothing about RPM. It is a fraction of full power, and reading actual RPM is the encoder's job."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A speed in RPM, up to the motor's max</span></label>
                 <label class="option" data-correct data-explain="Yes. It is a percent of full power from -1.0 to 1.0, not an RPM."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A percent output from -1.0 to 1.0</span></label>
-                <label class="option" data-explain="That is a position, and it comes from the encoder. set() only controls how hard the motor pushes."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An angle in degrees to turn to</span></label>
+                <label class="option" data-explain="That is a position, and it comes from the encoder. setThrottle() only controls how hard the motor pushes."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An angle in degrees to turn to</span></label>
               </div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Two values needed to construct a <code>SparkMax</code> are…</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Which three arguments construct a <code>SparkMax</code>?</div>
               <div class="options">
                 <label class="option" data-explain="Motors are identified by CAN ID, the number you assign in the REV Hardware Client, not by a name."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A color and a name</span></label>
-                <label class="option" data-explain="Speed comes later, through set(). The constructor only says which motor on the CAN bus you are talking to."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A speed and a direction</span></label>
-                <label class="option" data-correct data-explain="Right. The CAN ID and the MotorType, which is kBrushless for a Neo."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A CAN ID and a motor type</span></label>
+                <label class="option" data-explain="Speed comes later, through setThrottle(). The constructor only says which motor on the CAN bus you are talking to."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A speed and a direction</span></label>
+                <label class="option" data-correct data-explain="Right. Select the physical bus, controller number and motor type, in that order."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A CAN port, a device ID and a motor type</span></label>
               </div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Roughly what's the team's safe upper limit for percent output?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Roughly what's PenguinBot’s example limit for percent output?</div>
               <div class="options">
                 <label class="option" data-explain="This is exactly what fried a motor for the team. Around 90% killed it in about five seconds."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">About 1.0 (full power, always)</span></label>
-                <label class="option" data-explain="Safe but needlessly weak. About 0.8 is the practical ceiling, and below that you are leaving power unused."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">About 0.1</span></label>
-                <label class="option" data-correct data-explain="Correct. Keep it under about 0.8, or add a motor instead of redlining one."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">About 0.8</span></label>
+                <label class="option" data-explain="0.1 is 10% output. That is below the example limit."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">About 0.1</span></label>
+                <label class="option" data-correct data-explain="Correct. That limit is part of the example. It does not guarantee safe operation."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">About 0.8</span></label>
               </div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> The console prints <code>CAN ID 16 timed out</code>. Most likely cause?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> The console prints <code>CAN ID 16 timed out</code>. Most likely cause?</div>
               <div class="options">
-                <label class="option" data-explain="Temperature is not something CAN reports. A timeout means the roboRIO cannot reach that device at all."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The motor is too cold</span></label>
+                <label class="option" data-explain="Temperature is not something CAN reports. A timeout means the Systemcore cannot reach that device at all."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The motor is too cold</span></label>
                 <label class="option" data-correct data-explain="Yes. A mismatched ID or a wiring break is the usual culprit, so check the ID and then the CAN chain."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Wrong CAN ID or a broken CAN wire</span></label>
                 <label class="option" data-explain="Printing has nothing to do with CAN. A timeout is a wiring or ID problem, not an output problem."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">You used println instead of print</span></label>
               </div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You made a robot move (in code).</b><span>Next up: reading sensors, so the robot knows what its mechanisms are doing.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -381,8 +349,9 @@ public class Intake {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

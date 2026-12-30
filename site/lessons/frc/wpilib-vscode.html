@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WPILib + VS Code · Penguin Empire 2551</title>
-  <meta name="description" content="Install WPILib, create a command-based robot project, and deploy it to a roboRIO. What every field in the project creator does and what BUILD SUCCESSFUL actually proves." />
+  <meta name="description" content="Install WPILib, create a command-based robot project, and deploy it to a Systemcore. What every field in the project creator does and what BUILD SUCCESSFUL actually proves." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-wpilib-vscode">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 2 · The Toolchain</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 2</span>
         <h1 class="lesson-title">WPILib + VS Code</h1>
-        <p class="lesson-lede">Game Tools runs the robot. WPILib is where you write the code that runs on it. This
+        <p class="lesson-lede">FIRST Driver Station controls the robot’s enable state. WPILib is where you write the code that runs on it. This
           lesson creates the project every remaining lesson in this phase adds to.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: FRC Game Tools</span>
+          <span class="meta-item">Unit 2</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: WPILib installer</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Create a new command-based robot project from the WPILib template and deploy it to a roboRIO, knowing
-            what each field in the project creator does.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Create a new command-based robot project from the WPILib template and deploy it to a Systemcore, knowing
+          what each field in the project creator does.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -66,10 +58,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The captain's laptop died</div>
           <div class="c-body">
             <p>Halfway through one season the team captain's personal computer broke. He spent the rest of the year
@@ -85,15 +76,12 @@
           real hardware. Tooling does not always cooperate, and that is not a reflection of your ability.</p>
 
         <!-- ===================== INSTALL ===================== -->
-        <h2 id="install"><span class="section-h"><span class="num">2</span> WPILib installs its own VS Code</span></h2>
-        <p>This trips up a lot of people in Unit 2. WPILib is not an extension you add to a copy
-          of VS Code you already have. WPILib's own documentation puts it plainly:</p>
+        <h2 id="install">WPILib installs its own VS Code</h2>
+        <p>The season installer includes a separate VS Code setup for WPILib. Your regular editor keeps its own settings.</p>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">From the WPILib installation guide</div>
-          <div class="c-body"><p>"WPILib installs a separate version of VS Code. It does not use an already existing
-            installation. Each year has it's own copy of the tools appended with the year."</p></div>
+          <div class="c-title">The 2027 beta uses Java 25</div>
+          <div class="c-body"><p>Use the <a href="/reference/docs.html#season-2027">2027 WPILib installer</a> for your platform. Open that season’s VS Code and build a clean project before migrating your team’s code.</p></div>
         </div>
 
         <p>So after installing you will have two VS Code applications, and only one of them knows what a robot is.
@@ -103,12 +91,10 @@
         <p>The installer brings more than the editor. It carries Gradle, a Java JDK, and the dashboards you meet
           later in this unit, including Glass, Elastic, and AdvantageScope. You do not install Java separately.</p>
 
-        <p>Unlike Game Tools, WPILib itself is cross platform. Its stated requirements are Windows 10 or 11 (64 bit),
-          Ubuntu 22.04 or 24.04 (64 bit), and macOS 13.3 or higher on both Intel and Arm. So a Mac can write and
-          deploy robot code. It still cannot enable the robot.</p>
+        <p>The beta installer targets 64-bit Windows 11 on x64, Ubuntu 26.04 and macOS 15 or newer. FIRST Driver Station is a separate application. You can use a Mac for development and practice.</p>
 
         <!-- ===================== PALETTE ===================== -->
-        <h2 id="palette"><span class="section-h"><span class="num">3</span> The WPILib commands</span></h2>
+        <h2 id="palette">The WPILib commands</h2>
         <p>Every FRC action lives in one place. You can reach it three ways:</p>
         <ul>
           <li>The <strong>command palette</strong>, with <code>Ctrl+Shift+P</code> on Windows or
@@ -118,7 +104,6 @@
         </ul>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">The W icon is missing</div>
           <div class="c-body"><p>Two causes, in order of likelihood. First, you are in your normal VS Code rather than
             the WPILib copy. Second, you have no file open, so there is no editor for the icon to attach to. Open any
@@ -126,7 +111,7 @@
         </div>
 
         <!-- ===================== CREATE ===================== -->
-        <h2 id="create"><span class="section-h"><span class="num">4</span> Creating a project</span></h2>
+        <h2 id="create">Creating a project</h2>
         <p>Run <strong>Create a new project</strong> from the palette. The project creator asks for these:</p>
 
         <div class="tablewrap">
@@ -148,8 +133,9 @@
           is how people end up with confusing errors on a project they have not written anything in.</p>
 
         <!-- ===================== TEMPLATES ===================== -->
-        <h2 id="templates"><span class="section-h"><span class="num">5</span> Command based or timed</span></h2>
-        <p>Two templates matter for a beginner.</p>
+        <h2 id="templates">Command based or timed</h2>
+        <p>For this course choose the Java command-based template that uses <strong>Commands v2</strong>. Its imports start with <code>org.wpilib.command2</code>. The 2027 beta also offers Commands v3, which uses a different API.</p>
+        <p>For an existing 2026 project, work on a copy with the WPILib importer. Review imports, robot lifecycle methods, CAN ports and vendordep versions before building.</p>
         <div class="vocab">
           <div class="vocab-term"><dt>Timed robot</dt><dd>Gives you one method per mode and expects you to write the logic yourself. Simpler to read on day one and more limiting once a robot has several mechanisms.</dd></div>
           <div class="vocab-term"><dt>Command robot</dt><dd>The command based framework. Behaviours are objects with a defined end, mechanisms are subsystems that own their hardware, and buttons are bound to behaviours. This is what Team 2551 uses.</dd></div>
@@ -158,7 +144,7 @@
           Unit 7 teaches what they are for.</p>
 
         <!-- ===================== BUILD DEPLOY ===================== -->
-        <h2 id="builddeploy"><span class="section-h"><span class="num">6</span> Build and deploy</span></h2>
+        <h2 id="builddeploy">Build and deploy</h2>
         <p>Two commands, and the difference between them matters.</p>
 
         <div class="tablewrap">
@@ -166,21 +152,18 @@
             <thead><tr><th>Command</th><th>What it does</th><th>Needs a robot?</th></tr></thead>
             <tbody>
               <tr><td>Build Robot Code</td><td>Compiles your project locally</td><td>No</td></tr>
-              <tr><td>Deploy Robot Code</td><td>Builds if needed, then copies the program to the roboRIO and starts it</td><td>Yes</td></tr>
+              <tr><td>Deploy Robot Code</td><td>Builds if needed, then copies the program to the Systemcore and starts it</td><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
 
-        <p>WPILib describes a successful deploy as printing "Build Successful" and then opening the RioLog, which
-          shows console output from the running robot program. That is the same output stream you saw in the Driver
-          Station's Messages tab last lesson.</p>
+        <p>Watch the build output for success, then confirm the Robot Code indicator in FIRST Driver Station. Check its Logs tab for startup errors. A successful build alone tells you nothing about the connection to the robot.</p>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
           <div class="c-title">Never power off during a deploy</div>
           <div class="c-body"><p>WPILib's warning is worth repeating exactly: "Avoid powering off the robot while
-            deploying robot code. Interrupting the deployment process can corrupt the roboRIO filesystem and prevent
-            your code from working until the roboRIO is re-imaged."</p></div>
+            deploying robot code. Interrupting the deployment process can corrupt the Systemcore filesystem and prevent
+            your code from working until the Systemcore is re-imaged."</p></div>
         </div>
 
         <p>The practical consequence of the build and deploy split: a build failure is a code problem, and a deploy
@@ -188,7 +171,6 @@
           Station before you touch a line of Java.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>Everything about the install moves between seasons: the download location, the
             installer steps, where the WPILib icon sits, the exact wording of the palette commands, and the list of
@@ -197,11 +179,11 @@
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- order -->
         <div class="challenge" data-kind="order">
-          <div class="challenge-head"><span class="ch-kind">Put them in order</span><span class="ch-title">From nothing to a running robot</span></div>
+          <div class="challenge-head"><span class="ch-title">From nothing to a running robot</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order you would actually do them.</p>
             <ul class="order-list">
@@ -220,7 +202,7 @@
 
         <!-- mcq missing W -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">No W icon</span></div>
+          <div class="challenge-head"><span class="ch-title">No W icon</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You open VS Code and there is no WPILib icon in the top right. Most likely
               reason?</p>
@@ -237,14 +219,14 @@
 
         <!-- mcq build vs deploy -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">No robot in the room</span></div>
+          <div class="challenge-head"><span class="ch-title">No robot in the room</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You are at home with no robot. Which of these can you still do?</p>
             <div class="options">
-              <label class="option" data-explain="Deploy pushes the program to the roboRIO over the network. No robot, no deploy."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Deploy</span></label>
+              <label class="option" data-explain="Deploy pushes the program to the Systemcore over the network. No robot, no deploy."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Deploy</span></label>
               <label class="option" data-explain="You can absolutely build. Most of a season's code is written away from the robot."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Neither</span></label>
               <label class="option" data-correct data-explain="Yes. Build compiles locally. Write and compile all you like. You only need the robot to watch it move."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Build</span></label>
-              <label class="option" data-explain="Deploy needs a real roboRIO to push to."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Both</span></label>
+              <label class="option" data-explain="Deploy needs a real Systemcore to push to."><input type="radio" name="q-bd" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Both</span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -255,7 +237,7 @@
         <div class="challenge" data-kind="fib"
              data-win="Those three answers are the ones people get wrong on their first project."
              data-lose="Command Robot is the team's template. Desktop support is only for simulation. And a sync service editing your files mid build will corrupt the project.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Project creator settings</span></div>
+          <div class="challenge-head"><span class="ch-title">Project creator settings</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Fill in the three settings for a new PenguinBot project.</p>
 <pre class="fib">Template:        <span class="blank" data-answer="Command Robot|command-based|command robot|Command|command based"></span>
@@ -270,34 +252,24 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Adding a WPILib extension to your existing VS Code.</strong> WPILib ships its own copy,
-                already set up. Open that one.</li>
-              <li><strong>Ticking desktop support because it sounds useful.</strong> It is for simulation and unit
-                testing. Leave it off.</li>
-              <li><strong>Treating yellow squiggles as errors.</strong> Red stops the build. Yellow is a warning,
-                usually something declared and not used yet, and the project still builds and deploys.</li>
-              <li><strong>Reading a failed deploy as a code problem.</strong> If it builds and will not deploy, look
-                at Communications on the Driver Station.</li>
-              <li><strong>Keeping the project in a synced folder.</strong> OneDrive and iCloud rewrite files while
-                Gradle is using them, which produces errors that look like nothing you did.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Adding a WPILib extension to your existing VS Code.</strong> WPILib ships its own copy,
+            already set up. Open that one.</li>
+          <li><strong>Ticking desktop support because it sounds useful.</strong> It is for simulation and unit
+            testing. Leave it off.</li>
+          <li><strong>Treating yellow squiggles as errors.</strong> Red stops the build. Yellow is a warning,
+            usually something declared and not used yet, and the project still builds and deploys.</li>
+          <li><strong>Reading a failed deploy as a code problem.</strong> If it builds and will not deploy, look
+            at Communications on the Driver Station.</li>
+          <li><strong>Keeping the project in a synced folder.</strong> OneDrive and iCloud rewrite files while
+            Gradle is using them, which produces errors that look like nothing you did.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Create the PenguinBot project</h3>
-            </div>
+            <h3>Project: Create the PenguinBot project</h3>
           </div>
           <div class="exercise-body">
             <p>You know what the hardware is and how to enable the robot. Now make the place all of it will live.
@@ -322,7 +294,7 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
                   <code>subsystems/</code> and <code>commands/</code> with example files in them.</p>
                 <p>Build Robot Code reports success. You have not written a line and the project already compiles.
                   That baseline matters: if a build fails later, you changed something, and you know what.</p>
-                <p>If you cannot do this yet, because you have no Windows machine or no install, keep reading anyway.
+                <p>If you cannot do this yet, because the tools are not installed yet, keep reading anyway.
                   Unit 3 maps every one of those files, and everything from Unit 4 onward can be practised in this
                   site's sandboxes without a robot.</p>
               </div>
@@ -335,23 +307,22 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What does the WPILib installer give you?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What does the WPILib installer give you?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, along with Gradle, a JDK, and the dashboards. That is the copy you open."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Its own copy of VS Code with FRC tools built in</span></label>
                 <label class="option" data-explain="It gives you a whole dedicated copy instead, one per season."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An extension for the VS Code you already have</span></label>
-                <label class="option" data-explain="The Driver Station comes from FRC Game Tools, which is a separate Windows only install."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The Driver Station and its dashboards</span></label>
+                <label class="option" data-explain="FIRST Driver Station is a separate application."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The Driver Station and its dashboards</span></label>
                 <label class="option" data-explain="Vendor libraries are added per project, which is the next lesson."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The REV and CTRE vendor libraries</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Which template does this team use, and why?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Which template does this team use, and why?</div>
               <div class="options">
                 <label class="option" data-explain="Timed is simpler on day one and more limiting once a robot has several mechanisms."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Timed, because it is simpler to start with</span></label>
                 <label class="option" data-explain="You would spend the season rebuilding the framework by hand."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A blank project, built up by hand</span></label>
@@ -361,7 +332,7 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Your project will not deploy but it builds fine. Where do you look?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Your project will not deploy but it builds fine. Where do you look?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. Build is local and deploy needs the network. Communications is the first light to read."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The connection to the robot</span></label>
                 <label class="option" data-explain="A successful build already proved the syntax is fine."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your Java syntax and imports</span></label>
@@ -371,7 +342,7 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Why keep the project out of OneDrive?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Why keep the project out of OneDrive?</div>
               <div class="options">
                 <label class="option" data-explain="There is no rule about it. It is a practical hazard."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is against the competition rules</span></label>
                 <label class="option" data-correct data-explain="Yes. Two processes writing the same files produces failures that look like nothing you did."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Syncing during a build can corrupt the project</span></label>
@@ -380,13 +351,13 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You have a project that builds.</b><span>Next: adding the vendor library that makes <code>SparkMax</code> a real class.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -394,8 +365,9 @@ Folder:          anywhere except inside <span class="blank" data-answer="OneDriv
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

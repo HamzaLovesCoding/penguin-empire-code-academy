@@ -1,0 +1,94 @@
+/* Quick review (play.html) and the not-found page. */
+#main:has(.play-card, .play-round) { padding: 32px; }
+.play-card, .play-round { max-width: 760px; margin-inline: auto; }
+.play-card h1 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem); line-height: 1.15; }
+.play-card h1:focus, .play-prompt:focus { outline: none; }
+.play-lede { margin-top: 12px; max-width: 56ch; font-size: var(--read); line-height: 1.55; color: var(--text-soft); }
+.play-error { margin-top: 12px; color: var(--bad-ink); }
+.play-source { display: grid; gap: 8px; max-width: 420px; margin-top: 28px; font-weight: 500; color: var(--text-soft); }
+.play-source select {
+  width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--control-edge); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink); font: 400 1rem var(--font-body); cursor: pointer;
+}
+.play-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+#main .play-actions .btn, #main .play-after .btn { min-height: 44px; padding-inline: 20px; gap: 8px; font-size: .9375rem; }
+.play-actions .btn svg { width: 16px; height: 16px; }
+.play-foot { margin-top: 24px; color: var(--text-soft); }
+.play-foot b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.is-loading { padding-block: 96px; text-align: center; color: var(--text-soft); }
+
+/* ------------------------------------------------------------- round --- */
+.play-steps { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.play-steps li { flex: 1; height: 6px; border-radius: 3px; background: var(--edge); transition: background-color var(--t-med); }
+.play-steps .is-now { background: var(--blue); }
+.play-steps .is-right { background: var(--good); }
+.play-steps .is-wrong { background: var(--bad); }
+.play-status { display: flex; align-items: baseline; gap: 16px; margin-top: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.play-status [data-run] { color: var(--blue-text); font-weight: 600; }
+.play-status b { margin-left: auto; font-size: 1.25rem; color: var(--ink); }
+.play-q { margin-top: 32px; }
+.play-timer { height: 4px; border-radius: 2px; overflow: hidden; background: var(--fill); }
+.play-timer i { display: block; height: 100%; border-radius: inherit; background: var(--blue); transform-origin: left; }
+.play-prompt { margin-top: 24px; font-size: clamp(1.25rem, 1.1rem + .8vw, 1.625rem); line-height: 1.35; text-wrap: pretty; }
+.play-code { margin-top: 16px; padding: 16px; overflow-x: auto; border-radius: var(--r-sm); background: var(--code-bg); color: var(--code-text); font: .875rem/1.6 var(--font-mono); }
+.play-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.play-option {
+  display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 14px 16px;
+  border: 1px solid var(--edge); border-radius: var(--r-lg); background: var(--surface); color: var(--ink);
+  font: 500 var(--read)/1.4 var(--font-body); text-align: left; cursor: pointer;
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-med);
+}
+.play-option span { min-width: 0; overflow-wrap: anywhere; }
+.play-option kbd {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: 0; border-radius: var(--r-xs);
+  background: var(--fill); color: var(--text-soft); font: 600 .875rem var(--font-body);
+}
+/* Phones keep a tapped spot hovered, which would mark an answer on the next question. */
+@media (hover: hover) { .play-option:not([aria-disabled]):hover { border-color: var(--blue-text); background: var(--blue-tint-soft); } }
+.play-option:not([aria-disabled]):active { transform: scale(.98); }
+.play-option[aria-disabled] { cursor: default; }
+.play-option.is-right { border-color: var(--good); background: var(--good-bg); }
+.play-option.is-right kbd { background: var(--good); color: var(--on-status); }
+.play-option.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.play-option.is-wrong kbd { background: var(--bad); color: var(--on-status); }
+.play-option.is-dim { opacity: .5; }
+.play-after { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; margin-top: 16px; scroll-margin-bottom: 16px; }
+.play-after p { max-width: 60ch; font-size: var(--read); line-height: 1.5; }
+.play-after.is-right b { color: var(--good-ink); }
+.play-after.is-wrong b { color: var(--bad-ink); }
+.play-after .btn { flex: none; min-width: 112px; }
+
+/* ----------------------------------------------------------- results --- */
+.play-score { margin-top: 20px; font-size: clamp(3.5rem, 3rem + 3vw, 5rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.play-score small { font-size: 1.25rem; font-weight: 400; color: var(--text-soft); }
+.play-record { margin-top: 12px; font-size: var(--read); font-weight: 600; color: var(--good-ink); }
+.play-stats { display: flex; gap: 40px; margin: 24px 0 0; }
+.play-stats dt { color: var(--text-soft); }
+.play-stats dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.play-missed { margin-top: 40px; }
+.play-missed h2 { font-size: 1.25rem; }
+.play-missed ul { margin-top: 8px; padding: 0; list-style: none; }
+.play-missed li { padding: 16px 0; border-top: 1px solid var(--line); }
+.play-missed li:first-child { border-top: 0; }
+.play-missed li > p:first-child { font-size: var(--read); font-weight: 500; line-height: 1.45; }
+.play-answer { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; color: var(--good-ink); font-size: 1rem; line-height: 1.45; }
+.play-answer svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .play-q > * { animation: play-in .24s var(--ease) both; }
+  .play-options { animation-delay: .04s; }
+  @keyframes play-in { from { opacity: 0; transform: translateY(8px); } }
+  .play-option.is-right { animation: play-pop .3s var(--ease); }
+  .play-option.is-wrong { animation: play-shake .3s; }
+  @keyframes play-pop { 40% { transform: scale(1.025); } }
+  @keyframes play-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+}
+@media (max-width: 720px) {
+  #main:has(.play-card, .play-round) { padding: 22px 18px 28px; }
+  .play-q { margin-top: 20px; }
+  .play-prompt { margin-top: 16px; }
+  .play-options { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+  .play-option { min-height: 56px; padding-block: 10px; }
+  .play-after { flex-direction: column; align-items: stretch; gap: 14px; }
+  .play-actions .btn { flex: 1 1 100%; justify-content: center; }
+}

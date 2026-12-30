@@ -6,41 +6,33 @@
   <title>if / else Decisions · Penguin Empire 2551</title>
   <meta name="description" content="Run different code depending on a condition. if, else if, else, why braces matter, and the mistakes that make a decision silently do nothing." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-if-else">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J2 · Logic &amp; Flow</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 8</span>
         <h1 class="lesson-title">if / else Decisions</h1>
         <p class="lesson-lede">An <code>if</code> statement runs a block of code only when a condition is
           <code>true</code>. This is how a program stops doing the same thing every time.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
+          <span class="meta-item">Lesson 8</span>
+          <span class="meta-item">20 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Choose between two or more paths based on a condition, and know why braces are not optional.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Choose between two or more paths based on a condition, and know why braces are not optional.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -60,19 +52,19 @@
 
       <div class="prose">
 
-        <h2 id="if"><span class="section-h"><span class="num">1</span> The if statement</span></h2>
+        <h2 id="if">The if statement</h2>
         <p>An <code>if</code> takes a boolean inside round brackets. When it is <code>true</code>, the code
           inside the curly braces runs. When it is <code>false</code>, that code is skipped entirely.</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the shape</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">if (condition) {
     // runs only when condition is true
 }</code></pre>
         </div>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">double voltage = 11.2;
 
 if (voltage &lt; 11.5) {
@@ -81,19 +73,19 @@ if (voltage &lt; 11.5) {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Battery low</code></pre>
         </div>
 
         <p>The condition is any expression that produces a boolean, so everything from the previous lesson
           works here.</p>
 
-        <h2 id="else"><span class="section-h"><span class="num">2</span> else</span></h2>
+        <h2 id="else">else</h2>
         <p><code>else</code> gives the false path. Exactly one of the two blocks runs, never both and never
           neither.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">int ticks = 7;
 
 if (ticks % 2 == 0) {
@@ -104,17 +96,17 @@ if (ticks % 2 == 0) {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">odd</code></pre>
         </div>
 
-        <h2 id="elseif"><span class="section-h"><span class="num">3</span> else if</span></h2>
+        <h2 id="elseif">else if</h2>
         <p><code>else if</code> adds more paths. Java checks each condition in order from the top and runs
           the first one that is true. Everything after that is skipped, even if it would also have been
           true.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">double voltage = 11.2;
 
 if (voltage &gt; 12.0) {
@@ -127,7 +119,7 @@ if (voltage &gt; 12.0) {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Battery low</code></pre>
         </div>
 
@@ -135,18 +127,17 @@ if (voltage &gt; 12.0) {
           <code>Battery low</code>, because <code>12.5 &gt; 11.0</code> is checked first and is true.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">The final else is optional</div>
           <div class="c-body"><p>Without it, all conditions can be false and nothing runs. Include a final
             <code>else</code> when there must always be an answer.</p></div>
         </div>
 
-        <h2 id="braces"><span class="section-h"><span class="num">4</span> Braces are not optional</span></h2>
+        <h2 id="braces">Braces are not optional</h2>
         <p>Java lets you leave the braces off when the block is a single statement. Do not do this. Without
           braces, only the very next line belongs to the <code>if</code>.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">boolean enabled = false;
 
 if (enabled)
@@ -155,7 +146,7 @@ if (enabled)
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">B</code></pre>
         </div>
 
@@ -164,13 +155,12 @@ if (enabled)
           Nothing is reported as an error.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Always write the braces</div>
           <div class="c-body"><p>Indentation means nothing to Java. Braces are the only thing that decides
             what belongs to the condition. Writing them every time removes this bug permanently.</p></div>
         </div>
 
-        <h2 id="run"><span class="section-h"><span class="num">5</span> Run it yourself</span></h2>
+        <h2 id="run">Run it yourself</h2>
         <p>Change <code>voltage</code> and run again. Try 12.5, then 11.2, then 10.4.</p>
 
         <div class="sandbox" data-compiler data-title="Live Java Sandbox" data-lang="java">
@@ -193,12 +183,12 @@ public class Main {
           </script>
         </div>
 
-        <h2 id="challenges"><span class="section-h"><span class="num">6</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
              data-win="Correct. 11.2 is not above 12.0, so the first block is skipped and the else if is checked next."
              data-lose="It prints Battery low. Java checks the conditions from the top and runs the first true one.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Which branch runs?</span></div>
+          <div class="challenge-head"><span class="ch-title">Which branch runs?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Type the exact line that gets printed.</p>
             <pre class="fib">double voltage = 11.2;
@@ -212,7 +202,7 @@ if (voltage &gt; 12.0) {
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the output…" data-answer="Battery low" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -220,7 +210,7 @@ if (voltage &gt; 12.0) {
         <div class="challenge" data-kind="text"
              data-win="Correct. Without braces only the A line belongs to the if, so B prints even though enabled is false."
              data-lose="It prints only B. The indentation is misleading. Without braces the if controls one line only.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Missing braces</span></div>
+          <div class="challenge-head"><span class="ch-title">Missing braces</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Type everything that gets printed.</p>
             <pre class="fib">boolean enabled = false;
@@ -230,7 +220,7 @@ if (enabled)
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the output…" data-answer="B" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -238,7 +228,7 @@ if (enabled)
         <div class="challenge" data-kind="fib"
              data-win="Correct. A condition in round brackets, then a block in curly braces."
              data-lose="An if needs its condition in round brackets and its block in curly braces.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Complete the decision</span></div>
+          <div class="challenge-head"><span class="ch-title">Complete the decision</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Print a warning only when <code>speed</code> is above 0.8.</p>
 <pre class="fib"><span class="blank" data-answer="if"></span> (speed <span class="blank" data-answer="&gt;"></span> 0.8) {
@@ -253,7 +243,7 @@ if (enabled)
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Order of conditions</span></div>
+          <div class="challenge-head"><span class="ch-title">Order of conditions</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">If the first two branches were swapped so <code>voltage &gt; 11.0</code>
               came first, what would a voltage of 12.5 print?</p>
@@ -268,30 +258,20 @@ if (enabled)
           </div>
         </div>
 
-        <h2 id="mistakes"><span class="section-h"><span class="num">7</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li>Leaving off the braces. Only the next line belongs to the condition.</li>
-              <li>Writing <code>if (x = 5)</code> instead of <code>if (x == 5)</code>.</li>
-              <li>Putting a semicolon after the condition, as in <code>if (ready);</code>. That ends the
-                statement and the block below runs every time.</li>
-              <li>Ordering <code>else if</code> branches from least specific to most specific. Put the
-                narrowest condition first.</li>
-              <li>Comparing text with <code>==</code> inside a condition. Use <code>.equals(...)</code>.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li>Leaving off the braces. Only the next line belongs to the condition.</li>
+          <li>Writing <code>if (x = 5)</code> instead of <code>if (x == 5)</code>.</li>
+          <li>Putting a semicolon after the condition, as in <code>if (ready);</code>. That ends the
+            statement and the block below runs every time.</li>
+          <li>Ordering <code>else if</code> branches from least specific to most specific. Put the
+            narrowest condition first.</li>
+          <li>Comparing text with <code>==</code> inside a condition. Use <code>.equals(...)</code>.</li>
+        </ul>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Exercise</div>
-              <h3>Battery Status Report</h3>
-            </div>
+            <h3>Exercise: Battery status report</h3>
           </div>
           <div class="exercise-body">
             <p>Report a battery state from its voltage, then decide whether the robot may run.</p>
@@ -322,7 +302,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         double voltage = 12.4;
@@ -347,7 +327,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">GOOD
 Match approved</code></pre>
                 </div>
@@ -360,14 +340,13 @@ Match approved</code></pre>
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> When does the block inside an <code>if</code> run?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> When does the block inside an <code>if</code> run?</div>
               <div class="options">
                 <label class="option" data-explain="Then it would not be a decision. The whole point is that it can be skipped."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Every time the program runs</span></label>
                 <label class="option" data-correct data-explain="Correct. A false condition skips the block entirely."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only when the condition is <code>true</code></span></label>
@@ -377,7 +356,7 @@ Match approved</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> How many blocks run in an <code>if / else if / else</code> chain?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> How many blocks run in an <code>if / else if / else</code> chain?</div>
               <div class="options">
                 <label class="option" data-explain="Java stops at the first true condition. It does not keep checking the rest."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Every block whose condition is true</span></label>
                 <label class="option" data-correct data-explain="Correct. The first true branch runs and the rest are skipped."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">At most one</span></label>
@@ -387,7 +366,7 @@ Match approved</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why write braces even for a single line?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why write braces even for a single line?</div>
               <div class="options">
                 <label class="option" data-explain="Braces have no effect on speed."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">They make the program run faster and use less memory</span></label>
                 <label class="option" data-explain="Java accepts a single statement with no braces. It compiles fine, which is why the bug is easy to miss."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java requires braces around every if body</span></label>
@@ -397,7 +376,7 @@ Match approved</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What does <code>if (ready);</code> followed by a block do?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What does <code>if (ready);</code> followed by a block do?</div>
               <div class="options">
                 <label class="option" data-explain="The semicolon is legal Java. It is an empty statement, so nothing is reported."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Reports a compiler error about the semicolon</span></label>
                 <label class="option" data-correct data-explain="Correct. The semicolon becomes the entire body of the if, so the block below is no longer conditional."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Runs the block every time, regardless of <code>ready</code></span></label>
@@ -406,12 +385,12 @@ Match approved</code></pre>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Lesson complete.</b><span>Next: choosing between many fixed values with switch.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -419,8 +398,9 @@ Match approved</code></pre>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

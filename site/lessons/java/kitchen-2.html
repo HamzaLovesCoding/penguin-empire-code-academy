@@ -3,44 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alice's Kitchen 2 · The Kitchen Grid · Penguin Empire 2551</title>
+  <title>Alice's Kitchen 2: The Kitchen Grid · Penguin Empire 2551</title>
   <meta name="description" content="Stage 2 of the capstone project. Build the kitchen floor as a 2D array, place items on it, move them around, and resize it to 5 by 7." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-kitchen-2">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J6 · Capstone Project</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 31</span>
-        <h1 class="lesson-title">Alice's Kitchen 2 · The Kitchen Grid</h1>
+        <h1 class="lesson-title">Alice's Kitchen 2: The Kitchen Grid</h1>
         <p class="lesson-lede">Alice needs somewhere to stand. This stage adds a <code>Kitchen</code> class
           holding a 2D array of items, with methods to place, move and print.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 50 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Project</span>
+          <span class="meta-item">Lesson 31</span>
+          <span class="meta-item">50 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Store items in a grid, move one around it, and stop it walking through walls.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Store items in a grid, move one around it, and stop it walking through walls.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -57,16 +49,16 @@
 
       <div class="prose">
 
-        <h2 id="start"><span class="section-h"><span class="num">1</span> Where you start</span></h2>
+        <h2 id="start">Where you start</h2>
         <p>Begin from your stage 1 solution. You have an <code>Item</code> class with a name and a getter.
           This stage adds two things to <code>Item</code> and one whole new class.</p>
 
-        <h2 id="position"><span class="section-h"><span class="num">2</span> Items need a position</span></h2>
+        <h2 id="position">Items need a position</h2>
         <p>An item has to know where it is, otherwise moving it is impossible. Add a row and a column, both
           starting at −1 to mean “not placed yet”.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">static class Item {
     private String name;
     private int row = -1;
@@ -87,12 +79,12 @@
           <code>A</code> for Alice and <code>F</code> for Fridge. It uses
           <code>substring</code> and <code>toUpperCase</code> from lesson 5.</p>
 
-        <h2 id="kitchen"><span class="section-h"><span class="num">3</span> The Kitchen class</span></h2>
+        <h2 id="kitchen">The Kitchen class</h2>
         <p>The floor is an <code>Item[][]</code>. An empty cell holds <code>null</code>, which is exactly
           what a fresh object array contains.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">static class Kitchen {
     private Item[][] floor;
 
@@ -129,19 +121,18 @@
           number. That is what makes the resize in the tasks a one line change.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">placeObject does two things</div>
           <div class="c-body"><p>It puts the item in the grid and tells the item where it now is. Both have
             to happen. Skip the second and the item still prints in the right place but has no idea where
             it is, so moving it later fails.</p></div>
         </div>
 
-        <h2 id="move"><span class="section-h"><span class="num">4</span> Moving an item</span></h2>
+        <h2 id="move">Moving an item</h2>
         <p>Work out the new position, check it is still on the floor, then clear the old cell before
           filling the new one.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">public void moveObject(Item item, String direction) {
     int r = item.getRow();
     int c = item.getCol();
@@ -168,15 +159,11 @@
         <p><code>direction.equals("up")</code> uses <code>.equals</code> and not <code>==</code>, for the
           reason given in lesson 7.</p>
 
-        <h2 id="tasks"><span class="section-h"><span class="num">5</span> Your tasks</span></h2>
+        <h2 id="tasks">Your tasks</h2>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Stage 2</div>
-              <h3>The Kitchen Grid</h3>
-            </div>
+            <h3>Stage 2: the kitchen grid</h3>
           </div>
           <div class="exercise-body">
             <ol class="task-list">
@@ -242,7 +229,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show the stage 2 solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · main method</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">The main method of the solution</span></div>
 <pre><code class="language-java">public static void main(String[] args) {
     Kitchen kitchen = new Kitchen(5, 7);
     Item alice = new Item("Alice");
@@ -261,9 +248,10 @@ public class Main {
     kitchen.moveObject(alice, "left");
 }</code></pre>
                 </div>
-                <p>The three class methods are exactly as printed in sections 3 and 4.</p>
+                <p>The three class methods are exactly as printed in the sections
+                  <a href="#kitchen">The Kitchen class</a> and <a href="#move">Moving an item</a>.</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">   0 1 2 3 4 5 6
 0  . . . . . . .
 1  . . . . . . .
@@ -290,7 +278,7 @@ Alice cannot move left, that is a wall</code></pre>
         <div class="challenge" data-kind="text"
              data-win="Correct. Row 2 column 1 is the third line down and the second position across."
              data-lose="It is row 2, column 1. The first index is the row and both count from 0.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Reading the grid</span></div>
+          <div class="challenge-head"><span class="ch-title">Reading the grid</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Alice prints at the position marked <code>A</code> below. What row
               is she in? Type a number.</p>
@@ -303,13 +291,13 @@ Alice cannot move left, that is a wall</code></pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type a number…" data-answer="2" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Order of operations</span></div>
+          <div class="challenge-head"><span class="ch-title">Order of operations</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why must <code>moveObject</code> clear the old cell
               <strong>before</strong> calling <code>setPosition</code>?</p>
@@ -326,7 +314,7 @@ Alice cannot move left, that is a wall</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="Correct. Compare text with equals, and read the sizes from the array itself."
              data-lose="Use .equals to compare the direction text, and floor.length for the number of rows.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Two details that matter</span></div>
+          <div class="challenge-head"><span class="ch-title">Two details that matter</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the direction test and the bounds check.</p>
 <pre class="fib">if (direction.<span class="blank" data-answer="equals"></span>("up")) r--;
@@ -344,14 +332,13 @@ if (r &lt; 0 || r &gt;= floor.<span class="blank" data-answer="length"></span>) 
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 3</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What is in every cell of <code>new Item[5][7]</code> before anything is placed?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What is in every cell of <code>new Item[5][7]</code> before anything is placed?</div>
               <div class="options">
                 <label class="option" data-explain="Zero is the default for number arrays, not for arrays of objects."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>0</code></span></label>
                 <label class="option" data-correct data-explain="Correct. An array of objects starts every cell at null, which is why printKitchen tests for it."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>null</code></span></label>
@@ -361,7 +348,7 @@ if (r &lt; 0 || r &gt;= floor.<span class="blank" data-answer="length"></span>) 
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Why does resizing the kitchen to 5 by 7 need only one line changed?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Why does resizing the kitchen to 5 by 7 need only one line changed?</div>
               <div class="options">
                 <label class="option" data-explain="A 2D array can be any dimensions. Nothing forces it to be square."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because a kitchen grid must always be square</span></label>
                 <label class="option" data-explain="Java does not resize arrays. The code simply reads whatever size was created."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because Java resizes the arrays automatically to fit</span></label>
@@ -371,7 +358,7 @@ if (r &lt; 0 || r &gt;= floor.<span class="blank" data-answer="length"></span>) 
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why does <code>placeObject</code> call <code>setPosition</code> as well as filling the cell?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why does <code>placeObject</code> call <code>setPosition</code> as well as filling the cell?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. moveObject reads the item's own position, so an item that does not know where it is cannot be moved."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">So the item knows where it is, for <code>moveObject</code></span></label>
                 <label class="option" data-explain="The grid holds the reference already. The second call is about the item's own record."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because otherwise the grid cell would stay empty</span></label>
@@ -380,12 +367,12 @@ if (r &lt; 0 || r &gt;= floor.<span class="blank" data-answer="length"></span>) 
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Stage 2 complete.</b><span>Keep your code. Stage 3 fills the kitchen with appliances and gives Alice an inventory.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -393,8 +380,9 @@ if (r &lt; 0 || r &gt;= floor.<span class="blank" data-answer="length"></span>) 
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

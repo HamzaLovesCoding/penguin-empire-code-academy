@@ -6,14 +6,15 @@
   <title>The PathPlanner Workflow · Penguin Empire 2551</title>
   <meta name="description" content="Drawing a route on a field, what the app needs before it can compute anything, why the start pose is the same bug as an unhomed encoder, and why a path alone will not score." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-pathplanner">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 11 · Autonomous</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 11</span>
         <h1 class="lesson-title">The PathPlanner Workflow</h1>
         <p class="lesson-lede">You draw a route on a field and it works out the motor commands to follow it,
           approximately. That last word is doing enormous work, and this lesson is mostly about it.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Advanced</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Unit 10</span>
+          <span class="meta-item">Unit 11</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: Unit 10</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Describe how a PathPlanner routine is built, and explain why a drawn path alone is not enough to score
-            reliably.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Describe how a PathPlanner routine is built, and explain why a drawn path alone is not enough to score
+          reliably.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -67,10 +59,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">PathPlanner is approximate, and it has to be</div>
           <div class="c-body">
             <p>Our curriculum's description of the tool ends with one word carrying all the weight: it computes the
@@ -89,12 +80,11 @@
         </div>
 
         <!-- ===================== LAST ===================== -->
-        <h2 id="last"><span class="section-h"><span class="num">2</span> Why autonomous is last</span></h2>
+        <h2 id="last">Why autonomous is last</h2>
         <p>Autonomous is the opening seconds of a match, where the robot runs itself with nobody driving. Points are
           on the line and nobody can help it.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">You cannot build a reliable autonomous until mechanics and vision work</div>
           <div class="c-body"><p>This is the fourth time this course has said it, and it is the point our curriculum
             repeats more than any other.</p>
@@ -105,7 +95,6 @@
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>How long the autonomous period lasts and what it scores are game-specific and
             change every year. This lesson deliberately states no duration and no point values. Read this season's
@@ -113,7 +102,7 @@
         </div>
 
         <!-- ===================== APP ===================== -->
-        <h2 id="app"><span class="section-h"><span class="num">3</span> PathPlanner is an app</span></h2>
+        <h2 id="app">PathPlanner is an app</h2>
         <p>It is a desktop application, not a library you write against. It shows you a visual field. You place a
           <strong>start pose</strong> and draw the robot's route through <strong>waypoints</strong>. It saves path
           files that your robot code later loads by name.</p>
@@ -124,18 +113,13 @@
           that overshoots every corner.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Why there is no PathPlanner code on this page</div>
-          <div class="c-body"><p>Our sources name the concepts, which are paths, named commands, wait commands and
-            the autonomous picker, and give no PathPlanner API at all. Registering named commands and assembling a
-            routine both need real method signatures, and PathPlanner's have changed between versions.</p>
-            <p>Printing a guess would teach you a call that does not exist. The <strong>workflow</strong> below and
-              the <strong>approximate-then-correct pattern</strong> are the stable parts, and they are what this
-              lesson is actually for. Get the API from the current PathPlanner documentation.</p></div>
+          <div class="c-title">2027 field coordinates</div>
+          <div class="c-body"><p>WPILib now puts <strong>(0, 0) at field center</strong>. Positive X points toward the blue wall. Facing that wall, positive Y points left. Carrying last year’s coordinates into this frame will shift or rotate the path.</p>
+            <p>Check the <a href="https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html" target="_blank" rel="noopener noreferrer">field convention</a> in your path editor, vision system and pose estimator. Compare a known pose in all three before driving. Match the PathPlanner library to the editor version, then use that release’s API for the workflow below.</p></div>
         </div>
 
         <!-- ===================== POSE ===================== -->
-        <h2 id="pose"><span class="section-h"><span class="num">4</span> The start pose is a promise</span></h2>
+        <h2 id="pose">The start pose is a promise</h2>
         <p>A path begins at a stated position <strong>and heading</strong>. If the robot is placed on the field
           somewhere else, every subsequent movement is offset by that error, and the error compounds along the
           route.</p>
@@ -152,7 +136,6 @@
 </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Three units, one idea</div>
           <div class="c-body">
             <p>You have now met this bug three times.</p>
@@ -173,7 +156,7 @@
           have somebody whose pre-match job is to check it. It is a programming problem solved with tape.</p>
 
         <!-- ===================== BLOCKS ===================== -->
-        <h2 id="blocks"><span class="section-h"><span class="num">5</span> The three building blocks</span></h2>
+        <h2 id="blocks">The three building blocks</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -187,7 +170,6 @@
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Named commands are the commands you already wrote</div>
           <div class="c-body"><p>This should land as a relief. <code>ScoreSequence</code>,
             <code>AimAtTagCommand</code>, <code>ArmToScoreCommand</code>. You register them under names and the
@@ -197,7 +179,7 @@
         </div>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the shape, in comments</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">The shape, in comments</span></div>
 <pre><code class="language-java">// SHAPE ONLY. Get the verified API from the current PathPlanner docs.
 //
 // At startup, register the commands PathPlanner may call by name:
@@ -205,14 +187,14 @@
 //     "aimAtTag"        -&gt;  new AimAtTagCommand(drive, limelight)
 //
 // Then RobotContainer.getAutonomousCommand() returns the routine you
-// assembled, and Robot.autonomousInit() schedules it, exactly as in Unit 8.</code></pre>
+// assembled, and Robot.autonomousStart() schedules it, exactly as in Unit 8.</code></pre>
         </div>
 
         <p>Notice that last line. Nothing new happens at the <code>Robot.java</code> level. The stub you wrote in
           Unit 8 finally returns something, and the code that schedules it was already there.</p>
 
         <!-- ===================== WORKFLOW ===================== -->
-        <h2 id="workflow"><span class="section-h"><span class="num">6</span> The workflow, end to end</span></h2>
+        <h2 id="workflow">The workflow, end to end</h2>
 
         <div class="diagram">1. Enter the robot's physical constants into PathPlanner.
 2. Place the start pose, matching where the robot will really be placed.
@@ -225,7 +207,6 @@
 </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Step 7 is a step, not a formality</div>
           <div class="c-body"><p>An autonomous routine that has been run twice is not tested.</p>
             <p>Battery voltage changes how hard the robot accelerates. Carpet condition changes how it grips.
@@ -235,7 +216,7 @@
         </div>
 
         <!-- ===================== VISION ===================== -->
-        <h2 id="vision"><span class="section-h"><span class="num">7</span> Drive approximately, correct precisely</span></h2>
+        <h2 id="vision">Drive approximately, correct precisely</h2>
 
         <div class="diagram">Path:              drive to roughly in front of the goal
                    (approximate, fast, covers metres)
@@ -256,12 +237,12 @@ ScoreSequence:     the commands you already had
           correct it.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="order"
              data-win="Physical facts, then the route, then your existing commands, then the routine, and then a lot of testing."
              data-lose="PathPlanner needs the robot's physical facts before it can compute anything, and a start pose before it can draw a route. Your named commands already exist, so you are registering rather than writing. And testing is a step, not a formality.">
-          <div class="challenge-head"><span class="ch-kind">Put in order</span><span class="ch-title">The workflow</span></div>
+          <div class="challenge-head"><span class="ch-title">The workflow</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order they have to happen.</p>
             <ul class="order-list">
@@ -279,7 +260,7 @@ ScoreSequence:     the commands you already had
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why add vision</span></div>
+          <div class="challenge-head"><span class="ch-title">Why add vision</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your path puts the robot in front of the goal. Why add an aiming command
               after it?</p>
@@ -295,7 +276,7 @@ ScoreSequence:     the commands you already had
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The start pose</span></div>
+          <div class="challenge-head"><span class="ch-title">The start pose</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The routine is tested and perfect. At competition the robot is placed 30 cm
               further left than usual. What happens?</p>
@@ -311,7 +292,7 @@ ScoreSequence:     the commands you already had
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Named commands</span></div>
+          <div class="challenge-head"><span class="ch-title">Named commands</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What is a named command?</p>
             <div class="options">
@@ -328,12 +309,12 @@ ScoreSequence:     the commands you already had
         <div class="challenge" data-kind="text"
              data-win="Starting position and battery voltage. Both change what the same code does, and neither is visible anywhere in the code."
              data-lose="Where the robot was placed, meaning the start pose it assumes, and the battery's voltage. Carpet condition is a good third. All three change the robot's behaviour without changing a line of code.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">It worked all week</span></div>
+          <div class="challenge-head"><span class="ch-title">It worked all week</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Autonomous fails at competition after working in the workshop all week. Name
               the two most likely causes that are not in the code.</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="two things" data-answer="starting position and battery|placement and battery|start pose and battery|placement and voltage|starting position and voltage|battery and placement|battery and starting position|position and battery" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="two things" data-answer="start pose and battery voltage|starting position and battery voltage|robot placement and battery voltage|starting position and battery|placement and battery|start pose and battery|placement and voltage|starting position and voltage|battery and placement|battery and starting position|position and battery" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -341,36 +322,26 @@ ScoreSequence:     the commands you already had
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Expecting the robot to go exactly where you drew.</strong> It gets close, from approximate
-                physical constants, and it cannot see the carpet or the battery. Close, then correct.</li>
-              <li><strong>Writing new commands for autonomous.</strong> It reuses the commands you already wrote for
-                teleop, which is the whole reason it is built last.</li>
-              <li><strong>Believing the robot knows where it is.</strong> It knows where it <em>thinks</em> it is,
-                starting from the pose you declared. Vision is how it checks.</li>
-              <li><strong>Building autonomous while the arm is still being tuned.</strong> Auto is a sequence of
-                those commands. Until they work there is nothing to sequence.</li>
-              <li><strong>Thinking one successful run means it works.</strong> Run it ten times, on a fresh battery
-                and a flat one, from a slightly wrong starting position.</li>
-              <li><strong>Using waits to sequence steps.</strong> Use them for physical settling time. For "has the
-                previous step finished," that is what <code>isFinished()</code> is for.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Expecting the robot to go exactly where you drew.</strong> It gets close, from approximate
+            physical constants, and it cannot see the carpet or the battery. Close, then correct.</li>
+          <li><strong>Writing new commands for autonomous.</strong> It reuses the commands you already wrote for
+            teleop, which is the whole reason it is built last.</li>
+          <li><strong>Believing the robot knows where it is.</strong> It knows where it <em>thinks</em> it is,
+            starting from the pose you declared. Vision is how it checks.</li>
+          <li><strong>Building autonomous while the arm is still being tuned.</strong> Auto is a sequence of
+            those commands. Until they work there is nothing to sequence.</li>
+          <li><strong>Thinking one successful run means it works.</strong> Run it ten times, on a fresh battery
+            and a flat one, from a slightly wrong starting position.</li>
+          <li><strong>Using waits to sequence steps.</strong> Use them for physical settling time. For "has the
+            previous step finished," that is what <code>isFinished()</code> is for.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Design PenguinBot's autonomous</h3>
-            </div>
+            <h3>Project: Design PenguinBot's autonomous</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot can drive field-centrically, aim at a tag, and score from one button. Every command an
@@ -447,13 +418,12 @@ ScoreSequence:     the commands you already had
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Why is autonomous the last unit in this course?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Why is autonomous the last unit in this course?</div>
               <div class="options">
                 <label class="option" data-explain="PathPlanner does the hard maths for you. The constraint is dependency, not difficulty."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is the hardest unit, so it makes sense to save it</span></label>
                 <label class="option" data-explain="It is worth a great many match points, and a reliable auto is one of the clearest markers of a well-run programming team."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is the least important part of a match</span></label>
@@ -463,7 +433,7 @@ ScoreSequence:     the commands you already had
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does PathPlanner need from you before it can generate anything?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does PathPlanner need from you before it can generate anything?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, the same physical facts the swerve generator wanted, for the same reason."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Robot constants and a start pose</span></label>
                 <label class="option" data-explain="It also needs to know what your robot is, because it is simulating your robot to work out what it can do."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Just the drawn route, nothing else</span></label>
@@ -473,7 +443,7 @@ ScoreSequence:     the commands you already had
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> What is a named command?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> What is a named command?</div>
               <div class="options">
                 <label class="option" data-explain="Paths and named commands are two different blocks with different jobs."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A path segment with a label on it</span></label>
                 <label class="option" data-explain="The same commands run in teleop. Nothing about them is mode-specific."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A command that only runs in autonomous</span></label>
@@ -483,22 +453,22 @@ ScoreSequence:     the commands you already had
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Why pair a path with vision correction?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Why pair a path with vision correction?</div>
               <div class="options">
                 <label class="option" data-explain="They work well over distance. That is exactly what they are for."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Paths do not work without a camera</span></label>
                 <label class="option" data-explain="Not an engineering reason, and not one you can put in a design document."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Vision is more interesting to program than paths</span></label>
-                <label class="option" data-correct data-explain="Correct. Drive approximately, then correct precisely, and put the split where error starts costing more than time."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Paths are approximate; aiming needs precision</span></label>
+                <label class="option" data-correct data-explain="Correct. Drive approximately, then correct precisely, and put the split where error starts costing more than time."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Paths are approximate and aiming needs precision</span></label>
                 <label class="option" data-explain="No rule requires vision. Plenty of successful robots have none."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The rules require vision for scoring</span></label>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You can design an autonomous routine.</b><span>Next: building it, and making sure one jammed mechanism cannot cost you the whole period.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -506,8 +476,9 @@ ScoreSequence:     the commands you already had
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

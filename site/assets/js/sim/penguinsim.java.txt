@@ -6,12 +6,13 @@
  *
  * On a real robot these classes come from WPILib and the vendor libraries:
  *     SparkMax, MotorType ...... com.revrobotics.spark.*           (REVLib)
+ *     CANPort .................. org.wpilib.hardware.bus.CANPort
  *     RelativeEncoder .......... com.revrobotics.RelativeEncoder   (REVLib)
- *     PIDController ............ edu.wpi.first.math.controller.PIDController
+ *     PIDController ............ org.wpilib.math.controller.PIDController
  *     SubsystemBase, Command,
  *     InstantCommand,
- *     CommandScheduler ......... edu.wpi.first.wpilibj2.command.*
- *     Timer .................... edu.wpi.first.wpilibj.Timer
+ *     CommandScheduler ......... org.wpilib.command2.*
+ *     Timer .................... org.wpilib.system.Timer
  *
  * This sandbox runs plain, single-file Java, so none of those libraries exist
  * here. PenguinSim gives you stand-ins with the SAME NAMES and the SAME METHOD
@@ -22,15 +23,15 @@
  *   1. UNITS.   The encoder reports DEGREES and degrees/second. A real REV
  *               RelativeEncoder reports ROTATIONS and RPM.
  *   2. PHYSICS. Every motor drives one generic geared mechanism: 600 deg/s^2
- *               of acceleration at 100% output, viscous damping of 10/s (so
- *               about 60 deg/s free speed) and 3.5% stiction. No gravity, no
+ *               of acceleration at 100% output, viscous damping of 6/s (so
+ *               about 100 deg/s free speed) and 3.5% stiction. No gravity, no
  *               battery sag, no current limits, no gear backlash.
  *   3. TIME.    The clock only moves when you move it — PenguinSim.step(),
  *               CommandScheduler.run() or Timer.delay(). Nothing runs in the
  *               background, and Timer.delay() fast-forwards instead of waiting.
  *   4. SAFETY.  The ">80% output" warning is a 2551 house rule baked into the
- *               sim. A real SparkMax will cook itself in silence.
- *   5. MISSING. CAN, the RoboRIO, the Driver Station, brownouts, sticky faults
+ *               sim. A lower output does not guarantee safe current or temperature.
+ *   5. MISSING. CAN faults, Systemcore, the Driver Station, brownouts, sticky faults
  *               and every other real failure mode simply do not exist here.
  *
  * Write the real imports in your real robot project. Learn the shape here.
@@ -86,6 +87,16 @@ final class PenguinSim {
 /** Stand-in for com.revrobotics.spark.SparkLowLevel.MotorType. */
 enum MotorType { kBrushless, kBrushed }
 
+enum CANPort { CAN_S0, CAN_S1, CAN_S2, CAN_S3, CAN_S4 }
+
+/** A snapshot of the model. This sandbox has no CAN dropouts. */
+final class Signal<T> {
+    private final T value;
+    Signal(T value) { this.value = value; }
+    T get() { return value; }
+    boolean isValid() { return true; }
+}
+
 /** Stand-in for com.revrobotics.spark.SparkMax (REVLib). */
 class SparkMax {
     // --- the mechanism this motor drives, as the simplest honest model ------
@@ -107,7 +118,7 @@ class SparkMax {
     private double velDps = 0.0;
     private int clampWarnings = 0, hotWarnings = 0;
 
-    SparkMax(int canId, MotorType type) {
+    SparkMax(CANPort port, int canId, MotorType type) {
         this.canId = canId;
         this.type = type;
         PenguinSim.MOTORS.add(this);
@@ -115,12 +126,12 @@ class SparkMax {
     }
 
     /** Percent output, -1.0 .. 1.0. The one method you will use all season. */
-    void set(double speed) {
+    void setThrottle(double speed) {
         if (Double.isNaN(speed)) speed = 0.0;
         if (speed > 1.0 || speed < -1.0) {
             double clamped = speed > 0.0 ? 1.0 : -1.0;
             if (clampWarnings++ < 2) {
-                System.out.printf("[sim] !! set(%.2f) is outside -1.0..1.0 on CAN %d — clamped to %.1f. "
+                System.out.printf("[sim] !! setThrottle(%.2f) is outside -1.0..1.0 on CAN %d — clamped to %.1f. "
                                 + "Asking for more than 100%% does not give you more than 100%%.%n",
                                   speed, canId, clamped);
             }
@@ -128,15 +139,15 @@ class SparkMax {
         }
         if (Math.abs(speed) > 0.8 && Math.abs(output) <= 0.8 && hotWarnings++ < 3) {
             System.out.printf("[sim] !! %.0f%% output on CAN %d. 2551 fried a motor at ~90%% — afterwards it "
-                            + "ran about 5 seconds and quit. Stay under 80%%, or add a second motor.%n",
+                            + "ran about 5 seconds and quit. Check load, current limits and gearing.%n",
                               Math.abs(speed) * 100.0, canId);
         }
         output = speed;
     }
 
     /** The output actually being applied (already clamped). */
-    double get() { return output; }
-    void stopMotor() { set(0.0); }
+    double getThrottle() { return output; }
+    void stopMotor() { setThrottle(0.0); }
     void setInverted(boolean inverted) { /* shape only — the sim has no wiring */ }
     int getDeviceId() { return canId; }
     MotorType getMotorType() { return type; }
@@ -162,16 +173,16 @@ class RelativeEncoder {
     RelativeEncoder(SparkMax motor) { this.motor = motor; }
 
     /** Where the mechanism is, in degrees. Relative: 0 is wherever you started. */
-    double getPosition() { return motor.rawPosition() - zero; }
+    Signal<Double> getPosition() { return new Signal<>(motor.rawPosition() - zero); }
     /** How fast it is moving, in degrees/second. */
-    double getVelocity() { return motor.rawVelocity(); }
+    Signal<Double> getVelocity() { return new Signal<>(motor.rawVelocity()); }
     /** Re-home the encoder — "call this spot <code>position</code>". */
     void setPosition(double position) { zero = motor.rawPosition() - position; }
 }
 
-/** Stand-in for edu.wpi.first.math.controller.PIDController.
+/** Stand-in for org.wpilib.math.controller.PIDController.
  *  Deliberately has NO output clamp and NO anti-windup — so bad gains
- *  misbehave here exactly the way they misbehave on the robot. */
+ *  are easy to observe. WPILib limits integral contribution by default. */
 class PIDController {
     private double kP, kI, kD;
     private double setpoint = 0.0;
@@ -198,13 +209,13 @@ class PIDController {
     void setPID(double kP, double kI, double kD) { this.kP = kP; this.kI = kI; this.kD = kD; }
     void setSetpoint(double setpoint) { this.setpoint = setpoint; }
     double getSetpoint() { return setpoint; }
-    double getPositionError() { return Double.isNaN(lastError) ? 0.0 : lastError; }
+    double getError() { return Double.isNaN(lastError) ? 0.0 : lastError; }
     void setTolerance(double tolerance) { this.tolerance = tolerance; }
     boolean atSetpoint() { return !Double.isNaN(lastError) && Math.abs(lastError) < tolerance; }
     void reset() { sumError = 0.0; lastError = Double.NaN; }
 }
 
-/** Stand-in for edu.wpi.first.wpilibj.Timer. */
+/** Stand-in for org.wpilib.system.Timer. */
 class Timer {
     private double startedAt = 0.0, accumulated = 0.0;
     private boolean running = false;
@@ -222,7 +233,7 @@ class Timer {
     boolean hasElapsed(double seconds) { return get() >= seconds; }
 }
 
-/** Stand-in for edu.wpi.first.wpilibj2.command.SubsystemBase.
+/** Stand-in for org.wpilib.command2.SubsystemBase.
  *  Creating one registers it, so its periodic() runs every 20 ms. */
 abstract class SubsystemBase {
     SubsystemBase() { CommandScheduler.getInstance().registerSubsystem(this); }
@@ -230,18 +241,17 @@ abstract class SubsystemBase {
     public String getName() { return getClass().getSimpleName(); }
 }
 
-/** Stand-in for edu.wpi.first.wpilibj2.command.Command. */
+/** Stand-in for org.wpilib.command2.Command. */
 abstract class Command {
     public void initialize() {}
     public void execute() {}
     public boolean isFinished() { return false; }
     public void end(boolean interrupted) {}
     public String getName() { return getClass().getSimpleName(); }
-    public void schedule() { CommandScheduler.getInstance().schedule(this); }
     public void cancel() { CommandScheduler.getInstance().cancel(this); }
 }
 
-/** Stand-in for edu.wpi.first.wpilibj2.command.InstantCommand — runs once, ends. */
+/** Stand-in for org.wpilib.command2.InstantCommand — runs once, ends. */
 class InstantCommand extends Command {
     private final Runnable action;
     InstantCommand(Runnable action) { this.action = action; }
@@ -250,7 +260,7 @@ class InstantCommand extends Command {
     @Override public String getName() { return "InstantCommand"; }
 }
 
-/** Stand-in for edu.wpi.first.wpilibj2.command.CommandScheduler.
+/** Stand-in for org.wpilib.command2.CommandScheduler.
  *  Prints one row per 20 ms loop so you can watch the lifecycle happen. */
 class CommandScheduler {
     private static CommandScheduler instance;

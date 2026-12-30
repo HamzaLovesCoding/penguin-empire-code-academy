@@ -6,14 +6,15 @@
   <title>Sequential &amp; Parallel Groups · Penguin Empire 2551</title>
   <meta name="description" content="Composing commands into a scoring sequence: run in order, run together, why a group is itself a command, and what happens when one step can never finish." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-command-groups">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 8 · Wiring It Together</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 8</span>
         <h1 class="lesson-title">Sequential &amp; Parallel Groups</h1>
         <p class="lesson-lede">Unit 3 said commands have an end so that behaviours can be sequenced. Everything
           since has been building the parts. Here they compose.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: RobotContainer</span>
+          <span class="meta-item">Unit 8</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: RobotContainer</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Compose existing commands into a scoring sequence, and decide correctly which steps run in order and
-            which run together.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Compose existing commands into a scoring sequence, and decide correctly which steps run in order and
+          which run together.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -68,16 +60,15 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Scoring is four things in a specific order</div>
           <div class="c-body">
             <p>PenguinBot can raise its arm to a setpoint and stop there. It can spin its intake. Scoring is those
               two capabilities used in order.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">a scoring cycle</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">A scoring cycle</span></div>
 <pre><code>arm up  ->  spit the piece out  ->  wait for it to clear  ->  arm back down</code></pre>
             </div>
             <p>Try that with four button bindings and the driver has to time it by hand, mid-match, while somebody
@@ -90,14 +81,13 @@
         </div>
 
         <!-- ===================== SYNTAX ===================== -->
-        <h2 id="syntax"><span class="section-h"><span class="num">2</span> The verified syntax</span></h2>
+        <h2 id="syntax">The verified syntax</h2>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">Verified syntax · WPILib</div>
+          <div class="c-title">Verified WPILib syntax</div>
           <div class="c-body">
             <div class="code with-lines">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">grouping commands</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Grouping commands</span></div>
 <pre><code class="language-java">// Run in order, each waiting for the previous to finish:
 new SequentialCommandGroup(cmd1, cmd2, cmd3);
 
@@ -108,19 +98,18 @@ new ParallelCommandGroup(cmdA, cmdB);</code></pre>
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>Modern WPILib also offers factory methods that build the same groups with less
             typing. Check what your season provides and follow whatever your team's existing code already uses,
             since mixing both styles in one project is worse than either. The class form above is verified in our
             curriculum and works everywhere.</p>
             <p>PenguinSim does not ship these classes, so the sandbox builds small versions by hand. That turns out
-              to be useful, because it makes section 4 something you can read rather than something you take on
+              to be useful, because it makes the pseudocode in the section <a href="#howseq">How a sequence actually runs</a> something you can read rather than something you take on
               trust.</p></div>
         </div>
 
         <!-- ===================== ISCOMMAND ===================== -->
-        <h2 id="iscommand"><span class="section-h"><span class="num">3</span> A group is a command</span></h2>
+        <h2 id="iscommand">A group is a command</h2>
         <p>This is what lets you build bigger routines out of groups. <code>SequentialCommandGroup</code> extends <code>Command</code>. It has
           <code>initialize()</code>, <code>execute()</code>, <code>isFinished()</code> and <code>end()</code>, just
           like everything you wrote in Unit 7.</p>
@@ -130,11 +119,11 @@ new ParallelCommandGroup(cmdA, cmdB);</code></pre>
           group made of commands you have already written.</p>
 
         <!-- ===================== HOWSEQ ===================== -->
-        <h2 id="howseq"><span class="section-h"><span class="num">4</span> How a sequence actually runs</span></h2>
+        <h2 id="howseq">How a sequence actually runs</h2>
         <p>People imagine something clever is happening. It is not.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">a sequential group, in full</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">A sequential group, in full</span></div>
 <pre><code class="language-java">initialize()  -&gt; initialize the FIRST command
 execute()     -&gt; execute the current command
                  if it isFinished(): end it, and initialize the NEXT one
@@ -150,14 +139,13 @@ isFinished()  -&gt; true when the last command has finished</code></pre>
         </ul>
 
         <!-- ===================== PARALLEL ===================== -->
-        <h2 id="parallel"><span class="section-h"><span class="num">5</span> Parallel, and what it costs</span></h2>
+        <h2 id="parallel">Parallel, and what it costs</h2>
         <p>Parallel is for things that genuinely can happen at once. Raising the arm while driving to the scoring
           position uses two different subsystems, so it is safe and it halves the time.</p>
         <p>A parallel group ends when <strong>all</strong> its members end. One slow member sets the pace, and one
           member that never ends means the group never ends.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Two commands needing the same subsystem cannot be parallel</div>
           <div class="c-body">
             <p>This is a hard constraint, not a style preference. Putting an arm-up command and an arm-down command
@@ -169,13 +157,12 @@ isFinished()  -&gt; true when the last command has finished</code></pre>
         </div>
 
         <!-- ===================== WAIT ===================== -->
-        <h2 id="wait"><span class="section-h"><span class="num">6</span> WaitCommand</span></h2>
+        <h2 id="wait">WaitCommand</h2>
         <p><code>new WaitCommand(0.5)</code> does nothing for half a second and then finishes. It looks trivial and
           it is essential, because physical things take time that no sensor is measuring. The game piece needs a
           moment to clear the roller before the arm comes down.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">A wait is a guess</div>
           <div class="c-body"><p>Be honest about what a <code>WaitCommand</code> is. It is a bet that the robot will
             behave the same way twice. Where a sensor can tell you the piece has cleared, use the sensor. Waits are
@@ -186,7 +173,7 @@ isFinished()  -&gt; true when the last command has finished</code></pre>
         </div>
 
         <!-- ===================== DESIGN ===================== -->
-        <h2 id="design"><span class="section-h"><span class="num">7</span> Designing the scoring sequence</span></h2>
+        <h2 id="design">Designing the scoring sequence</h2>
         <p>Walk the decision step by step. The reasoning is the transferable part.</p>
 
         <div class="tablewrap">
@@ -207,10 +194,10 @@ isFinished()  -&gt; true when the last command has finished</code></pre>
           and that is a real optimisation, which the exercise builds as a nested parallel group.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">ScoreSequence.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
+          <div class="code-head"><span class="code-file">ScoreSequence.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.SequentialCommandGroup;
+import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.WaitCommand;
 import static frc.robot.Constants.IntakeConstants;
 
 public class ScoreSequence extends SequentialCommandGroup {
@@ -231,44 +218,44 @@ public class ScoreSequence extends SequentialCommandGroup {
           And because the group is itself a command, binding it is one line.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">RobotContainer.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">RobotContainer.java</span></div>
 <pre><code class="language-java">driver.cross().onTrue(new ScoreSequence(arm, intake));</code></pre>
         </div>
 
         <p>Notice what just happened. The binding got <em>simpler</em> while the behaviour got more sophisticated.</p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">8</span> Watch it run</span></h2>
+        <h2 id="run">Watch it run</h2>
         <p>PenguinSim has no group classes, so this sandbox builds them. <code>Sequence</code> is fifteen lines and
-          it is exactly the pseudocode from section 4 written out in Java. Read it before you press Run.</p>
+          it is exactly the pseudocode from the section <a href="#howseq">How a sequence actually runs</a>, written out in Java. Read it before you press Run.</p>
 
         <div class="sandbox" data-compiler data-sim data-title="A scoring sequence">
           <script type="text/x-java" class="sb-src">
 // Real robot code would use WPILib's versions of Sequence and WaitCommand:
-//   import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-//   import edu.wpi.first.wpilibj2.command.WaitCommand;
+//   import org.wpilib.command2.SequentialCommandGroup;
+//   import org.wpilib.command2.WaitCommand;
 
 public class Main {
 
     static class IntakeSubsystem extends SubsystemBase {
-        private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
-        void runRoller(double s) { roller.set(s); }
-        void stop()              { roller.set(0); }
-        double commanded()       { return roller.get(); }
+        private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
+        void runRoller(double s) { roller.setThrottle(s); }
+        void stop()              { roller.setThrottle(0); }
+        double commanded()       { return roller.getThrottle(); }
         @Override public void periodic() { }
     }
 
     static class ArmSubsystem extends SubsystemBase {
-        private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+        private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
         private final PIDController pid = new PIDController(0.02, 0.0, 0.0);
         ArmSubsystem() { pid.setTolerance(1.0); }
-        double  getPosition() { return pivot.getEncoder().getPosition(); }
+        double  getPosition() { return pivot.getEncoder().getPosition().get(); }
         boolean atSetpoint()  { return pid.atSetpoint(); }
         void    startMove()   { pid.reset(); }
-        void    stop()        { pivot.set(0); }
+        void    stop()        { pivot.setThrottle(0); }
         void    moveToward(double sp) {
             double o = pid.calculate(getPosition(), sp);
-            pivot.set(Math.max(-0.8, Math.min(0.8, o)));
+            pivot.setThrottle(Math.max(-0.8, Math.min(0.8, o)));
         }
         @Override public void periodic() { }
     }
@@ -360,7 +347,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>ScoreSequence scheduled
 tick  20   arm 20.73   roller  0.00
 tick  40   arm 40.63   roller  0.00
@@ -398,7 +385,6 @@ ScoreSequence finished at tick 163</code></pre>
         </ul>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">One stuck step freezes everything after it</div>
           <div class="c-body">
             <p>With an unreachable setpoint on step one, the arm drives at full output forever and
@@ -411,12 +397,12 @@ ScoreSequence finished at tick 163</code></pre>
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">9</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="order"
              data-win="That is the scoring sequence. Every step waits for the one before it, which is only possible because each has an end condition."
              data-lose="Raise the arm first, because releasing at floor level drops the piece. Then reverse the intake, wait for the piece to clear, stop the intake, and only then lower the arm.">
-          <div class="challenge-head"><span class="ch-kind">Put in order</span><span class="ch-title">Build the sequence</span></div>
+          <div class="challenge-head"><span class="ch-title">Build the sequence</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order a scoring cycle needs.</p>
             <ul class="order-list">
@@ -432,7 +418,7 @@ ScoreSequence finished at tick 163</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Which group</span></div>
+          <div class="challenge-head"><span class="ch-title">Which group</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Driving to the scoring position takes two seconds. Raising the arm takes
               one. They use different subsystems. Which group, and how long does it take?</p>
@@ -448,7 +434,7 @@ ScoreSequence finished at tick 163</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The constraint</span></div>
+          <div class="challenge-head"><span class="ch-title">The constraint</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You put an arm-up command and an arm-down command in the same
               <code>ParallelCommandGroup</code>. Why is that wrong?</p>
@@ -466,7 +452,7 @@ ScoreSequence finished at tick 163</code></pre>
         <div class="challenge" data-kind="text"
              data-win="Nothing, ever. A sequential group does not start step two until step one finishes, and step one never will."
              data-lose="The intake never runs. The sequence is stuck on step one forever. Nothing errors, which is why this class of bug is so hard to spot. Put timeouts on commands that could hang.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">A stuck first step</span></div>
+          <div class="challenge-head"><span class="ch-title">A stuck first step</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The arm command's setpoint is unreachable, so it never finishes. Your
               sequence runs it first. What does the intake do?</p>
@@ -481,7 +467,7 @@ ScoreSequence finished at tick 163</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="Three building blocks. Every autonomous routine you will ever write is made of these plus the commands you already have."
              data-lose="SequentialCommandGroup for order, ParallelCommandGroup for together, and WaitCommand for a timed pause.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The building blocks</span></div>
+          <div class="challenge-head"><span class="ch-title">The building blocks</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Name each one from what it does.</p>
 <pre class="fib">new <span class="blank" data-answer="SequentialCommandGroup"></span>(cmd1, cmd2, cmd3);   // in order, each waiting
@@ -496,36 +482,26 @@ new <span class="blank" data-answer="WaitCommand"></span>(0.5);                /
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">10</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking a group is a special kind of thing.</strong> A group is a command. Bind it, nest
-                it, or use it as an autonomous routine.</li>
-              <li><strong>Using parallel wherever possible because it is faster.</strong> Only where the commands
-                need different subsystems and doing them together is physically safe.</li>
-              <li><strong>Expecting a parallel group to end when the first member ends.</strong> It ends when all of
-                them do.</li>
-              <li><strong>Thinking <code>WaitCommand</code> blocks the robot.</strong> It pauses its own sequence.
-                Everything else carries on.</li>
-              <li><strong>Assuming a stuck step will time out.</strong> Nothing times out on its own. Give commands
-                that could hang their own timeout.</li>
-              <li><strong>Replacing small commands with one big one.</strong> Composition is the opposite move. Keep
-                small commands that do one thing, and those same commands become your autonomous routine.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Thinking a group is a special kind of thing.</strong> A group is a command. Bind it, nest
+            it, or use it as an autonomous routine.</li>
+          <li><strong>Using parallel wherever possible because it is faster.</strong> Only where the commands
+            need different subsystems and doing them together is physically safe.</li>
+          <li><strong>Expecting a parallel group to end when the first member ends.</strong> It ends when all of
+            them do.</li>
+          <li><strong>Thinking <code>WaitCommand</code> blocks the robot.</strong> It pauses its own sequence.
+            Everything else carries on.</li>
+          <li><strong>Assuming a stuck step will time out.</strong> Nothing times out on its own. Give commands
+            that could hang their own timeout.</li>
+          <li><strong>Replacing small commands with one big one.</strong> Composition is the opposite move. Keep
+            small commands that do one thing, and those same commands become your autonomous routine.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Score from one button</h3>
-            </div>
+            <h3>Project: Score from one button</h3>
           </div>
           <div class="exercise-body">
             <p><code>RobotContainer</code> binds four buttons to four separate behaviours, and the driver has to
@@ -546,8 +522,8 @@ new <span class="blank" data-answer="WaitCommand"></span>(0.5);                /
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">commands/ArmToStowCommand.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.Command;
+                  <div class="code-head"><span class="code-file">commands/ArmToStowCommand.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.Command;
 
 public class ArmToStowCommand extends Command {
     private final ArmSubsystem arm;
@@ -565,11 +541,11 @@ public class ArmToStowCommand extends Command {
                 </div>
 
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">commands/ScoreSequence.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
+                  <div class="code-head"><span class="code-file">commands/ScoreSequence.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.SequentialCommandGroup;
+import org.wpilib.command2.ParallelCommandGroup;
+import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.WaitCommand;
 import static frc.robot.Constants.IntakeConstants;
 
 public class ScoreSequence extends SequentialCommandGroup {
@@ -623,13 +599,12 @@ public class ScoreSequence extends SequentialCommandGroup {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> When does a <code>SequentialCommandGroup</code> finish?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> When does a <code>SequentialCommandGroup</code> finish?</div>
               <div class="options">
                 <label class="option" data-explain="That is when the second one starts. The group is only part way through."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When the first command finishes</span></label>
                 <label class="option" data-explain="There is no built-in time limit anywhere in the command framework. Timeouts are something you write."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">After a fixed time</span></label>
@@ -639,7 +614,7 @@ public class ScoreSequence extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> When does a <code>ParallelCommandGroup</code> finish?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> When does a <code>ParallelCommandGroup</code> finish?</div>
               <div class="options">
                 <label class="option" data-explain="Variants exist that end on the first member, but the plain parallel group waits for everything."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When the first member finishes</span></label>
                 <label class="option" data-correct data-explain="Right, so the slowest member sets the duration of the whole group."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When all its members have finished</span></label>
@@ -649,7 +624,7 @@ public class ScoreSequence extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why can two commands that both require the arm not run in parallel?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why can two commands that both require the arm not run in parallel?</div>
               <div class="options">
                 <label class="option" data-explain="The type of command is not the constraint. Two identical commands would have the same problem."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Parallel groups take only one command per type</span></label>
                 <label class="option" data-explain="It is a correctness problem, not a performance one. It would be wrong even if it were fast."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It would be too slow</span></label>
@@ -659,7 +634,7 @@ public class ScoreSequence extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What makes a group nestable inside another group?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What makes a group nestable inside another group?</div>
               <div class="options">
                 <label class="option" data-explain="Folders do not confer behaviour. You could put it anywhere and it would work the same."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It lives in the commands folder like the others</span></label>
                 <label class="option" data-explain="No such method exists. You simply pass one group in where a command is expected."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Groups have a special nesting method you call</span></label>
@@ -669,7 +644,7 @@ public class ScoreSequence extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> What is the honest weakness of <code>WaitCommand</code>?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> What is the honest weakness of <code>WaitCommand</code>?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. Where a sensor can tell you the piece cleared, use the sensor. A wait is what you use when you cannot."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It guesses about the world, and no sensor checks it</span></label>
                 <label class="option" data-explain="It is perfectly accurate about time. Time is not what you actually wanted to measure."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is inaccurate by up to a full second</span></label>
@@ -678,13 +653,13 @@ public class ScoreSequence extends SequentialCommandGroup {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>One press, five commands, correct order.</b><span>Next: the file that calls the scheduler and decides which mode you are in.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -692,8 +667,9 @@ public class ScoreSequence extends SequentialCommandGroup {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

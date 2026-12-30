@@ -6,14 +6,15 @@
   <title>The src Tree · Penguin Empire 2551</title>
   <meta name="description" content="Open a brand new command-based project and say, for any file, what belongs in it and whether you should be editing it. The six things you actually touch." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-src-tree">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 3 · Project Anatomy</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 3</span>
         <h1 class="lesson-title">The src Tree</h1>
         <p class="lesson-lede">A new robot project has dozens of files. You will touch six of them. This lesson names
           which six, and what belongs in each.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Unit 2</span>
+          <span class="meta-item">Unit 3</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Unit 2</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Open a brand new command based project and say, for any file, what belongs in it and whether you should
-            be editing it.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Open a brand new command based project and say, for any file, what belongs in it and whether you should
+          be editing it.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -65,12 +57,11 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
         <p>The source curriculum calls Unit 3 the single most important conceptual unit, because everything after it
           hangs on knowing where things go.</p>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The duplicated ExampleSubsystem</div>
           <div class="c-body">
             <p>The normal way to make your first subsystem is to copy the <code>ExampleSubsystem</code> the template
@@ -86,7 +77,6 @@
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Red and yellow are not the same</div>
           <div class="c-body"><p>Red means it will not compile. Yellow is a warning, usually something declared and
             not used yet, and the project still builds. New members treat both as catastrophes and lose time to the
@@ -94,7 +84,7 @@
         </div>
 
         <!-- ===================== TREE ===================== -->
-        <h2 id="tree"><span class="section-h"><span class="num">2</span> The tree, file by file</span></h2>
+        <h2 id="tree">The tree, file by file</h2>
         <p>This is what a fresh command based project gives you. Click any row.</p>
 
         <div class="ftree" data-hint="Click any file to see what belongs in it and whether you should be editing it.">
@@ -123,7 +113,7 @@
         </div>
 
         <!-- ===================== SIX ===================== -->
-        <h2 id="six"><span class="section-h"><span class="num">3</span> The six things you touch</span></h2>
+        <h2 id="six">The six things you touch</h2>
         <p>Compressed to one table you can hold in your head:</p>
 
         <div class="tablewrap">
@@ -145,7 +135,7 @@
           into <code>subsystems/</code> where it belongs.</p>
 
         <!-- ===================== IGNORE ===================== -->
-        <h2 id="ignore"><span class="section-h"><span class="num">4</span> What to ignore</span></h2>
+        <h2 id="ignore">What to ignore</h2>
         <p>The project contains Gradle files, a wrapper, build output, and test scaffolding. None of it needs to make
           sense to you this season. The framework exists so you can ignore the build machinery, so skipping it is fine.</p>
         <p>Two rules that keep this true:</p>
@@ -156,11 +146,11 @@
         </ul>
 
         <!-- ===================== NAMING ===================== -->
-        <h2 id="naming"><span class="section-h"><span class="num">5</span> Class names and file names</span></h2>
+        <h2 id="naming">Class names and file names</h2>
         <p>This is the rule the war story is about, and it comes straight from Java rather than from WPILib.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">ArmSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">ArmSubsystem.java</span></div>
 <pre><code class="language-java">// the file is called ArmSubsystem.java, so the public class must be too
 public class ArmSubsystem extends SubsystemBase {
 
@@ -186,17 +176,17 @@ public class ArmSubsystem extends SubsystemBase {
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">6</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- fib -->
         <div class="challenge" data-kind="fib"
              data-win="Correct. Everything you write this season goes in one of those four places."
              data-lose="Numbers go in Constants. Motors go in a subsystem. Button bindings go in RobotContainer. A behaviour with an end is a command.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Where does it go?</span></div>
+          <div class="challenge-head"><span class="ch-title">Where does it go?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Name the file or folder each of these belongs in.</p>
 <pre class="fib">The CAN ID of the intake roller       <span class="blank" data-answer="Constants.java|Constants|constants|constants.java"></span>
-The code that calls roller.set(0.7)   <span class="blank" data-answer="subsystems|subsystems/|IntakeSubsystem.java|a subsystem"></span>
+The code that calls roller.setThrottle(0.7)   <span class="blank" data-answer="subsystems|subsystems/|IntakeSubsystem.java|a subsystem"></span>
 Binding the cross button to a command <span class="blank" data-answer="RobotContainer.java|RobotContainer|robotcontainer|robotcontainer.java"></span>
 A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|commands/|a command|command"></span></pre>
             <div class="challenge-actions">
@@ -209,7 +199,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
 
         <!-- order -->
         <div class="challenge" data-kind="order">
-          <div class="challenge-head"><span class="ch-kind">Put them in order</span><span class="ch-title">Make a new subsystem</span></div>
+          <div class="challenge-head"><span class="ch-title">Make a new subsystem</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order you would do them.</p>
             <ul class="order-list">
@@ -226,7 +216,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
 
         <!-- mcq edit -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Which file do you live in?</span></div>
+          <div class="challenge-head"><span class="ch-title">Which file do you live in?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which file do you edit most as a new programmer?</p>
             <div class="options">
@@ -242,7 +232,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
 
         <!-- mcq red -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">A screen full of red</span></div>
+          <div class="challenge-head"><span class="ch-title">A screen full of red</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You copied <code>ExampleSubsystem.java</code>, renamed the file to
               <code>ArmSubsystem.java</code>, and the file is now full of red. Why?</p>
@@ -258,34 +248,24 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">7</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Trying to understand every file before starting.</strong> You will touch six things.
-                Everything else is build machinery you can ignore for a year.</li>
-              <li><strong>Assuming <code>Robot.java</code> is where your code goes.</strong> It is named after the
-                robot and it holds the mode lifecycle. Your code goes in subsystems, commands, and
-                <code>RobotContainer</code>.</li>
-              <li><strong>Panicking at yellow squiggles.</strong> Yellow is a warning. Red stops the build.</li>
-              <li><strong>Assuming renaming a file renames the class.</strong> Only if your editor does it for you,
-                and not every setup does. Check the class declaration by hand.</li>
-              <li><strong>Treating <code>Constants.java</code> as optional tidiness.</strong> It is for the day a
-                port number changes and it is referenced in four files. Unit 7 has that story.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Trying to understand every file before starting.</strong> You will touch six things.
+            Everything else is build machinery you can ignore for a year.</li>
+          <li><strong>Assuming <code>Robot.java</code> is where your code goes.</strong> It is named after the
+            robot and it holds the mode lifecycle. Your code goes in subsystems, commands, and
+            <code>RobotContainer</code>.</li>
+          <li><strong>Panicking at yellow squiggles.</strong> Yellow is a warning. Red stops the build.</li>
+          <li><strong>Assuming renaming a file renames the class.</strong> Only if your editor does it for you,
+            and not every setup does. Check the class declaration by hand.</li>
+          <li><strong>Treating <code>Constants.java</code> as optional tidiness.</strong> It is for the day a
+            port number changes and it is referenced in four files. Unit 7 has that story.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Map PenguinBot's project</h3>
-            </div>
+            <h3>Project: Map PenguinBot's project</h3>
           </div>
           <div class="exercise-body">
             <p>You generated the <code>PenguinBot</code> project in Unit 2 and installed REVLib into it. You have
@@ -308,7 +288,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
                   <code>subsystems/</code> and <code>commands/</code> which exist to be copied.</p>
                 <p><strong>The target tree:</strong></p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">PenguinBot, finished</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">PenguinBot, finished</span></div>
 <pre><code>src/main/java/frc/robot/
 ├── Robot.java                  Unit 8, mostly untouched
 ├── RobotContainer.java         Unit 8, bindings and the auto chooser
@@ -335,13 +315,12 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Where does a motor object get created?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Where does a motor object get created?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. A subsystem owns its hardware, and it is the only place motors get touched."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In a file in <code>subsystems/</code></span></label>
                 <label class="option" data-explain="RobotContainer declares subsystems and binds buttons. It does not touch motors directly."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In <code>RobotContainer.java</code></span></label>
@@ -351,7 +330,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What is <code>Constants.java</code> for?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What is <code>Constants.java</code> for?</div>
               <div class="options">
                 <label class="option" data-explain="Values that never change in Java are just final fields. This file is about where the numbers live, not whether they are final."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Values Java will not let you change at runtime</span></label>
                 <label class="option" data-explain="Tidiness is a side effect. The reason is the day a number changes."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing important. It is just for tidiness</span></label>
@@ -361,7 +340,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> A file shows yellow squiggles and no red. Can you deploy?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> A file shows yellow squiggles and no red. Can you deploy?</div>
               <div class="options">
                 <label class="option" data-explain="Nothing about warnings depends on the robot being connected."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only if the robot is connected</span></label>
                 <label class="option" data-explain="Red is what stops a build. Yellow does not."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">No, warnings block the build</span></label>
@@ -371,7 +350,7 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Which file does the source call the most important one in a command based project?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Which file does the source call the most important one in a command based project?</div>
               <div class="options">
                 <label class="option" data-explain="It runs the mode lifecycle and is nearly empty in a command based project."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Robot.java</code></span></label>
                 <label class="option" data-correct data-explain="Correct. Subsystems and commands are declared there and buttons are bound to behaviours there."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>RobotContainer.java</code></span></label>
@@ -380,13 +359,13 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You know where everything belongs.</b><span>Next: the chain that connects a button press to a spinning motor.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -394,8 +373,9 @@ A behaviour that ends at a setpoint   <span class="blank" data-answer="commands|
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

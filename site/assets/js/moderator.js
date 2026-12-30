@@ -74,6 +74,8 @@ function ago(t) {
   if (d < 35) return `${plural(Math.round(d / 7), "week")} ago`;
   return fmtDate(t);
 }
+// Mid-sentence "today" is lowercase, but a date keeps its month capitalised.
+const agoInline = (t) => ago(t).replace(/^(Never|Today|Yesterday)$/, (w) => w.toLowerCase());
 
 /* -------------------------------------------------------------- theme --- */
 function themeButton() {
@@ -94,7 +96,7 @@ document.addEventListener("click", (e) => {
 const LESSONS = C.allLessons();
 const READY = LESSONS.filter((l) => l.ready);
 const LESSON = new Map(LESSONS.map((l) => [l.id, l]));
-const ORDER = new Map(READY.map((l, i) => [l.id, i]));
+const ORDER = new Map(C.activities().map((a, i) => [a.id, i]));
 CHECKLISTS.sort((a, b) => (ORDER.get(a.lesson) ?? 0) - (ORDER.get(b.lesson) ?? 0));
 
 function buildStudents(roster, rows) {
@@ -102,11 +104,11 @@ function buildStudents(roster, rows) {
   for (const r of roster) {
     by.set(r.user_id, {
       id: r.user_id,
-      name: r.username,
+      name: USERNAME.test(r.username) ? r.username : r.user_id,
       isMod: !!r.is_moderator,
       joined: Date.parse(r.joined_at),
       lastSignIn: r.last_sign_in_at ? Date.parse(r.last_sign_in_at) : null,
-      lessons: {}, steps: {},
+      lessons: {}, steps: Object.create(null),
     });
   }
   for (const row of rows) {
@@ -126,7 +128,8 @@ function derive(s) {
   for (const tr of C.tracks) {
     const all = READY.filter((l) => l.trackId === tr.id);
     const n = all.filter((l) => s.lessons[l.id]).length;
-    tracks[tr.id] = { done: n, total: all.length, pct: Math.round((n / Math.max(1, all.length)) * 100) };
+    const exam = C.examResult(tr.id, (key) => Object.keys(s.steps[key] || {}).map(Number));
+    tracks[tr.id] = { exam, done: n, total: all.length, pct: Math.round((n / Math.max(1, all.length)) * 100) };
   }
   const checklists = CHECKLISTS.map((c) => {
     const ticked = Object.keys(s.steps[c.key] || {}).map(Number).filter((n) => n < c.steps);
@@ -134,7 +137,8 @@ function derive(s) {
   });
   const times = [
     ...Object.values(s.lessons),
-    ...Object.values(s.steps).flatMap((o) => Object.values(o)),
+    ...Object.entries(s.steps).filter(([k]) => !["pack-cards", "saved-cards"].includes(k) && !k.startsWith("credited."))
+      .flatMap(([, o]) => Object.values(o)),
   ];
   const lastActive = times.length ? Math.max(...times) : null;
   const weekStart = sod(Date.now()) - 6 * DAY;
@@ -142,7 +146,7 @@ function derive(s) {
     ...s,
     done: done.length,
     tracks,
-    next: READY.find((l) => !s.lessons[l.id]) || null,
+    next: C.nextActivity(s.lessons, (track) => tracks[track].exam.complete),
     lastActive,
     activeWeek: !!lastActive && lastActive >= weekStart,
     thisWeek: done.filter((l) => s.lessons[l.id] >= weekStart).length,
@@ -164,15 +168,15 @@ const cohort = () => state.students.filter((s) => !s.isMod);
 const FILTERS = [
   { id: "all", t: "All", test: () => true },
   { id: "active", t: "Active this week", test: (s) => s.activeWeek },
-  { id: "idle", t: "Inactive 2+ weeks", test: (s) => s.done > 0 && (!s.lastActive || daysAgo(s.lastActive) >= 14) },
-  { id: "new", t: "Not started", test: (s) => s.done === 0 },
+  { id: "idle", t: "Inactive 2+ weeks", test: (s) => s.lastActive && daysAgo(s.lastActive) >= 14 },
+  { id: "new", t: "Not started", test: (s) => !s.lastActive },
 ];
 const SORTS = {
   name: (s) => s.name,
   done: (s) => s.done,
   java: (s) => s.tracks.java?.done ?? 0,
   frc: (s) => s.tracks.frc?.done ?? 0,
-  now: (s) => (s.next ? ORDER.get(s.next.id) : READY.length),
+  now: (s) => (s.next ? ORDER.get(s.next.id) : ORDER.size),
   active: (s) => s.lastActive || 0,
 };
 
@@ -221,10 +225,12 @@ async function allProgress() {
 }
 
 async function load() {
+  const owner = user;
   const [roster, rows] = await Promise.all([
     db.rpc("moderator_roster").then(({ data, error }) => { if (error) throw error; return data; }),
     allProgress(),
   ]);
+  if (owner !== user) return;
   state.students = buildStudents(roster, rows);
   state.loadedAt = Date.now();
 }
@@ -257,7 +263,9 @@ async function boot() {
   if (!user) return renderSignIn();
 
   gate(`<h1>Moderator</h1><p class="mod-wait" role="status">Checking your account…</p>`);
+  const owner = user;
   const { data: isMod, error } = await db.rpc("is_moderator");
+  if (owner !== user) return;
   if (missingSetup(error)) return renderSetup();
   if (error) return renderFailure(error);
   if (!isMod) return renderNotModerator();
@@ -333,6 +341,9 @@ if (db) {
   db.auth.onAuthStateChange((event, session) => {
     const next = session?.user ?? null;
     if (event !== "INITIAL_SESSION" && next?.id === user?.id) return; // token refreshes
+    state.students = [];
+    state.loadedAt = 0;
+    state.query = "";
     user = next;
     // supabase-js deadlocks if its own calls are awaited inside this callback.
     setTimeout(boot, 0);
@@ -343,6 +354,7 @@ if (db) {
 
 /* -------------------------------------------------------------- route --- */
 function route() {
+  if (!user || !state.loadedAt) return;
   const m = /^#student=([a-z0-9_-]+)$/.exec(location.hash);
   if (m) renderStudent(m[1]); else renderTeam();
 }
@@ -368,8 +380,9 @@ function renderTeam() {
   const sorted = all.map((s) => s.done).sort((a, b) => a - b);
   const median = n ? (n % 2 ? sorted[(n - 1) / 2] : Math.round((sorted[n / 2 - 1] + sorted[n / 2]) / 2)) : 0;
   const avg = n ? Math.round(sorted.reduce((a, b) => a + b, 0) / n) : 0;
-  const javaDone = all.filter((s) => s.tracks.java.done === s.tracks.java.total).length;
-  const frcDone = all.filter((s) => s.tracks.frc.done === s.tracks.frc.total).length;
+  const finished = (t) => t.done === t.total && t.exam.complete;
+  const javaDone = all.filter((s) => finished(s.tracks.java)).length;
+  const frcDone = all.filter((s) => finished(s.tracks.frc)).length;
   const joinedMonth = all.filter((s) => daysAgo(s.joined) < 30).length;
   const mods = state.students.length - n;
 
@@ -434,15 +447,18 @@ function renderRows() {
   const body = main.querySelector("[data-rows]");
   body.innerHTML = rows.map((s) => {
     const nx = s.next;
+    const phaseCell = (track) => {
+      const t = s.tracks[track];
+      const r = t.exam;
+      return `<td class="c-${track} num">${t.pct}%${r.attempted ? `<small class="roster-score">Exam ${r.score}/${r.attempted}</small>` : ""}</td>`;
+    };
     return `
       <tr data-href="#student=${s.name}">
-        <td class="c-name"><a href="#student=${s.name}"><span class="who-ic" aria-hidden="true">${esc(s.name[0].toUpperCase())}</span>
-          <span class="who-t">${esc(s.name)}${s.isMod ? ` <span class="tag">Moderator</span>` : ""}</span></a></td>
+        <td class="c-name"><a href="#student=${s.name}"><span class="who-t">${esc(s.name)}${s.isMod ? ` <span class="tag">Moderator</span>` : ""}</span></a></td>
         <td class="c-done"><span class="mini-bar" aria-hidden="true"><i style="width:${(s.done / READY.length) * 100}%"></i></span>
           <span class="num">${s.done}<small> of ${READY.length}</small></span></td>
-        <td class="c-java num">${s.tracks.java.pct}%</td>
-        <td class="c-frc num">${s.tracks.frc.pct}%</td>
-        <td class="c-now">${nx ? `<span class="now-u">${esc(nx.unitNum)}</span> ${title(nx)}` : `<span class="now-done">Finished every lesson</span>`}</td>
+        ${phaseCell("java")}${phaseCell("frc")}
+        <td class="c-now">${nx?.isExam ? title(nx) : nx ? `<span class="now-u">${esc(nx.unitNum)}</span> ${title(nx)}` : `<span class="now-done">Course complete</span>`}</td>
         <td class="c-active${s.activeWeek ? " is-recent" : ""}">${ago(s.lastActive)}</td>
       </tr>`;
   }).join("");
@@ -586,10 +602,16 @@ function exportCsv() {
   };
   const iso = (t) => (t ? new Date(t).toISOString() : "");
   const head = ["username", "moderator", "joined", "last_sign_in", "last_active", "lessons_done", "phase1_done", "phase2_done",
-    "now_on", "checklist_steps_done", ...READY.map((l) => l.id)];
+    "now_on", "checklist_steps_done",
+    ...C.tracks.flatMap(({ id }) => [id + "_best_correct", id + "_graded", ...[1, 2, 3, 4, 5].map((i) => id + "_section_" + i)]),
+    ...READY.map((l) => l.id)];
   const lines = state.students.map((s) => [
     s.name, s.isMod ? "yes" : "", iso(s.joined), iso(s.lastSignIn), iso(s.lastActive), s.done,
     s.tracks.java.done, s.tracks.frc.done, s.next ? plain(s.next.t) : "finished", s.stepsDone,
+    ...C.tracks.flatMap(({ id }) => {
+      const r = s.tracks[id].exam;
+      return [r.attempted ? r.score : null, r.attempted, ...r.sections];
+    }),
     ...READY.map((l) => iso(s.lessons[l.id])),
   ].map(cell).join(","));
   const blob = new Blob([[head.join(","), ...lines].join("\n")], { type: "text/csv" });
@@ -630,8 +652,8 @@ function renderStudent(name) {
     <header class="dash-head st-head">
       <div>
         <h1>${esc(s.name)}${s.isMod ? ` <span class="tag">Moderator</span>` : ""}</h1>
-        <p>Joined ${fmtDate(s.joined)}. Last signed in ${s.lastSignIn ? ago(s.lastSignIn).toLowerCase() : "never"}.
-          ${s.lastActive ? `Last finished something ${ago(s.lastActive).toLowerCase()}.` : "Hasn't finished anything yet."}</p>
+        <p>Joined ${fmtDate(s.joined)}. Last signed in ${s.lastSignIn ? agoInline(s.lastSignIn) : "never"}.
+          ${s.lastActive ? `Last finished something ${agoInline(s.lastActive)}.` : "Hasn't finished anything yet."}</p>
       </div>
     </header>
 
@@ -695,7 +717,7 @@ function heatCard(s) {
         <div class="heat-grid">${cells.join("")}</div>
       </div>
       <div class="heat-foot">
-        <span>${total ? `${plural(total, "lesson")} in ${HEAT_WEEKS} weeks` : "No lessons finished in this window"}</span>
+        <span>${total ? `${plural(total, "lesson")} finished` : "No lessons finished in this window"}</span>
         <span class="heat-key" aria-hidden="true">Fewer <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> More</span>
       </div>
     </section>`;
@@ -706,14 +728,23 @@ function nowCard(s) {
   const exams = C.tracks.map((tr) => {
     const t = s.tracks[tr.id];
     const left = t.total - t.done;
-    return `<li><span>${esc(tr.tag)} exam</span><b>${left ? `${plural(left, "lesson")} to go` : "Ready"}</b></li>`;
+    const r = t.exam;
+    const label = r.attempted ? `${r.score}/${r.attempted} correct` : left ? `${plural(left, "lesson")} to go` : "Ready";
+    const detail = r.sections.map((n, i) =>
+      `<span aria-label="Section ${i + 1}, ${n === null ? "incomplete" : n + " of 5"}">${n === null ? "—" : n + "/5"}</span>`
+    ).join("");
+    return `<li>
+      <span>${esc(tr.tag)} exam</span><b>${label}</b>
+      ${r.attempted ? `<div class="mod-sections" title="Best scores by section, 1 to 5">${detail}</div>` : ""}
+    </li>`;
   }).join("");
-  if (!l) {
+  if (!l || l.isExam) {
     return `
       <section class="dcard now-card a-nx" aria-labelledby="nx-h">
         <div class="dcard-h"><h2 id="nx-h">Now on</h2></div>
-        <p class="now-t">Finished every lesson</p>
+        <p class="now-t">${l ? `<a href="${url(l.href)}" target="_blank" rel="noopener noreferrer">${title(l)}</a>` : "Course complete"}</p>
         <ul class="now-exams">${exams}</ul>
+      <p class="now-note">Best scores for sections 1–5. A dash means the section is unfinished.</p>
       </section>`;
   }
   const unit = C.tracks.flatMap((t) => t.units).find((u) => u.id === l.unitId);
@@ -722,12 +753,13 @@ function nowCard(s) {
   return `
     <section class="dcard now-card a-nx" aria-labelledby="nx-h">
       <div class="dcard-h"><h2 id="nx-h">Now on</h2></div>
-      <p class="up-k">Unit ${esc(unit.num)}, ${esc(plain(unit.title))}</p>
       <p class="now-t"><a href="${url(l.href)}" target="_blank" rel="noopener">${title(l)}</a></p>
+      <p class="up-meta">Unit ${esc(unit.num)}, ${esc(plain(unit.title))}</p>
       <div class="up-steps-h"><span>Lesson ${at + 1} of ${ls.length} in this unit</span></div>
       <ol class="steps" aria-hidden="true">${ls.map((x) => `<li class="${s.lessons[x.id] ? "is-done" : x.id === l.id ? "is-now" : ""}"></li>`).join("")}</ol>
       <ul class="now-exams">${exams}</ul>
-      <p class="now-note">Quiz and exam scores stay in the student's browser, so they aren't shown here.</p>
+      <p class="now-note">Best scores for sections 1–5. A dash means the section is unfinished.</p>
+
     </section>`;
 }
 

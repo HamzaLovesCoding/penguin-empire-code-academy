@@ -6,14 +6,15 @@
   <title>Vision-Aligned PID · Penguin Empire 2551</title>
   <meta name="description" content="Six lines of new code standing on four units of work: feed TX straight into a PID controller, drive it to zero, and handle the moment the tag disappears." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-vision-pid">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 10 · Seeing</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 10</span>
         <h1 class="lesson-title">Vision-Aligned PID</h1>
         <p class="lesson-lede">This is where Units 6, 9 and 10 pay off. Vision gives you the error and PID drives
           it to zero, and there is almost nothing left to invent.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 30 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Advanced</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Limelight &amp; AprilTags</span>
+          <span class="meta-item">Unit 10</span>
+          <span class="meta-item">30 min</span>
+          <span class="meta-item">Needs: Limelight &amp; AprilTags</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Write a command that turns the robot until it faces an AprilTag, and handle the case where the tag
-            disappears.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Write a command that turns the robot until it faces an AprilTag, and handle the case where the tag
+          disappears.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -67,10 +59,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Everything you have built, in one command</div>
           <div class="c-body">
             <p>Look at how little is left to invent.</p>
@@ -78,7 +69,7 @@
               <strong>output</strong>. In Unit 9 you got a drivetrain that accepts a rotation rate. In Unit 10 you
               got a camera that hands you an angle off target.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the entire design</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">The entire design</span></div>
 <pre><code>error  = TX                        the camera already did the subtraction
 output = pid.calculate(TX, 0.0)
        -&gt; the drivetrain's rotation rate</code></pre>
@@ -89,7 +80,6 @@ output = pid.calculate(TX, 0.0)
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">This loop drives 120 pounds of robot</div>
           <div class="c-body"><p>The tuning warning from Unit 6 applies here with considerably more mass behind it.
             Bent parts and a mechanism coming off the robot were the consequences on an arm. This is the whole
@@ -99,14 +89,14 @@ output = pid.calculate(TX, 0.0)
         </div>
 
         <!-- ===================== SETPOINT ===================== -->
-        <h2 id="setpoint"><span class="section-h"><span class="num">2</span> The setpoint is zero</span></h2>
+        <h2 id="setpoint">The setpoint is zero</h2>
         <p>Every controller in this course so far aimed at a <em>position</em>, such as 9.0 rotations. Here the
           target is <strong>always zero</strong>, because being aimed means having no angular error.</p>
         <p>What moves instead is the measurement. TX changes as the robot turns and as the tag moves. You are not
           steering toward a number. You are cancelling an offset.</p>
 
         <!-- ===================== SIGN ===================== -->
-        <h2 id="sign"><span class="section-h"><span class="num">3</span> Sign conventions will bite you</span></h2>
+        <h2 id="sign">Sign conventions will bite you</h2>
         <p>Whether a positive TX means the tag is to the left or the right, and whether a positive rotation output
           turns the robot clockwise, both depend on how the camera was mounted and what the drivetrain's convention
           is.</p>
@@ -114,7 +104,6 @@ output = pid.calculate(TX, 0.0)
           error grows, the output grows, and you have built a positive feedback loop out of a 120 pound machine.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Do not reason about it. Test it.</div>
           <div class="c-body"><p>Set the gain to something tiny like 0.01, run it, and <strong>watch which way it
             turns</strong>. If it turns away from the tag, negate the output.</p>
@@ -126,7 +115,7 @@ output = pid.calculate(TX, 0.0)
         <p>You will produce this failure deliberately in the sandbox, where nothing can be damaged by it.</p>
 
         <!-- ===================== LOST ===================== -->
-        <h2 id="lost"><span class="section-h"><span class="num">4</span> Losing the target</span></h2>
+        <h2 id="lost">Losing the target</h2>
         <p>This is what separates working vision from a demo. From the previous lesson: TX reads zero with no
           target, which is indistinguishable from perfect alignment. So the command must ask whether the target is
           valid <strong>before</strong> it acts on any reading.</p>
@@ -148,12 +137,12 @@ output = pid.calculate(TX, 0.0)
           you never think about this.</p>
 
         <!-- ===================== COMMAND ===================== -->
-        <h2 id="command"><span class="section-h"><span class="num">5</span> The command</span></h2>
+        <h2 id="command">The command</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">commands/AimAtTagCommand.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.wpilibj2.command.Command;
+          <div class="code-head"><span class="code-file">commands/AimAtTagCommand.java</span></div>
+<pre><code class="language-java">import org.wpilib.math.controller.PIDController;
+import org.wpilib.command2.Command;
 import static frc.robot.Constants.VisionConstants;
 import static frc.robot.Constants.RobotConstants;
 
@@ -216,7 +205,6 @@ public class AimAtTagCommand extends Command {
         </ul>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p><code>drive.rotate(double)</code> and <code>drive.stopRotation()</code> are named
             here for readability. They are <strong>stand-ins</strong> for whatever your generated swerve subsystem
@@ -227,10 +215,9 @@ public class AimAtTagCommand extends Command {
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">6</span> Aim it, then break it</span></h2>
+        <h2 id="run">Aim it, then break it</h2>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">The fake is deliberately visible</div>
           <div class="c-body"><p>PenguinSim has no camera and no drivetrain. So the sandbox defines a small
             <code>FakeField</code> <strong>in the file you are reading</strong>, labelled, rather than hiding it in
@@ -243,7 +230,7 @@ public class AimAtTagCommand extends Command {
         <div class="sandbox" data-compiler data-sim data-title="Aiming at a tag">
           <script type="text/x-java" class="sb-src">
 // Real robot code would start with:
-//   import edu.wpi.first.math.controller.PIDController;
+//   import org.wpilib.math.controller.PIDController;
 
 public class Main {
 
@@ -303,7 +290,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output · kP = 0.05</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output, kP = 0.05</span></div>
 <pre><code>kP = 0.05   starting tx = 25.00
 tick      tx   output   aimed
    4   18.60    -0.80   false
@@ -322,9 +309,9 @@ aimed at tick 33</code></pre>
           arm in Unit 6. The output is pinned at the clamp for the first few ticks while the error is large, then
           comes off it as the robot closes in. Nothing here is a new idea.</p>
 
-        <h3>Experiment 1 · raise the gain</h3>
+        <h3>Experiment 1: raise the gain</h3>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output · kP = 0.20</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output, kP = 0.20</span></div>
 <pre><code>kP = 0.20   starting tx = 25.00
 tick      tx   output   aimed
    4   18.60    -0.80   false
@@ -338,10 +325,10 @@ aimed at tick 17</code></pre>
           skill from Unit 6, new mechanism. Keep raising it and you will find the same overshoot and chatter you
           found on the arm.</p>
 
-        <h3>Experiment 2 · the sign error</h3>
+        <h3>Experiment 2: the sign error</h3>
         <p>Change <code>field.rotate(out)</code> to <code>field.rotate(-out)</code>.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output · negated</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output, negated</span></div>
 <pre><code>kP = 0.05   starting tx = 25.00
 tick      tx   output   aimed
    4   31.40    -0.80   false
@@ -352,7 +339,6 @@ tick      tx   output   aimed
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">This is what a sign error looks like</div>
           <div class="c-body"><p>TX goes up and keeps going up, and the output stays pinned at full clamp the whole
             way. The controller is driving the error <em>larger</em>, and the larger it gets the harder it
@@ -362,10 +348,10 @@ tick      tx   output   aimed
             <p>Test at a tiny gain and watch which way it turns before you trust it. Every time.</p></div>
         </div>
 
-        <h3>Experiment 3 · lose the target</h3>
+        <h3>Experiment 3: lose the target</h3>
         <p>Set <code>tagId</code> to 3, which is not one of ours.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output · foreign tag</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output, foreign tag</span></div>
 <pre><code>kP = 0.05   starting tx = 25.00
 tick      tx   output   aimed
 tick 1  NO VALID TARGET, stopping</code></pre>
@@ -375,7 +361,7 @@ tick 1  NO VALID TARGET, stopping</code></pre>
           different reason, which is the behaviour you want.</p>
 
         <!-- ===================== RANGE ===================== -->
-        <h2 id="range"><span class="section-h"><span class="num">7</span> TY for range</span></h2>
+        <h2 id="range">TY for range</h2>
         <p>Same shape, one paragraph, because there is genuinely nothing new in it.</p>
         <p>A second <code>PIDController</code> runs on TY with a <em>non-zero</em> setpoint, which is whatever TY
           reads at your preferred shooting distance. Its output drives forward and backward translation instead of
@@ -385,7 +371,6 @@ tick 1  NO VALID TARGET, stopping</code></pre>
           want it and writing down what TY says.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Where this command actually gets used</div>
           <div class="c-body"><p>An aiming command is rarely bound to a button on its own. It goes at the front of a
             scoring sequence: aim, then raise the arm, then score. That is a
@@ -396,17 +381,17 @@ tick 1  NO VALID TARGET, stopping</code></pre>
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
-             data-win="It grows without bound. The controller is now driving the error up, and the further off it gets the harder it pushes."
-             data-lose="TX increases forever. Flipping the sign turns negative feedback into positive feedback, so the bigger the error the harder it drives in the wrong direction. Test at a tiny gain first.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">The sign error</span></div>
+             data-win="The error grows while the tag stays in view. The robot turns away from the target and can lose sight of it."
+             data-lose="TX initially increases. Reversing the sign makes the controller turn away from the target. Once the tag leaves the image, TX is no longer a valid aiming error.">
+          <div class="challenge-head"><span class="ch-title">The sign error</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You negate the drivetrain output so a positive PID result turns the wrong
-              way. TX starts at 25. What happens to TX?</p>
+              way. TX starts at 25. While the tag is still visible, does TX increase or decrease?</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="what happens?" data-answer="increases|it grows|goes up|runs away|gets bigger|increases forever|grows without bound|it increases|grows" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="what happens?" data-answer="increases|increase|it grows|goes up|runs away|gets bigger|it increases|grows|tx increases" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -414,7 +399,7 @@ tick 1  NO VALID TARGET, stopping</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The setpoint</span></div>
+          <div class="challenge-head"><span class="ch-title">The setpoint</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What setpoint do you pass to <code>pid.calculate(tx, ...)</code> when
               aiming?</p>
@@ -430,7 +415,7 @@ tick 1  NO VALID TARGET, stopping</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Requirements</span></div>
+          <div class="challenge-head"><span class="ch-title">Requirements</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why does <code>AimAtTagCommand</code> require the drivetrain but not the
               Limelight?</p>
@@ -448,7 +433,7 @@ tick 1  NO VALID TARGET, stopping</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="TX in, zero as the setpoint, clamped, into the drivetrain."
              data-lose="The measurement is TX and the setpoint is 0.0, because aimed means no error. Then clamp the result before it reaches the drivetrain, like every other PID output in this course.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The loop</span></div>
+          <div class="challenge-head"><span class="ch-title">The loop</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the aiming loop.</p>
 <pre class="fib">double tx  = limelight.getAngleToTag();
@@ -463,10 +448,10 @@ drive.rotate(Math.max(-max, Math.min(max, <span class="blank" data-answer="out">
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Losing the tag</span></div>
+          <div class="challenge-head"><span class="ch-title">Losing the tag</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A defender blocks the camera mid-aim and the target goes invalid. What does
-              the command in section 5 do?</p>
+              the command from <a href="#command">earlier in this lesson</a> do?</p>
             <div class="options">
               <label class="option" data-explain="That is the fourth option nobody chooses on purpose, and it is what you get if you write no guard at all."><input type="radio" name="q-lost" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Keeps turning on the last reading</span></label>
               <label class="option" data-explain="That is the hold-and-wait policy, which is a valid choice you would have to write deliberately. This command does not do it."><input type="radio" name="q-lost" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Holds its last output for a moment</span></label>
@@ -479,36 +464,26 @@ drive.rotate(Math.max(-max, Math.min(max, <span class="blank" data-answer="out">
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Reasoning about the sign instead of testing it.</strong> Set a tiny gain, run it, watch
-                which way it turns. Two minutes instead of twenty.</li>
-              <li><strong>Acting on a reading without checking it is valid.</strong> TX reads zero with no target,
-                which looks exactly like being aimed.</li>
-              <li><strong>Requiring the camera subsystem.</strong> Reading a sensor does not need exclusive
-                ownership, and requiring it blocks every other command that wants to look.</li>
-              <li><strong>Skipping the clamp because the drivetrain feels different.</strong> It is more mass, not
-                less reason to clamp.</li>
-              <li><strong>Setting the tolerance too tight.</strong> Ask for a tenth of a degree and the robot hunts
-                forever without ever reporting itself aimed.</li>
-              <li><strong>Forgetting the tag ID filter.</strong> Aiming at the other alliance's tag is a real
-                failure and it looks like the code working perfectly.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Reasoning about the sign instead of testing it.</strong> Set a tiny gain, run it, watch
+            which way it turns. Two minutes instead of twenty.</li>
+          <li><strong>Acting on a reading without checking it is valid.</strong> TX reads zero with no target,
+            which looks exactly like being aimed.</li>
+          <li><strong>Requiring the camera subsystem.</strong> Reading a sensor does not need exclusive
+            ownership, and requiring it blocks every other command that wants to look.</li>
+          <li><strong>Skipping the clamp because the drivetrain feels different.</strong> It is more mass, not
+            less reason to clamp.</li>
+          <li><strong>Setting the tolerance too tight.</strong> Ask for a tenth of a degree and the robot hunts
+            forever without ever reporting itself aimed.</li>
+          <li><strong>Forgetting the tag ID filter.</strong> Aiming at the other alliance's tag is a real
+            failure and it looks like the code working perfectly.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>PenguinBot aims itself</h3>
-            </div>
+            <h3>Project: PenguinBot aims itself</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot has a <code>LimelightSubsystem</code> that can say where a tag is and whether it is one of
@@ -530,10 +505,10 @@ drive.rotate(Math.max(-max, Math.min(max, <span class="blank" data-answer="out">
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
-                <p>The command is the one in section 5, plus the timeout from Unit 7.</p>
+                <p>The solution uses the command shown above, under <a href="#command">The command</a>, plus the timeout from Unit 7.</p>
 
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Constants.java · VisionConstants</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Constants.java, VisionConstants</span></div>
 <pre><code class="language-java">public static final class VisionConstants {
     public static final String kLimelightName   = "limelight";
     public static final double kAimToleranceDeg = 1.0;
@@ -564,8 +539,8 @@ drive.rotate(Math.max(-max, Math.min(max, <span class="blank" data-answer="out">
 
                 <p><b>The scoring sequence, with aiming on the front</b></p>
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">commands/AimAndScore.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+                  <div class="code-head"><span class="code-file">commands/AimAndScore.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.SequentialCommandGroup;
 
 public class AimAndScore extends SequentialCommandGroup {
 
@@ -600,13 +575,12 @@ public class AimAndScore extends SequentialCommandGroup {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Why does TX need no subtraction before going into the controller?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Why does TX need no subtraction before going into the controller?</div>
               <div class="options">
                 <label class="option" data-explain="It is measured, not calculated by you. The camera did the work."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is already an output for the motor</span></label>
                 <label class="option" data-explain="It does the subtraction internally with whatever setpoint you pass it. Here you pass zero, so there is nothing to subtract."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The controller subtracts it for you internally</span></label>
@@ -616,7 +590,7 @@ public class AimAndScore extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Your robot turns away from the tag and speeds up. What is wrong?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Your robot turns away from the tag and speeds up. What is wrong?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. Negative feedback has become positive feedback, and it can never be satisfied."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The camera and drivetrain signs don't match</span></label>
                 <label class="option" data-explain="Too high a gain causes overshoot and chatter around the target. It does not cause the robot to leave in the opposite direction."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The gain is too high, so it overshoots</span></label>
@@ -626,7 +600,7 @@ public class AimAndScore extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why does the validity check appear in both <code>execute()</code> and <code>isFinished()</code>?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why does the validity check appear in both <code>execute()</code> and <code>isFinished()</code>?</div>
               <div class="options">
                 <label class="option" data-explain="It is not redundant. Each one prevents a different failure."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is redundant, so one could be removed safely</span></label>
                 <label class="option" data-explain="It is checked every cycle in both places, which is what you want with a reading that can change at any moment."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">So it is only checked once per command</span></label>
@@ -636,7 +610,7 @@ public class AimAndScore extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What is the first thing you do when running a vision aim on a real robot?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What is the first thing you do when running a vision aim on a real robot?</div>
               <div class="options">
                 <label class="option" data-explain="That is what you tune toward eventually. It is a terrible thing to start with on an untested sign convention."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Set the gain to something that aims quickly</span></label>
                 <label class="option" data-explain="You cannot work it out reliably. It depends on the camera's mounting and the drivetrain's convention, and both are easier to observe than to derive."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Work out the sign convention from the mounting</span></label>
@@ -646,7 +620,7 @@ public class AimAndScore extends SequentialCommandGroup {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> How does range control with TY differ from aiming with TX?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> How does range control with TY differ from aiming with TX?</div>
               <div class="options">
                 <label class="option" data-explain="Both use an ordinary PID controller. There is nothing different about the maths."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It needs a different kind of controller</span></label>
                 <label class="option" data-explain="TY is an angle, not a distance. It correlates with distance, which is what makes it usable."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">TY gives a distance in metres instead of degrees</span></label>
@@ -655,13 +629,13 @@ public class AimAndScore extends SequentialCommandGroup {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 10 done. PenguinBot aims itself.</b><span>Next: doing all of it with nobody holding a controller.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -669,8 +643,9 @@ public class AimAndScore extends SequentialCommandGroup {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

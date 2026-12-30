@@ -6,42 +6,34 @@
   <title>Abstraction &amp; Polymorphism · Penguin Empire 2551</title>
   <meta name="description" content="Treat different classes as one type and let each decide how to respond. Abstract classes, abstract methods, and an array holding several kinds of subsystem." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-polymorphism">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J5 · Object-Oriented Programming</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 26</span>
         <h1 class="lesson-title">Abstraction &amp; Polymorphism</h1>
         <p class="lesson-lede">Polymorphism means writing code that works with a parent type and letting
           each child decide how to respond. It is what lets one loop stop every subsystem on the robot.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
+          <span class="meta-item">Lesson 26</span>
+          <span class="meta-item">25 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Hold several different child objects in one array of the parent type, and write an abstract
-            class that forces every child to supply a method.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Hold several different child objects in one array of the parent type, and write an abstract
+          class that forces every child to supply a method.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -62,12 +54,12 @@
 
       <div class="prose">
 
-        <h2 id="parenttype"><span class="section-h"><span class="num">1</span> A child fits where the parent fits</span></h2>
+        <h2 id="parenttype">A child fits where the parent fits</h2>
         <p>A <code>Flywheel</code> is a <code>Subsystem</code>. So anywhere the code expects a
           <code>Subsystem</code>, a <code>Flywheel</code> is accepted.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">Flywheel shooter = new Flywheel("Shooter", 5, 4000);
 Intake intake = new Intake("Intake", 2);
 
@@ -80,7 +72,7 @@ for (Subsystem s : all) {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Shooter on CAN 5, target 4000.0 RPM
 Shooter stopped
 Intake on CAN 2
@@ -90,13 +82,12 @@ Intake rollers halted</code></pre>
         <p>The array holds two different classes. The loop knows nothing about either of them, only that
           both are subsystems. Adding a third kind of subsystem needs no change to this loop at all.</p>
 
-        <h2 id="dispatch"><span class="section-h"><span class="num">2</span> Which version runs</span></h2>
+        <h2 id="dispatch">Which version runs</h2>
         <p>The variable is declared <code>Subsystem</code>, but <code>s.stop()</code> printed
           <code>Intake rollers halted</code> for the second item. Java picks the method based on what the
           object <strong>really is</strong>, not what the variable is declared as.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">Declared type against actual type</div>
           <div class="c-body"><p>The declared type decides which methods you are <em>allowed</em> to call.
             The actual object decides which version <em>runs</em>. A <code>Subsystem</code> variable cannot
@@ -104,12 +95,12 @@ Intake rollers halted</code></pre>
             a <code>Flywheel</code>.</p></div>
         </div>
 
-        <h2 id="abstract"><span class="section-h"><span class="num">3</span> abstract classes</span></h2>
+        <h2 id="abstract">abstract classes</h2>
         <p>Sometimes the parent is not a real thing on its own. There is no such object as a plain
           mechanism. Mark the class <code>abstract</code> and Java refuses to let anyone create one.</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">abstract class Mechanism {
     protected String name;
     public Mechanism(String name) { this.name = name; }
@@ -119,18 +110,18 @@ Mechanism m = new Mechanism("thing");   // does not compile</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">error</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Error</span></div>
 <pre><code class="language-text">Main.java:6: error: Mechanism is abstract; cannot be instantiated</code></pre>
         </div>
 
         <p>An abstract class still has constructors, fields and normal methods. Children use them exactly as
           before. It simply cannot be created directly.</p>
 
-        <h2 id="abstractmethod"><span class="section-h"><span class="num">4</span> abstract methods</span></h2>
+        <h2 id="abstractmethod">abstract methods</h2>
         <p>An <code>abstract</code> method has no body. It is a requirement placed on every child.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">abstract class Mechanism {
     protected String name;
     public Mechanism(String name) { this.name = name; }
@@ -154,7 +145,7 @@ class Geared extends Mechanism {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Roller at 0.5 gives 0.5
 Geared arm at 0.5 gives 0.125</code></pre>
         </div>
@@ -164,14 +155,14 @@ Geared arm at 0.5 gives 0.125</code></pre>
         <p>A child that does not supply <code>outputFor</code> will not compile. That is the point. The
           requirement is enforced rather than remembered.</p>
 
-        <h2 id="seen"><span class="section-h"><span class="num">5</span> You have already used this</span></h2>
+        <h2 id="seen">You have already used this</h2>
         <p><code>System.out.println</code> accepts an <code>int</code>, a <code>double</code>, a
           <code>String</code> and objects you write yourself. Overloading explains part of that. The rest is
           polymorphism, because every class in Java ultimately descends from one parent type.</p>
         <p>In Phase 2 this is how the robot works. The scheduler holds a list of commands, calls
           <code>execute()</code> on each one, and has no idea what any of them do.</p>
 
-        <h2 id="run"><span class="section-h"><span class="num">6</span> Run it yourself</span></h2>
+        <h2 id="run">Run it yourself</h2>
         <p>Add a third mechanism and watch the loop pick it up without changing.</p>
 
         <div class="sandbox" data-compiler data-title="Live Java Sandbox" data-lang="java">
@@ -212,12 +203,12 @@ public class Main {
           </script>
         </div>
 
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
              data-win="Correct. Java runs the version belonging to the actual object, not the declared type."
              data-lose="It prints the Intake version. The declared type is Subsystem, but the object really is an Intake, and the object decides.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Declared against actual</span></div>
+          <div class="challenge-head"><span class="ch-title">Declared against actual</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Type the exact line that gets printed.</p>
             <pre class="fib">class Subsystem {
@@ -235,13 +226,13 @@ s.stop();</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the output…" data-answer="Intake rollers halted" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">What abstract prevents</span></div>
+          <div class="challenge-head"><span class="ch-title">What abstract prevents</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What does marking a class <code>abstract</code> stop you doing?</p>
             <div class="options">
@@ -258,7 +249,7 @@ s.stop();</pre>
         <div class="challenge" data-kind="fib"
              data-win="Correct. abstract on the class, abstract with no body on the method, and extends on the child."
              data-lose="Mark the class and the bodyless method abstract, and have the child extend the parent.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Require a method</span></div>
+          <div class="challenge-head"><span class="ch-title">Require a method</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Force every child to supply <code>outputFor</code>.</p>
 <pre class="fib"><span class="blank" data-answer="abstract"></span> class Mechanism {
@@ -277,7 +268,7 @@ class Roller <span class="blank" data-answer="extends"></span> Mechanism {
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Calling a child method</span></div>
+          <div class="challenge-head"><span class="ch-title">Calling a child method</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt"><code>Subsystem s = new Flywheel(...);</code> and only
               <code>Flywheel</code> has <code>spinUp()</code>. What does <code>s.spinUp()</code> do?</p>
@@ -291,28 +282,18 @@ class Roller <span class="blank" data-answer="extends"></span> Mechanism {
           </div>
         </div>
 
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li>Trying to create an object of an abstract class.</li>
-              <li>Extending an abstract class without supplying every abstract method.</li>
-              <li>Calling a child only method through a parent type variable.</li>
-              <li>Giving an abstract method a body. It ends with a semicolon and no braces.</li>
-              <li>Expecting the declared type to decide which version runs. The object decides.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li>Trying to create an object of an abstract class.</li>
+          <li>Extending an abstract class without supplying every abstract method.</li>
+          <li>Calling a child only method through a parent type variable.</li>
+          <li>Giving an abstract method a body. It ends with a semicolon and no braces.</li>
+          <li>Expecting the declared type to decide which version runs. The object decides.</li>
+        </ul>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Exercise</div>
-              <h3>Stop Everything</h3>
-            </div>
+            <h3>Exercise: stop everything</h3>
           </div>
           <div class="exercise-body">
             <p>Write one loop that shuts down a whole robot.</p>
@@ -348,7 +329,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">abstract class Subsystem {
     protected String name;
     public Subsystem(String name) { this.name = name; }
@@ -385,7 +366,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Intake reporting
 Intake rollers halted
 Flywheel reporting
@@ -402,14 +383,13 @@ Climber locked in place</code></pre>
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What decides which version of an overridden method runs?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What decides which version of an overridden method runs?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. The actual object decides, which is why a Subsystem variable holding an Intake runs the Intake version."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The type of the object</span></label>
                 <label class="option" data-explain="The declared type decides what you may call, not which version runs."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The declared type of the variable</span></label>
@@ -419,7 +399,7 @@ Climber locked in place</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What happens if a child does not supply an abstract method?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What happens if a child does not supply an abstract method?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. The requirement is enforced by the compiler rather than left to memory."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It does not compile</span></label>
                 <label class="option" data-explain="There is no body to inherit. An abstract method has none."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It inherits an empty version</span></label>
@@ -429,7 +409,7 @@ Climber locked in place</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why can a <code>Subsystem[]</code> hold a <code>Flywheel</code> and an <code>Intake</code>?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why can a <code>Subsystem[]</code> hold a <code>Flywheel</code> and an <code>Intake</code>?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. A child fits anywhere the parent type is expected."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Both extend <code>Subsystem</code></span></label>
                 <label class="option" data-explain="Java arrays are strictly typed. This works because of the inheritance relationship."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Arrays can hold any mixture of types</span></label>
@@ -439,7 +419,7 @@ Climber locked in place</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What is the practical benefit of the loop in the exercise?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What is the practical benefit of the loop in the exercise?</div>
               <div class="options">
                 <label class="option" data-explain="A loop over objects is not faster than calling each one. The gain is in maintenance."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It runs faster than calling each stop method</span></label>
                 <label class="option" data-correct data-explain="Correct. New behaviour is added by writing a class, not by editing existing code."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A new subsystem needs no change to the loop</span></label>
@@ -448,12 +428,12 @@ Climber locked in place</code></pre>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Lesson complete.</b><span>Next: interfaces, which describe what a class can do without any inheritance.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -461,8 +441,9 @@ Climber locked in place</code></pre>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

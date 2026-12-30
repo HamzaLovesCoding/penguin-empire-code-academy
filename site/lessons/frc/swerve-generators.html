@@ -6,14 +6,15 @@
   <title>CTRE Generator vs. YAGSL · Penguin Empire 2551</title>
   <meta name="description" content="Choosing a swerve code generator, what you have to measure before it can produce anything, the encoder offset step that always bites, and why hardware decides this rather than software." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-swerve-generators">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 9 · Driving</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 9</span>
         <h1 class="lesson-title">CTRE Generator vs. YAGSL</h1>
         <p class="lesson-lede">Nobody on your team is going to write swerve kinematics. What you will do is choose
           a generator, measure a robot accurately, and know which symptom means which setup mistake.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Advanced</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Field-Centric Swerve</span>
+          <span class="meta-item">Unit 9</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Field-Centric Swerve</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Choose the right swerve code generator for a team's hardware, and describe what you have to supply it
-            before it can produce anything.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Choose the right swerve code generator for a team's hardware, and describe what you have to supply it
+          before it can produce anything.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -66,10 +58,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Eight Krakens or a harder afternoon</div>
           <div class="c-body">
             <p>The CTRE Swerve Generator is, by our curriculum's account, fast and easy. You feed it your robot's
@@ -85,7 +76,7 @@
         </div>
 
         <!-- ===================== GENERATE ===================== -->
-        <h2 id="generate"><span class="section-h"><span class="num">2</span> Why generate at all</span></h2>
+        <h2 id="generate">Why generate at all</h2>
         <p>Recall what the previous lesson described. Four modules, each needing an angle and a speed derived from
           three driver inputs and the gyro heading. Wheel angles optimised so a module turns 90 degrees rather than
           270. Odometry, so the robot tracks where it is. Per-module closed-loop control on both motors.</p>
@@ -93,7 +84,7 @@
           same trigonometry. Our curriculum's own note is that students rarely write swerve from scratch.</p>
 
         <!-- ===================== TWO ===================== -->
-        <h2 id="two"><span class="section-h"><span class="num">3</span> The two options</span></h2>
+        <h2 id="two">The two options</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -113,19 +104,17 @@
           It does not care what motors you bought, and you pay for that flexibility in setup time.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season, and take this one seriously</div>
           <div class="c-body"><p>This is one of the two most volatile lessons in the whole track. Tool names,
             which application hosts the generator, configuration file formats, version numbers and licensing all
             change between seasons.</p>
             <p>Read both vendors' current documentation before you start, and check whether CTRE's swerve features
               need a licence or activation for your season. The <em>decision criterion</em> on this page, which is
-              that hardware decides the tool, and the <em>list of measurements</em> in section 4 are stable. Nothing
+              that hardware decides the tool, and the <em>list of measurements</em> in the section <a href="#needs">What the generator needs from you</a> are stable. Nothing
               else here is.</p></div>
         </div>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">There is deliberately no Java on this page</div>
           <div class="c-body"><p>Neither of this course's sources verifies a swerve API, and the drive-request calls
             differ between the two tools and between versions of each. Printing an invented method signature here
@@ -136,7 +125,7 @@
         </div>
 
         <!-- ===================== NEEDS ===================== -->
-        <h2 id="needs"><span class="section-h"><span class="num">4</span> What the generator needs from you</span></h2>
+        <h2 id="needs">What the generator needs from you</h2>
         <p>This is the most transferable part of the lesson, because it is true of both tools and of PathPlanner in
           Unit 11.</p>
 
@@ -158,7 +147,6 @@
           drivetrain scale. The encoder counts motor rotations, and the code needs metres.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Measurements are inputs to correctness</div>
           <div class="c-body"><p>A generator fed the wrong wheelbase produces code that compiles, deploys, runs and
             drives slightly wrong forever. There is no error message for a mistyped dimension, and there never will
@@ -168,7 +156,7 @@
         </div>
 
         <!-- ===================== OFFSETS ===================== -->
-        <h2 id="offsets"><span class="section-h"><span class="num">5</span> Encoder offsets, the step that always bites</span></h2>
+        <h2 id="offsets">Encoder offsets, the step that always bites</h2>
         <p>Each steering module's absolute encoder reads <em>some</em> angle when the wheel points straight forward,
           and it is never zero. It depends on how the encoder happened to be bolted on.</p>
         <p>So setup involves physically aligning all four wheels forward and recording what each encoder reads at
@@ -188,7 +176,6 @@
 </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Learn the symptom, not just the procedure</div>
           <div class="c-body"><p><strong>One wheel fighting three</strong> is the signature of a wrong encoder
             offset. The robot drives crabwise instead of straight, and one module makes a noise the others do
@@ -202,7 +189,7 @@
           has been apart is a module whose offset you no longer know.</p>
 
         <!-- ===================== GENERATED ===================== -->
-        <h2 id="generated"><span class="section-h"><span class="num">6</span> What generated code means for you</span></h2>
+        <h2 id="generated">What generated code means for you</h2>
         <ul>
           <li><b>You will have a drive subsystem you did not write.</b> That is fine and it is normal.</li>
           <li><b>You will still write the commands that use it</b>, exactly like every other subsystem.</li>
@@ -222,10 +209,10 @@
           in. The exact method name is a question for your season's documentation.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Pick the generator</span></div>
+          <div class="challenge-head"><span class="ch-title">Pick the generator</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your drivetrain has eight Kraken motors. Which tool?</p>
             <div class="options">
@@ -240,7 +227,7 @@
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Mixed hardware</span></div>
+          <div class="challenge-head"><span class="ch-title">Mixed hardware</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your drivetrain has four Krakens for drive and four REV motors for steering.
               Which tool?</p>
@@ -258,7 +245,7 @@
         <div class="challenge" data-kind="order"
              data-win="Measure, address, align, generate, import, and then test slowly. Every step before the last one is an input to correctness."
              data-lose="Physical facts first: dimensions, CAN IDs, encoder offsets, because the generator can only be as right as what you tell it. Then generate, import, and test at low speed.">
-          <div class="challenge-head"><span class="ch-kind">Put in order</span><span class="ch-title">Setting up generated swerve</span></div>
+          <div class="challenge-head"><span class="ch-title">Setting up generated swerve</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order they have to happen.</p>
             <ul class="order-list">
@@ -275,7 +262,7 @@
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Read the symptom</span></div>
+          <div class="challenge-head"><span class="ch-title">Read the symptom</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your generated swerve is installed. Asked to drive straight forward, the
               robot drifts sideways and one wheel is audibly fighting. Most likely cause?</p>
@@ -293,7 +280,7 @@
         <div class="challenge" data-kind="fib"
              data-win="Right. Your hardware decides the tool."
              data-lose="The CTRE generator needs eight Kraken and CTRE motors. YAGSL is the cross-brand option, at the cost of a harder setup.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The decision</span></div>
+          <div class="challenge-head"><span class="ch-title">The decision</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the rule.</p>
 <pre class="fib">The CTRE generator requires <span class="blank" data-answer="8|eight"></span> <span class="blank" data-answer="Kraken|CTRE|Kraken/CTRE|CTRE motors|Kraken motors"></span> motors.
@@ -307,37 +294,27 @@
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking a generator means you do not understand swerve.</strong> You need field-centric
-                behaviour, module geometry and encoder offsets to configure one at all. What you skip is retyping
-                solved trigonometry.</li>
-              <li><strong>Trying to use the CTRE generator with REV motors.</strong> It requires CTRE hardware
-                throughout. That is what YAGSL is for.</li>
-              <li><strong>Expecting the generator to work out the robot's dimensions.</strong> You measure them and
-                type them in, and a wrong number produces code that drives wrong forever with no error.</li>
-              <li><strong>Hand-editing a generated file.</strong> Regenerate instead. Hand edits disappear the next
-                time anyone regenerates.</li>
-              <li><strong>Treating a generated drivetrain as not a real subsystem.</strong> It is one. Everything
-                from Unit 7 applies.</li>
-              <li><strong>Treating encoder offsets as a one-time setup.</strong> Re-check after any mechanical work
-                on a module.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Thinking a generator means you do not understand swerve.</strong> You need field-centric
+            behaviour, module geometry and encoder offsets to configure one at all. What you skip is retyping
+            solved trigonometry.</li>
+          <li><strong>Trying to use the CTRE generator with REV motors.</strong> It requires CTRE hardware
+            throughout. That is what YAGSL is for.</li>
+          <li><strong>Expecting the generator to work out the robot's dimensions.</strong> You measure them and
+            type them in, and a wrong number produces code that drives wrong forever with no error.</li>
+          <li><strong>Hand-editing a generated file.</strong> Regenerate instead. Hand edits disappear the next
+            time anyone regenerates.</li>
+          <li><strong>Treating a generated drivetrain as not a real subsystem.</strong> It is one. Everything
+            from Unit 7 applies.</li>
+          <li><strong>Treating encoder offsets as a one-time setup.</strong> Re-check after any mechanical work
+            on a module.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>The drivetrain decision document</h3>
-            </div>
+            <h3>Project: The drivetrain decision document</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot's CAN map reserves IDs 10 to 17 for eight swerve motors and nothing has been generated
@@ -417,15 +394,14 @@
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What is the CTRE Swerve Generator's hard requirement?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What is the CTRE Swerve Generator's hard requirement?</div>
               <div class="options">
-                <label class="option" data-explain="Not the stated constraint. The constraint is about the motors on the drivetrain."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A specific roboRIO version</span></label>
+                <label class="option" data-explain="Not the stated constraint. The constraint is about the motors on the drivetrain."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A specific Systemcore version</span></label>
                 <label class="option" data-explain="PathPlanner is Unit 11 and is a separate tool with its own requirements."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">PathPlanner installed</span></label>
                 <label class="option" data-explain="Vision is unrelated to drivetrain generation and is Unit 10."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A Limelight</span></label>
                 <label class="option" data-correct data-explain="Yes, and hardware therefore decides whether this tool is available to you at all."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Eight Kraken and CTRE motors</span></label>
@@ -433,7 +409,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does YAGSL give you that the CTRE generator does not?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does YAGSL give you that the CTRE generator does not?</div>
               <div class="options">
                 <label class="option" data-explain="Not the stated trade-off. Neither source claims one is faster on the field."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Better performance on the field</span></label>
                 <label class="option" data-correct data-explain="Right, at the cost of a harder setup."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Cross-brand hardware support</span></label>
@@ -443,7 +419,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why does the generator need your robot's dimensions?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why does the generator need your robot's dimensions?</div>
               <div class="options">
                 <label class="option" data-explain="Any dashboard display is incidental. The numbers are used by the maths."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">For the dashboard's robot display</span></label>
                 <label class="option" data-explain="It has no way to measure anything. It is a program on a laptop that has never seen your robot."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It does not, it measures them itself</span></label>
@@ -453,7 +429,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> The robot drifts sideways when asked to drive straight, and one wheel is fighting. First suspicion?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> The robot drifts sideways when asked to drive straight, and one wheel is fighting. First suspicion?</div>
               <div class="options">
                 <label class="option" data-explain="That rotates all motion together. It does not make one wheel disagree with the other three."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The gyro zero being set facing sideways</span></label>
                 <label class="option" data-explain="That module would time out and stop, and the Driver Station would name the CAN ID. It would not fight."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A broken CAN wire to that module</span></label>
@@ -462,13 +438,13 @@
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 9 done. PenguinBot can cross the field.</b><span>Next: giving it some idea of where it is.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -476,8 +452,9 @@
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

@@ -6,14 +6,15 @@
   <title>Operators &amp; Expressions · Penguin Empire 2551</title>
   <meta name="description" content="Work out numbers in code instead of typing them: arithmetic, the integer-division trap that silently stops mechanisms, modulo, casting, precedence, and the Math.min/Math.max clamp that enforces Team 2551's 80% rule." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-operators">
   <main id="main" class="content">
@@ -21,31 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J1 · Getting Started</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 4</span>
         <h1 class="lesson-title">Operators &amp; Expressions</h1>
         <p class="lesson-lede">Up to now your programs have printed values you typed in. Now they'll
           <em>work things out</em>, and you'll meet the one arithmetic trap that stops a mechanism dead
           without producing a single error message.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Phase 1 · Foundations</span>
+          <span class="meta-item">Lesson 4</span>
+          <span class="meta-item">20 min</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Work out a number in code instead of typing it in, and keep the answer inside a safe range
-            with <code>Math.min</code> and <code>Math.max</code>.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Work out a number in code instead of typing it in, and keep the answer inside a safe range
+          with <code>Math.min</code> and <code>Math.max</code>.</p>
       </div>
 
       <!-- ===================== TOC ===================== -->
@@ -65,7 +56,7 @@
           <li><a href="#run">Run it yourself</a></li>
           <li><a href="#challenges">Practice challenges</a></li>
           <li><a href="#mistakes">Common mistakes</a></li>
-          <li><a href="#exercise">Project: The match maths report</a></li>
+          <li><a href="#exercise">Mini-project: The match maths report</a></li>
           <li><a href="#checkpoint">Checkpoint</a></li>
         </ol>
       </nav>
@@ -73,10 +64,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why" id="warstory">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The 80% rule is arithmetic</div>
           <div class="c-body">
             <p>The team once pushed a motor at roughly <strong>90% power</strong>. It fried so badly it
@@ -90,7 +80,7 @@
           <strong>one line of arithmetic</strong>:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the whole lesson, in one line</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">double commanded = Math.min(0.8, Math.max(-0.8, requested));</code></pre>
         </div>
 
@@ -98,35 +88,30 @@
           have, do something to it, and get a number you can trust.</p>
 
         <!-- ===================== EXPRESSIONS ===================== -->
-        <h2 id="expressions"><span class="section-h"><span class="num">2</span> What an expression is</span></h2>
+        <h2 id="expressions">What an expression is</h2>
         <p>An <strong>expression</strong> is anything Java can boil down to a single value.
           <code>5</code> is an expression. <code>2 + 3</code> is an expression.
           <code>batteryVoltage / 12.6 * 100</code> is an expression.</p>
         <p>Think of the scale in the pit. You pile parts on it and the display shows <em>one</em> number.
-          You don't get “3 kg plus a bolt.” The pile is the expression; the display is
+          You don't get “3 kg plus a bolt.” The pile is the expression. The display is
           <strong>evaluation</strong>.</p>
         <p class="lead">The right-hand side of <code>=</code> is always an expression, and it is always
           worked out completely before anything is stored.</p>
         <p>That's the same “gets” rule from the last lesson, with more happening on the right now.</p>
 
         <!-- ===================== ARITHMETIC ===================== -->
-        <h2 id="arithmetic"><span class="section-h"><span class="num">3</span> The five arithmetic operators</span></h2>
+        <h2 id="arithmetic">The five arithmetic operators</h2>
 
         <div class="vocab">
           <div class="vocab-term"><dt>+</dt><dd>Add. <code>10 + 4</code> is <code>14</code>.</dd></div>
           <div class="vocab-term"><dt>-</dt><dd>Subtract. <code>10 - 4</code> is <code>6</code>.</dd></div>
           <div class="vocab-term"><dt>*</dt><dd>Multiply. It's a star, never <code>x</code>. <code>10 * 4</code> is <code>40</code>.</dd></div>
-          <div class="vocab-term"><dt>/</dt><dd>Divide. <code>10 / 4</code> is <code>2</code>. Yes, 2. Section 4 explains why.</dd></div>
+          <div class="vocab-term"><dt>/</dt><dd>Divide. <code>10 / 4</code> is <code>2</code>. Yes, 2. The reason is in <a href="#intdiv">The silent zero</a>, below.</dd></div>
           <div class="vocab-term"><dt>%</dt><dd>Remainder, said “modulo”. <code>10 % 4</code> is <code>2</code>.</dd></div>
         </div>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         int totalTicks = 42;
@@ -142,7 +127,7 @@
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">add:      57
 subtract: 27
 multiply: 630
@@ -150,17 +135,16 @@ divide:   2
 remainder:12</code></pre>
         </div>
 
-        <p>Notice every sum is wrapped in <code>( )</code>. They're there for a reason, and section 7 shows what
+        <p>Notice every sum is wrapped in <code>( )</code>. They're there for a reason, and the section <a href="#precedence">Precedence and the <code>+</code> trap</a> shows what
           happens without them.</p>
 
         <!-- ===================== INT DIVISION ===================== -->
-        <h2 id="intdiv"><span class="section-h"><span class="num">4</span> The silent zero</span></h2>
+        <h2 id="intdiv">The silent zero</h2>
         <p class="lead">If both sides of <code>/</code> are <code>int</code>, the answer is an
           <code>int</code>, and Java chops off everything after the decimal point.</p>
         <p>It does not round. <code>7 / 2</code> is <code>3</code>. <code>1 / 2</code> is <code>0</code>.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">How this bites on a robot</div>
           <div class="c-body">
             <p>You write <code>double halfSpeed = 1 / 2;</code> meaning “half power.” Java computes
@@ -176,12 +160,7 @@ remainder:12</code></pre>
         <p>The fix is to make <strong>one side</strong> a decimal. Here is the same division five ways:</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">System.out.println(7 / 2);              // both int - fraction chopped
 System.out.println(7.0 / 2);            // one decimal promotes the whole thing
 System.out.println(7 / 2.0);            // same, on the other side
@@ -190,7 +169,7 @@ System.out.println((double) (7 / 2));   // divide first - damage already done</c
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">3
 3.5
 3.5
@@ -201,11 +180,11 @@ System.out.println((double) (7 / 2));   // divide first - damage already done</c
         <p>Look at the last two. Same characters, different parentheses, different answer.</p>
 
         <!-- ===================== MODULO ===================== -->
-        <h2 id="modulo"><span class="section-h"><span class="num">5</span> Modulo: the leftover</span></h2>
+        <h2 id="modulo">Modulo: the leftover</h2>
         <p><code>47 % 20</code> is <code>7</code>: twenty goes into forty-seven twice, with seven left
           over. It's more useful than it sounds:</p>
         <ul>
-          <li><strong>Split a time.</strong> <code>150 / 60</code> gives 2 minutes;
+          <li><strong>Split a time.</strong> <code>150 / 60</code> gives 2 minutes and
             <code>150 % 60</code> gives the leftover 30 seconds.</li>
           <li><strong>Split encoder ticks</strong> into whole rotations plus leftovers.</li>
           <li><strong>“Is this even?”</strong> <code>n % 2</code> is <code>0</code> for every even
@@ -213,18 +192,18 @@ System.out.println((double) (7 / 2));   // divide first - damage already done</c
         </ul>
 
         <!-- ===================== PROMOTION ===================== -->
-        <h2 id="promotion"><span class="section-h"><span class="num">6</span> Promotion &amp; casting</span></h2>
+        <h2 id="promotion">Promotion &amp; casting</h2>
         <p>When one side of an operation is a <code>double</code>, Java <strong>promotes</strong> the other
           side to <code>double</code> and the answer is a <code>double</code>. <code>3 * 2.0</code> is
           <code>6.0</code>, not <code>6</code>. That's why printing a <code>double</code> shows
           <code>0.8</code> and <code>1.0</code> rather than <code>.8</code> and <code>1</code>.</p>
         <p>A <strong>cast</strong> forces a type change on purpose. <code>(int) 12.9</code> is
-          <code>12</code>. A cast <em>truncates</em>; it does not round. <code>(double) 7</code> is
+          <code>12</code>. A cast <em>truncates</em>. It does not round. <code>(double) 7</code> is
           <code>7.0</code>.</p>
         <p>A cast tells the compiler you meant to lose something, so only cast when you do.</p>
 
         <!-- ===================== PRECEDENCE ===================== -->
-        <h2 id="precedence"><span class="section-h"><span class="num">7</span> Precedence and the <code>+</code> trap</span></h2>
+        <h2 id="precedence">Precedence and the <code>+</code> trap</h2>
         <p><code>*</code>, <code>/</code> and <code>%</code> all happen before <code>+</code> and
           <code>-</code>, exactly like maths class. So <code>2 + 3 * 4</code> is <code>14</code>, not
           <code>20</code>.</p>
@@ -236,12 +215,7 @@ System.out.println((double) (7 / 2));   // divide first - damage already done</c
           numbers, and “glue” when either side is text, and Java reads <strong>left to right</strong>:</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">System.out.println(2 + 3 * 4);            // * runs first
 System.out.println((2 + 3) * 4);          // parentheses win
 System.out.println("Total: " + 2 + 3);    // text is on the LEFT - both glue on
@@ -250,7 +224,7 @@ System.out.println(2 + 3 + " pieces");    // text is on the RIGHT - 2+3 add firs
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">14
 20
 Total: 23
@@ -259,27 +233,21 @@ Total: 5
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Rule of thumb</div>
           <div class="c-body"><p>Wrap any sum you print in parentheses, every time. It costs nothing and
             prevents a whole category of confusing output.</p></div>
         </div>
 
         <!-- ===================== COMPOUND ===================== -->
-        <h2 id="compound"><span class="section-h"><span class="num">8</span> Shorthand: <code>+=</code> and <code>++</code></span></h2>
+        <h2 id="compound">Shorthand: <code>+=</code> and <code>++</code></h2>
         <p><code>gamePieces = gamePieces + 1;</code> is so common it has a shorthand:
           <code>gamePieces += 1;</code>. For adding exactly one, there's <code>gamePieces++;</code>.</p>
         <p>The whole family is <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, plus
-          <code>++</code> and <code>--</code>. Nothing new is happening; this is still “box gets the
+          <code>++</code> and <code>--</code>. Nothing new is happening. This is still “box gets the
           result of an expression.”</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">int gamePieces = 0;
 gamePieces = gamePieces + 1;
 System.out.println("after + 1:  " + gamePieces);
@@ -296,7 +264,7 @@ System.out.println("after *= 2: " + speed);   // 1.0, not 1 - speed is a double<
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">after + 1:  1
 after += 2: 3
 after ++:   4
@@ -305,7 +273,7 @@ after *= 2: 1.0</code></pre>
         </div>
 
         <!-- ===================== MATH ===================== -->
-        <h2 id="math"><span class="section-h"><span class="num">9</span> The Math toolbox</span></h2>
+        <h2 id="math">The Math toolbox</h2>
         <p>Java ships a class called <code>Math</code> full of ready-made calculations. You use them by
           writing the class name, a dot, and the name:</p>
 
@@ -317,7 +285,6 @@ after *= 2: 1.0</code></pre>
         </div>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">Why <code>Math.</code> and not a variable?</div>
           <div class="c-body"><p><code>Math.abs(...)</code> is called on the class name <code>Math</code>
             itself, not on a variable you made. That's a <code>static</code> call, and Unit J5 explains why
@@ -325,16 +292,11 @@ after *= 2: 1.0</code></pre>
         </div>
 
         <!-- ===================== CLAMP ===================== -->
-        <h2 id="clamp"><span class="section-h"><span class="num">10</span> Clamping: the 80% rule as code</span></h2>
+        <h2 id="clamp">Clamping: the 80% rule as code</h2>
         <p>Put a floor and a ceiling together and you get the line from the top of the page:</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">double requested = 0.95;
 double clamped = Math.min(0.8, Math.max(-0.8, requested));
 System.out.println("requested: " + requested);
@@ -347,7 +309,7 @@ System.out.println("bigger:    " + Math.max(3, 9));</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">requested: 0.95
 clamped:   0.8
 magnitude: 0.93
@@ -360,16 +322,15 @@ bigger:    9</code></pre>
           comes out is inside the safe band, always.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">You will write this line again</div>
           <div class="c-body"><p>In Phase 2 this exact expression goes around the output of a PID controller
-            before it reaches <code>motor.set(...)</code>. The controller doesn't know about the team's 80%
+            before it reaches <code>motor.setThrottle(...)</code>. The controller doesn't know about the team's 80%
             rule. You do, so you clamp.</p></div>
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">11</span> Run it yourself</span></h2>
-        <p>Press <b style="color:var(--accent-strong)">Run ▶</b>. It prints <code>0.0</code>. A motor given this
+        <h2 id="run">Run it yourself</h2>
+        <p>Press <b>Run</b>. It prints <code>0.0</code>. A motor given this
           number would not move at all.</p>
 
         <div class="sandbox" data-compiler data-title="Live Java Sandbox" data-lang="java">
@@ -388,7 +349,6 @@ public class Main {
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Then break it deliberately</div>
           <div class="c-body"><p>Once all three fixes print <code>0.5</code>, change it to
             <code>(double) (1 / 2)</code> and watch it snap back to <code>0.0</code>. That shows
@@ -396,19 +356,19 @@ public class Main {
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">12</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="text"
              data-win="Right. int / int gives an int, and Java chops the fraction off. It does not round to 4."
              data-lose="It's 3. Both sides are whole numbers, so Java does whole-number division: 2 goes into 7 three times, and the .5 is thrown away.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Whole-number division</span></div>
+          <div class="challenge-head"><span class="ch-title">Whole-number division</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Both values are <code>int</code>. What single number is printed?</p>
             <pre class="fib">System.out.println(7 / 2);</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the number…" data-answer="3" aria-label="Your predicted output" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show explanation</summary>
@@ -422,14 +382,14 @@ public class Main {
         <div class="challenge" data-kind="text"
              data-win="Exactly. Left to right: text + 2 makes 'Total: 2', then that text + 3 makes 'Total: 23'."
              data-lose="It prints Total: 23. Once the left side is text, every + after it glues instead of adding. Wrap the sum to get Total: 5.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Left to right</span></div>
+          <div class="challenge-head"><span class="ch-title">Left to right</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Watch the order Java reads this in. Type the whole printed line.</p>
             <pre class="fib">System.out.println("Total: " + 2 + 3);</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the exact output…" data-answer="Total: 23" aria-label="Your predicted output" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -437,7 +397,7 @@ public class Main {
         <div class="challenge" data-kind="text"
              data-win="Yes. 10 / 4 is 2, 10 % 4 is 2, and 2 + 2 is 4. Both are plain numbers, so + adds."
              data-lose="It's 4. Both / and % run before +. 10 / 4 is 2 (fraction chopped) and 10 % 4 is 2 (the leftover). 2 + 2 = 4.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Precedence check</span></div>
+          <div class="challenge-head"><span class="ch-title">Precedence check</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt"><code>a</code> is 10 and <code>b</code> is 4, and both are
               <code>int</code>. What is printed?</p>
@@ -447,7 +407,7 @@ System.out.println(a / b + a % b);</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the number…" data-answer="4" aria-label="Your predicted output" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
@@ -455,7 +415,7 @@ System.out.println(a / b + a % b);</pre>
         <div class="challenge" data-kind="fib"
              data-win="That's the clamp. max puts a floor under it, min puts a ceiling on it."
              data-lose="Think about which one protects which end. To stop a value going below -0.8 you take the larger of the two (max). To stop it going above 0.8 you take the smaller (min).">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Build the clamp</span></div>
+          <div class="challenge-head"><span class="ch-title">Build the clamp</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the clamp so no value ever leaves the range −0.8 … 0.8.</p>
 <pre class="fib">double commanded = Math.<span class="blank" data-answer="min"></span>(0.8, Math.<span class="blank" data-answer="max"></span>(-0.8, requested));</pre>
@@ -468,7 +428,7 @@ System.out.println(a / b + a % b);</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The mechanism that does nothing</span></div>
+          <div class="challenge-head"><span class="ch-title">The mechanism that does nothing</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A mechanism does absolutely nothing, and there's no error message.
               Which line is the most likely culprit?</p>
@@ -484,7 +444,7 @@ System.out.println(a / b + a % b);</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Cast vs round</span></div>
+          <div class="challenge-head"><span class="ch-title">Cast vs round</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">What does <code>(int) 12.9</code> give you?</p>
             <div class="options">
@@ -499,38 +459,28 @@ System.out.println(a / b + a % b);</pre>
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">13</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>“<code>/</code> always gives the real answer.”</strong> Only if at least one side
-                is a <code>double</code>. <code>int / int</code> truncates, silently, every time.</li>
-              <li><strong>“Casting rounds.”</strong> <code>(int)</code> chops.
-                <code>Math.round(...)</code> rounds. <code>(int) 0.99</code> is <code>0</code>.</li>
-              <li><strong>“<code>+</code> always adds.”</strong> It glues the moment either side is text,
-                and Java works left to right.</li>
-              <li><strong>“<code>%</code> is a percent sign.”</strong> It's the <em>remainder</em>
-                operator. Percentages are just <code>/ 100</code>, done by hand.</li>
-              <li><strong>“<code>speed += 1</code> is different from <code>speed = speed + 1</code>.”</strong>
-                Identical result; <code>+=</code> is just shorter.</li>
-              <li><strong>“If the maths were wrong the compiler would tell me.”</strong> The compiler checks
-                grammar, not intent. <code>1 / 2</code> is perfect grammar and the wrong number.</li>
-              <li><strong>“I should memorise the whole precedence table.”</strong> Learn
-                <code>* / %</code> before <code>+ -</code>, then use parentheses for everything else.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>“<code>/</code> always gives the real answer.”</strong> Only if at least one side
+            is a <code>double</code>. <code>int / int</code> truncates, silently, every time.</li>
+          <li><strong>“Casting rounds.”</strong> <code>(int)</code> chops.
+            <code>Math.round(...)</code> rounds. <code>(int) 0.99</code> is <code>0</code>.</li>
+          <li><strong>“<code>+</code> always adds.”</strong> It glues the moment either side is text,
+            and Java works left to right.</li>
+          <li><strong>“<code>%</code> is a percent sign.”</strong> It's the <em>remainder</em>
+            operator. Percentages are just <code>/ 100</code>, done by hand.</li>
+          <li><strong>“<code>speed += 1</code> is different from <code>speed = speed + 1</code>.”</strong>
+            Identical result. <code>+=</code> is just shorter.</li>
+          <li><strong>“If the maths were wrong the compiler would tell me.”</strong> The compiler checks
+            grammar, not intent. <code>1 / 2</code> is perfect grammar and the wrong number.</li>
+          <li><strong>“I should memorise the whole precedence table.”</strong> Learn
+            <code>* / %</code> before <code>+ -</code>, then use parentheses for everything else.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Mini-project</div>
-              <h3>The Match Maths Report</h3>
-            </div>
+            <h3>Mini-project: The match maths report</h3>
           </div>
           <div class="exercise-body">
             <p>Before every match someone converts numbers in their head: how long is the match, how many
@@ -568,7 +518,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Stuck? Reveal one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         int matchSeconds = 150;
@@ -595,7 +545,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Match length: 2m 30s
 Rotations: 2 (+7 ticks)
 Battery: 90.47619047619048%
@@ -613,14 +563,13 @@ Commanded: 0.8</code></pre>
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> <code>int result = 9 / 4;</code> What is in <code>result</code>?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> <code>int result = 9 / 4;</code> What is in <code>result</code>?</div>
               <div class="options">
                 <label class="option" data-explain="An int box has no room for .25. And because both sides are int, Java never computed the .25 in the first place."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">2.25</span></label>
                 <label class="option" data-explain="Java truncates, it doesn't round up. 9 / 4 is 2."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">3</span></label>
@@ -630,17 +579,17 @@ Commanded: 0.8</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> You want half of <code>1</code>, as a <code>double</code>. Which line works?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> You want half of <code>1</code>, as a <code>double</code>. Which line works?</div>
               <div class="options">
                 <label class="option" data-explain="This gives 0.0. Both sides are int, so the division happens as whole numbers before the value ever reaches the double box."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>double h = 1 / 2;</code></span></label>
-                <label class="option" data-explain="Too late. The int division runs inside the parentheses first and produces 0; casting 0 gives 0.0."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>double h = (double) (1 / 2);</code></span></label>
+                <label class="option" data-explain="Too late. The int division runs inside the parentheses first and produces 0. Casting 0 gives 0.0."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>double h = (double) (1 / 2);</code></span></label>
                 <label class="option" data-correct data-explain="Yes. One decimal point promotes the whole expression to double, and you get 0.5."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>double h = 1.0 / 2;</code></span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> <code>System.out.println(1 + 2 + " motors");</code> prints…</div>
+              <div class="cp-prompt"><span class="qn">3.</span> <code>System.out.println(1 + 2 + " motors");</code> prints…</div>
               <div class="options">
                 <label class="option" data-explain="Java doesn't insert spaces or keep the numbers separate. The + between two numbers is addition."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>1 2 motors</code></span></label>
                 <label class="option" data-explain="That would happen if the text came first. Here the two numbers meet each other before any text is involved."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>12 motors</code></span></label>
@@ -650,32 +599,32 @@ Commanded: 0.8</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What is <code>Math.max(-0.8, -1.0)</code>?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What is <code>Math.max(-0.8, -1.0)</code>?</div>
               <div class="options">
                 <label class="option" data-explain="max gives the larger value, and -0.8 is larger than -1.0 because it's further to the right on the number line."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">−1.0</span></label>
-                <label class="option" data-explain="Math.max picks one of the two values you gave it; it never flips a sign."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">0.8</span></label>
+                <label class="option" data-explain="Math.max picks one of the two values you gave it. It never flips a sign."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">0.8</span></label>
                 <label class="option" data-correct data-explain="Right, and that's exactly why max is the floor of a clamp: it drags anything too negative up to the limit."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">−0.8</span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why wrap <code>(totalTicks + matchSeconds)</code> in parentheses inside a <code>println</code>?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why wrap <code>(totalTicks + matchSeconds)</code> in parentheses inside a <code>println</code>?</div>
               <div class="options">
-                <label class="option" data-explain="It doesn't. int x = a + b; is perfectly legal with no parentheses."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java requires parentheses around every sum you print</span></label>
+                <label class="option" data-explain="It doesn't. The assignment int x = a + b is perfectly legal with no parentheses."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Java requires parentheses around every sum you print</span></label>
                 <label class="option" data-explain="Identical speed. Parentheses change the meaning, not the performance."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It makes the program run faster</span></label>
                 <label class="option" data-correct data-explain="Exactly the 'Total: 23' trap. The parentheses force the addition to finish before the gluing starts."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">So the numbers are added before they join the text</span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Your programs can do maths now, safely.</b><span>Next: text. Building messages, comparing names, and why <code>==</code> quietly betrays you on Strings.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -683,8 +632,9 @@ Commanded: 0.8</code></pre>
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

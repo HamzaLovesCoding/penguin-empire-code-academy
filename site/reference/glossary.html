@@ -6,23 +6,23 @@
   <title>Glossary · Penguin Empire 2551</title>
   <meta name="description" content="Every term in the course defined in one sentence, alphabetically, with a link to the lesson that teaches it." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="reference">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--dot">Reference</span>
-        <h1 style="margin-top:12px">Glossary</h1>
+        <h1>Glossary</h1>
         <p>Every term in the course, defined in one sentence, with a link to the lesson that teaches it properly.
           Alphabetical, because you are looking something up rather than reading.</p>
       </div>
@@ -43,7 +43,7 @@
         </nav>
 
         <!-- ===================== A-C ===================== -->
-        <h2 id="a-c"><span class="section-h">A to C</span></h2>
+        <h2 id="a-c">A to C</h2>
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Term</th><th>Definition</th><th>Taught in</th></tr></thead>
@@ -52,7 +52,7 @@
               <tr><td><b>AdvantageScope</b></td><td>A tool that graphs robot values over time, which is how you find a fault that only lasts a moment.</td><td><a href="/lessons/frc/dashboards.html">U2</a></td></tr>
               <tr><td><b>AprilTag</b></td><td>A flat printed marker, a little like a QR code, that encodes one number and sits in a known position on the field. One word, capital A and T.</td><td><a href="/lessons/frc/limelight.html">U10</a></td></tr>
               <tr><td><b>Autonomous</b></td><td>The opening seconds of a match where the robot runs itself and nobody can intervene.</td><td><a href="/lessons/frc/pathplanner.html">U11</a></td></tr>
-              <tr><td><b>CAN bus</b></td><td>The looped comms wiring connecting the roboRIO to every motor controller. One break kills everything downstream.</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
+              <tr><td><b>CAN bus</b></td><td>A shared data line terminated at both ends. A break can disconnect several devices.</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
               <tr><td><b>CAN ID</b></td><td>The address of one device on the CAN bus. Set on the device in a vendor client, and requested by your code.</td><td><a href="/lessons/frc/can-ids.html">U2</a></td></tr>
               <tr><td><b>Clamp</b></td><td>Forcing a value into a safe range before it reaches a motor, usually <code>Math.max(-0.8, Math.min(0.8, x))</code>.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
               <tr><td><b>Closed loop</b></td><td>Control where the output is computed from a measurement of what actually happened. The sensor closes the loop.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
@@ -66,15 +66,15 @@
         </div>
 
         <!-- ===================== D-G ===================== -->
-        <h2 id="d-g"><span class="section-h">D to G</span></h2>
+        <h2 id="d-g">D to G</h2>
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Term</th><th>Definition</th><th>Taught in</th></tr></thead>
             <tbody>
               <tr><td><b>Deadband</b></td><td>A threshold near a joystick's centre that gets ignored, because a stick at rest rarely reads exactly zero.</td><td><a href="/lessons/frc/controllers.html">U8</a></td></tr>
               <tr><td><b>Default command</b></td><td>A command a subsystem runs whenever nothing else is using it.</td><td><a href="/lessons/frc/subsystems.html">U7</a></td></tr>
-              <tr><td><b>Deploy</b></td><td>Sending your compiled code to the roboRIO over the network.</td><td><a href="/lessons/frc/wpilib-vscode.html">U2</a></td></tr>
-              <tr><td><b>Driver Station</b></td><td>The Windows-only app with Enable and Disable, mode selection, the status lights and the console.</td><td><a href="/lessons/frc/game-tools.html">U2</a></td></tr>
+              <tr><td><b>Deploy</b></td><td>Sending your compiled code to the Systemcore over the network.</td><td><a href="/lessons/frc/wpilib-vscode.html">U2</a></td></tr>
+              <tr><td><b>Driver Station</b></td><td>The app that sets robot modes, controls enable state and shows connection status and logs.</td><td><a href="/lessons/frc/game-tools.html">U2</a></td></tr>
               <tr><td><b>Encoder</b></td><td>A sensor reporting how far a shaft has turned and how fast it is turning.</td><td><a href="/lessons/frc/encoders.html">U5</a></td></tr>
               <tr><td><b><code>end(interrupted)</code></b></td><td>The command method that runs once when it stops, whether it finished or was interrupted. Where you stop the motor.</td><td><a href="/lessons/frc/command-lifecycle.html">U7</a></td></tr>
               <tr><td><b>Error</b></td><td>Setpoint minus current position. Signed, because the sign is what tells the motor which way to move.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
@@ -89,7 +89,7 @@
         </div>
 
         <!-- ===================== H-N ===================== -->
-        <h2 id="h-n"><span class="section-h">H to N</span></h2>
+        <h2 id="h-n">H to N</h2>
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Term</th><th>Definition</th><th>Taught in</th></tr></thead>
@@ -107,12 +107,12 @@
         </div>
 
         <!-- ===================== O-R ===================== -->
-        <h2 id="o-r"><span class="section-h">O to R</span></h2>
+        <h2 id="o-r">O to R</h2>
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Term</th><th>Definition</th><th>Taught in</th></tr></thead>
             <tbody>
-              <tr><td><b>Open loop</b></td><td>Control that pushes without measuring the result. <code>set(0.7)</code> and hope.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
+              <tr><td><b>Open loop</b></td><td>Control that pushes without measuring the result. <code>setThrottle(0.7)</code> and hope.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
               <tr><td><b>Overshoot</b></td><td>Sailing past the setpoint before coming back. Usually a gain that is too high.</td><td><a href="/lessons/frc/pid-tuning.html">U6</a></td></tr>
               <tr><td><b>Parallel group</b></td><td>Commands run at the same time, ending when <em>all</em> of them end. Only valid for commands using different subsystems.</td><td><a href="/lessons/frc/command-groups.html">U8</a></td></tr>
               <tr><td><b>Path</b></td><td>A route drawn on a field in PathPlanner, followed approximately by the robot.</td><td><a href="/lessons/frc/pathplanner.html">U11</a></td></tr>
@@ -124,7 +124,7 @@
               <tr><td><b>Radio</b></td><td>The Wi-Fi link between the driver station and the robot. Imaged at the field for a competition and re-imaged at home afterwards.</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
               <tr><td><b>Relative encoder</b></td><td>An encoder that starts at zero wherever it happens to be at power-on, so it needs homing.</td><td><a href="/lessons/frc/relative-absolute.html">U5</a></td></tr>
               <tr><td><b>Requirements</b></td><td>A command's declaration of which subsystems it needs, so the scheduler can guarantee only one command drives a mechanism at a time.</td><td><a href="/lessons/frc/subsystems.html">U7</a></td></tr>
-              <tr><td><b>roboRIO</b></td><td>The controller that stores and runs your code. Imaged each season.</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
+              <tr><td><b>Systemcore</b></td><td>The controller that stores and runs your code. Imaged each season.</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
               <tr><td><b>RobotContainer</b></td><td>The file that creates one instance of each subsystem and wires controller inputs to commands.</td><td><a href="/lessons/frc/robotcontainer.html">U8</a></td></tr>
               <tr><td><b>Robot-centric</b></td><td>Drive control where the stick's direction is relative to the robot's own nose.</td><td><a href="/lessons/frc/swerve-concept.html">U9</a></td></tr>
             </tbody>
@@ -132,7 +132,7 @@
         </div>
 
         <!-- ===================== S-Z ===================== -->
-        <h2 id="s-z"><span class="section-h">S to Z</span></h2>
+        <h2 id="s-z">S to Z</h2>
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Term</th><th>Definition</th><th>Taught in</th></tr></thead>
@@ -140,7 +140,7 @@
               <tr><td><b>Sequential group</b></td><td>Commands run in order, each waiting for the previous one to finish. Ends when the last one ends.</td><td><a href="/lessons/frc/command-groups.html">U8</a></td></tr>
               <tr><td><b>Setpoint</b></td><td>Where you want the mechanism to be.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
               <tr><td><b>Settling time</b></td><td>How long until the mechanism is inside tolerance and <em>stays</em> there.</td><td><a href="/lessons/frc/pid-tuning.html">U6</a></td></tr>
-              <tr><td><b>SmartDashboard</b></td><td>An older real-time dashboard, being phased out in favour of Glass.</td><td><a href="/lessons/frc/dashboards.html">U2</a></td></tr>
+              <tr><td><b>SmartDashboard</b></td><td>A legacy dashboard. Use the 2027 telemetry APIs for new code.</td><td><a href="/lessons/frc/dashboards.html">U2</a></td></tr>
               <tr><td><b>SparkMax</b></td><td>A REV motor controller, which drives a Neo and reads its built-in encoder.</td><td><a href="/lessons/frc/motors.html">U1</a></td></tr>
               <tr><td><b>Start pose</b></td><td>The position <em>and heading</em> an autonomous routine assumes the robot begins at. A promise you keep with floor tape.</td><td><a href="/lessons/frc/pathplanner.html">U11</a></td></tr>
               <tr><td><b>Steady-state error</b></td><td>The small gap left when the proportional term has grown too weak to overcome friction.</td><td><a href="/lessons/frc/pid-concept.html">U6</a></td></tr>
@@ -159,7 +159,6 @@
         </div>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">Two spellings worth getting right</div>
           <div class="c-body"><p><strong>AprilTag</strong> is one word with a capital A and a capital T. You will
             see it written as two words, including in our own source material, and searching for the wrong spelling
@@ -173,6 +172,7 @@
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

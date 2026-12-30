@@ -29,6 +29,7 @@ jobs:
         env:
           SITE_SUPABASE_URL: ${{ vars.SITE_SUPABASE_URL }}
           SITE_SUPABASE_ANON_KEY: ${{ vars.SITE_SUPABASE_ANON_KEY }}
+          SITE_ACCOUNT_RECOVERY: ${{ vars.SITE_ACCOUNT_RECOVERY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

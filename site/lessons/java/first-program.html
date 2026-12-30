@@ -6,14 +6,15 @@
   <title>Your First Java Program · Penguin Empire 2551</title>
   <meta name="description" content="Write, read, and run your very first Java program in the browser. No setup, no experience needed. This is the start of the Penguin Empire 2551 programming path." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-first-program">
   <main id="main" class="content">
@@ -21,29 +22,19 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J1 · Getting Started</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 1</span>
         <h1 class="lesson-title">Your First Java Program</h1>
         <p class="lesson-lede">You have never written code before. By the end of this page, you'll have
           written a real Java program, run it, and changed it to do what <em>you</em> want, all in your browser.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner, no experience needed</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Phase 1 · Foundations</span>
+          <span class="meta-item">Lesson 2</span>
+          <span class="meta-item">20 min</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Write a program that prints a message, run it, and be able to explain what every single line is doing.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Write a program that prints a message, run it, and be able to explain what every single line is doing.</p>
       </div>
 
       <!-- ===================== TOC ===================== -->
@@ -56,7 +47,7 @@
           <li><a href="#run">Run it yourself</a></li>
           <li><a href="#challenges">Practice challenges</a></li>
           <li><a href="#mistakes">Common mistakes</a></li>
-          <li><a href="#exercise">Project: Robot startup sequence</a></li>
+          <li><a href="#exercise">Mini-project: The robot startup sequence</a></li>
           <li><a href="#checkpoint">Checkpoint</a></li>
         </ol>
       </nav>
@@ -64,14 +55,13 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
         <p>Programming our robot mostly comes down to writing instructions like the ones on this page.
           When a driver presses a button and the intake spins, somewhere a programmer wrote a line that said
           “run this motor.” Everything you'll do for Team 2551, from motors and sensors to autonomous, is built out of
           the basics you're about to learn.</p>
 
         <div class="callout callout--why" id="warstory">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">You can learn anywhere</div>
           <div class="c-body">
             <p>One season, the captain's laptop broke halfway through the year, so he wrote the robot's code
@@ -82,7 +72,7 @@
         </div>
 
         <!-- ===================== WHAT ===================== -->
-        <h2 id="what"><span class="section-h"><span class="num">2</span> What a program actually is</span></h2>
+        <h2 id="what">What a program actually is</h2>
         <p>A <strong>program</strong> is a list of instructions that the computer follows <em>in order, from top to bottom</em>.
           You write the steps, and the computer does exactly what you said, no more and no less.</p>
         <p>Computers don't understand English. They understand a very precise, picky language. We'll write in
@@ -90,24 +80,18 @@
           spelling. That feels fussy at first, but it's what makes it reliable: the same code does the same thing every time.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Mental model</div>
           <div class="c-body"><p>Think of yourself as writing a recipe for a very literal robot chef. It will do every step
             perfectly, but only the steps you wrote, exactly as you wrote them.</p></div>
         </div>
 
         <!-- ===================== ANATOMY ===================== -->
-        <h2 id="anatomy"><span class="section-h"><span class="num">3</span> The anatomy of a program</span></h2>
-        <p>Here is a complete, working Java program. It prints one line of text. Don't worry about memorizing it;
-          we'll walk through every piece right after.</p>
+        <h2 id="anatomy">The anatomy of a program</h2>
+        <p>Here is a complete, working Java program. It prints one line of text. Don't worry about memorizing it.
+          We'll walk through every piece right after.</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         // This line prints a message to the screen
@@ -120,17 +104,17 @@
         <div class="vocab">
           <div class="vocab-term"><dt>public class Main { … }</dt><dd>Every Java program lives inside a <strong>class</strong>, which is a named container for your code. Here it's called <code>Main</code>. The <code>{ }</code> braces hold everything that belongs to it.</dd></div>
           <div class="vocab-term"><dt>public static void main(...)</dt><dd>The <strong>main method</strong> is the <em>starting line</em>. When you run the program, the computer looks for <code>main</code> and begins there. For now, treat this exact wording as a magic spell you copy.</dd></div>
-          <div class="vocab-term"><dt>// This line prints…</dt><dd>A <strong>comment</strong>. Anything after <code>//</code> is a note for humans; the computer ignores it. Use comments to explain <em>why</em> you did something.</dd></div>
+          <div class="vocab-term"><dt>// This line prints…</dt><dd>A <strong>comment</strong>. Anything after <code>//</code> is a note for humans. The computer ignores it. Use comments to explain <em>why</em> you did something.</dd></div>
           <div class="vocab-term"><dt>System.out.println("…")</dt><dd>This is the <strong>statement</strong> that does the work: it prints whatever is inside the quotes, then moves to a new line. <code>println</code> = “print line.”</dd></div>
           <div class="vocab-term"><dt>"Hello, World!"</dt><dd>A <strong>String</strong> is text wrapped in double quotes. The quotes mark where the text starts and ends.</dd></div>
-          <div class="vocab-term"><dt>; (semicolon)</dt><dd>Ends a statement, like a period ends a sentence. Almost every line of Java instruction ends with one. Forgetting it is the #1 beginner error.</dd></div>
+          <div class="vocab-term"><dt><code>;</code> (semicolon)</dt><dd>Ends a statement, like a period ends a sentence. Almost every line of Java instruction ends with one. Forgetting it is the #1 beginner error.</dd></div>
         </div>
 
         <p>So in plain English, the program says: <em>“Start here. Print the text <code>Hello, World!</code> on its own line. Done.”</em></p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">4</span> Run it yourself</span></h2>
-        <p>The panel below runs a <strong>real Java compiler</strong>. Press <b style="color:var(--accent-strong)">Run ▶</b> inside the
+        <h2 id="run">Run it yourself</h2>
+        <p>The panel below runs a <strong>real Java compiler</strong>. Press <b>Run</b> inside the
           panel to run the program. Then try changing the text inside the quotes and run it again. Make it say your name.</p>
 
         <div class="sandbox" data-compiler data-title="Live Java Sandbox" data-lang="java">
@@ -147,21 +131,20 @@ public class Main {
         </div>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">First run is slow</div>
           <div class="c-body"><p>The very first run may take a few seconds while the compiler warms up. That's normal, and later
-            runs are quick. If the panel ever won't load, use <strong>“Open in new tab ↗”</strong> and paste the code there.</p></div>
+            runs are quick. If the panel ever won't load, use <strong>“Open compiler ↗”</strong> and paste the code there.</p></div>
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">5</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
         <p>It's easy to read code and think you understand it. These quick challenges check whether you do.</p>
 
         <!-- Predict output -->
         <div class="challenge" data-kind="text"
-             data-win="Exactly. print() stays on the same line; only println() moves to a new line, so it's all one line."
+             data-win="Exactly. print() stays on the same line. Only println() moves to a new line, so it's all one line."
              data-lose="Look closely: print() does NOT add a new line, only println() does. The three pieces sit on one line.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">What gets printed?</span></div>
+          <div class="challenge-head"><span class="ch-title">What gets printed?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Read carefully and note which lines use <code>print</code> vs <code>println</code>:</p>
             <pre class="fib">System.out.print("Penguin ");
@@ -170,7 +153,7 @@ System.out.println("!");</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the exact output…" data-answer="Penguin Empire!" aria-label="Your predicted output" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show explanation</summary>
@@ -184,7 +167,7 @@ System.out.println("!");</pre>
         <div class="challenge" data-kind="fib"
              data-win="That compiles! You named the container and called the print-line method correctly."
              data-lose="Close. Every program lives in a class, and the method that prints a line is println.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Complete the program</span></div>
+          <div class="challenge-head"><span class="ch-title">Complete the program</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Make this program print <code>I am robot 2551</code>. Click each dashed box and type the missing word.</p>
 <pre class="fib">public <span class="blank" data-answer="class"></span> Robot {
@@ -202,14 +185,14 @@ System.out.println("!");</pre>
 
         <!-- MCQ -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Punctuation check</span></div>
+          <div class="challenge-head"><span class="ch-title">Punctuation check</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">In Java, almost every instruction (statement) must end with a…</p>
             <div class="options">
               <label class="option" data-explain="A period separates parts of a name, like System.out.println. It never ends a statement."><input type="radio" name="q-semi" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">period <code>.</code></span></label>
               <label class="option" data-explain="Java ignores line breaks completely. Without the semicolon it can't tell where your statement ends."><input type="radio" name="q-semi" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">nothing, new lines are enough</span></label>
               <label class="option" data-explain="Commas separate items in a list or arguments in a call. They don't end a statement."><input type="radio" name="q-semi" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">comma <code>,</code></span></label>
-              <label class="option" data-correct data-explain="Yes. The semicolon ; ends a statement, like a period ends a sentence."><input type="radio" name="q-semi" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">semicolon <code>;</code></span></label>
+              <label class="option" data-correct data-explain="Yes. The semicolon ends a statement, like a period ends a sentence."><input type="radio" name="q-semi" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">semicolon <code>;</code></span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -217,35 +200,25 @@ System.out.println("!");</pre>
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">6</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Missing semicolon.</strong> <code>System.out.println("Hi")</code> with no <code>;</code> won't compile. The error usually points at the <em>next</em> line, which is confusing, so check the line above it too.</li>
-              <li><strong>Capitalization matters.</strong> Java is case-sensitive: <code>System</code> ≠ <code>system</code>, and <code>println</code> ≠ <code>Println</code>. Spelling and case must match exactly.</li>
-              <li><strong>Unmatched quotes or braces.</strong> Every <code>"</code> needs a closing <code>"</code>, and every <code>{</code> needs a <code>}</code>. Editors help by highlighting the partner.</li>
-              <li><strong>print vs println.</strong> Use <code>println</code> when you want each message on its own line.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Missing semicolon.</strong> <code>System.out.println("Hi")</code> with no <code>;</code> won't compile. The error usually points at the <em>next</em> line, which is confusing, so check the line above it too.</li>
+          <li><strong>Capitalization matters.</strong> Java is case-sensitive: <code>System</code> ≠ <code>system</code>, and <code>println</code> ≠ <code>Println</code>. Spelling and case must match exactly.</li>
+          <li><strong>Unmatched quotes or braces.</strong> Every <code>"</code> needs a closing <code>"</code>, and every <code>{</code> needs a <code>}</code>. Editors help by highlighting the partner.</li>
+          <li><strong>print vs println.</strong> Use <code>println</code> when you want each message on its own line.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Mini-project</div>
-              <h3>The Robot Startup Sequence</h3>
-            </div>
+            <h3>Mini-project: The robot startup sequence</h3>
           </div>
           <div class="exercise-body">
             <p>When a real robot powers on, it prints status messages to the Driver Station console so the team
               knows what's happening. You'll recreate that using only what you learned this lesson.</p>
             <p class="challenge-prompt"><strong>Your task:</strong> make the program below print exactly these four lines, in order:</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">expected output</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Expected output</span></div>
 <pre><code class="language-text">Booting Penguin Empire 2551...
 Intake subsystem: OK
 Drivetrain subsystem: OK
@@ -272,7 +245,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Stuck? Reveal one possible solution</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         // Print the robot's startup status, one line at a time
@@ -293,13 +266,12 @@ public class Main {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 3</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Where does a Java program start running?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Where does a Java program start running?</div>
               <div class="options">
                 <label class="option" data-explain="The first line declares the class, but running doesn't start there. Java goes looking for main."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The very first line of the file</span></label>
                 <label class="option" data-correct data-explain="Right. Execution begins in the main method, which isn't necessarily the first line."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Inside the <code>main</code> method</span></label>
@@ -307,7 +279,7 @@ public class Main {
               </div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does <code>//</code> do?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does <code>//</code> do?</div>
               <div class="options">
                 <label class="option" data-explain="That's a single slash. Two slashes in a row mean something completely different: a comment."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Divides the number before it by the one after</span></label>
                 <label class="option" data-correct data-explain="Correct. // starts a comment, which is for humans only. The computer ignores it."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Starts a comment the computer ignores</span></label>
@@ -315,20 +287,20 @@ public class Main {
               </div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Which one prints text <em>and then moves to a new line</em>?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Which one prints text <em>and then moves to a new line</em>?</div>
               <div class="options">
                 <label class="option" data-explain="print() writes the text but stays put, so whatever prints next continues on the same line."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>System.out.print(...)</code></span></label>
                 <label class="option" data-correct data-explain="Yes. println means print line, so it adds the new line after."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>System.out.println(...)</code></span></label>
                 <label class="option" data-explain="They differ by exactly one thing: println adds the new line at the end, print doesn't."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">They are exactly the same</span></label>
               </div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Nice work. You wrote and ran real code.</b><span>Mark this lesson done to track your progress. The next lesson is on the way; check the curriculum for what's coming.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -336,8 +308,9 @@ public class Main {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

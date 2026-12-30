@@ -79,10 +79,10 @@ window.COURSE = {
           id: "j6", num: "J6", title: "Capstone Project",
           sub: "Put it all together before touching a robot. Four stages, one growing program.",
           lessons: [
-            { id: "j-kitchen-1", t: "Alice's Kitchen 1 · Meet Alice", ready: true, href: "/lessons/java/kitchen-1.html", dur: "45 min", diff: "Project" },
-            { id: "j-kitchen-2", t: "Alice's Kitchen 2 · The Kitchen Grid", ready: true, href: "/lessons/java/kitchen-2.html", dur: "50 min", diff: "Project" },
-            { id: "j-kitchen-3", t: "Alice's Kitchen 3 · Appliances & Inventory", ready: true, href: "/lessons/java/kitchen-3.html", dur: "60 min", diff: "Project" },
-            { id: "j-kitchen-4", t: "Alice's Kitchen 4 · Recipes & Health", ready: true, href: "/lessons/java/kitchen-4.html", dur: "60 min", diff: "Project" },
+            { id: "j-kitchen-1", t: "Alice's Kitchen 1: Meet Alice", ready: true, href: "/lessons/java/kitchen-1.html", dur: "45 min", diff: "Project" },
+            { id: "j-kitchen-2", t: "Alice's Kitchen 2: The Kitchen Grid", ready: true, href: "/lessons/java/kitchen-2.html", dur: "50 min", diff: "Project" },
+            { id: "j-kitchen-3", t: "Alice's Kitchen 3: Appliances & Inventory", ready: true, href: "/lessons/java/kitchen-3.html", dur: "60 min", diff: "Project" },
+            { id: "j-kitchen-4", t: "Alice's Kitchen 4: Recipes & Health", ready: true, href: "/lessons/java/kitchen-4.html", dur: "60 min", diff: "Project" },
           ],
         },
       ],
@@ -105,7 +105,7 @@ window.COURSE = {
           id: "u1", num: "1", title: "The Robot's Body",
           sub: "Hardware & wiring: how signals travel through the robot.",
           lessons: [
-            { id: "frc-roborio-radio-can", t: "RoboRIO, Radio & the CAN Bus", ready: true, href: "/lessons/frc/roborio-radio-can.html", dur: "20 min", diff: "Beginner" },
+            { id: "frc-roborio-radio-can", t: "Systemcore, Radio & the CAN Bus", ready: true, href: "/lessons/frc/roborio-radio-can.html", dur: "20 min", diff: "Beginner" },
             { id: "frc-motors", t: "Motors & Motor Controllers", ready: true, href: "/lessons/frc/motors.html", dur: "20 min", diff: "Beginner" },
           ],
         },
@@ -113,7 +113,7 @@ window.COURSE = {
           id: "u2", num: "2", title: "The Toolchain",
           sub: "What to install and why.",
           lessons: [
-            { id: "frc-game-tools", t: "FRC Game Tools & Driver Station", ready: true, href: "/lessons/frc/game-tools.html", dur: "20 min", diff: "Beginner" },
+            { id: "frc-game-tools", t: "FIRST Driver Station", ready: true, href: "/lessons/frc/game-tools.html", dur: "20 min", diff: "Beginner" },
             { id: "frc-wpilib-vscode", t: "WPILib + VS Code", ready: true, href: "/lessons/frc/wpilib-vscode.html", dur: "20 min", diff: "Beginner" },
             { id: "frc-vendordeps", t: "Vendor Libraries (REVLib)", ready: true, href: "/lessons/frc/vendordeps.html", dur: "15 min", diff: "Beginner" },
             { id: "frc-vendor-clients", t: "REV & CTRE Hardware Clients", ready: true, href: "/lessons/frc/vendor-clients.html", dur: "20 min", diff: "Beginner" },
@@ -133,7 +133,7 @@ window.COURSE = {
           id: "u4", num: "4", title: "Moving a Motor",
           sub: "Your first robot output.",
           lessons: [
-            { id: "frc-moving-a-motor", t: "Moving a Motor with motor.set()", ready: true, href: "/lessons/frc/moving-a-motor.html", dur: "25 min", diff: "Beginner" },
+            { id: "frc-moving-a-motor", t: "Moving a Motor with motor.setThrottle()", ready: true, href: "/lessons/frc/moving-a-motor.html", dur: "25 min", diff: "Beginner" },
           ],
         },
         {
@@ -209,21 +209,21 @@ window.COURSE = {
 
   /* ---- Reference section (not lessons — never counted in progress) ------ */
   resources: [
-    { id: "ref-java", t: "Java Syntax Cheat-Sheet", href: "/reference/java", ready: true,
+    { id: "ref-java", t: "Java Syntax Cheat-Sheet", href: "/reference/java.html", ready: true,
       sub: "Every bit of syntax from Phase 1, on one page." },
-    { id: "ref-wpilib", t: "WPILib Cheat-Sheet", href: "/reference/wpilib", ready: true,
+    { id: "ref-wpilib", t: "WPILib Cheat-Sheet", href: "/reference/wpilib.html", ready: true,
       sub: "Motors, encoders, PID, commands, bindings: the competition quick-reference." },
-    { id: "ref-glossary", t: "Glossary", href: "/reference/glossary", ready: true,
+    { id: "ref-glossary", t: "Glossary", href: "/reference/glossary.html", ready: true,
       sub: "Every term in the course, defined in one sentence." },
-    { id: "ref-docs", t: "Official Docs Index", href: "/reference/docs", ready: true,
+    { id: "ref-docs", t: "Official Docs Index", href: "/reference/docs.html", ready: true,
       sub: "WPILib, REV, CTRE, Limelight, PathPlanner, and what to re-check each season." },
   ],
 
   /* ---- Phase exams ------------------------------------------------------ */
   exams: [
-    { id: "exam-java", t: "Phase 1 Exam · Java & OOP", href: "/exam/java", trackId: "java", ready: true,
+    { id: "exam-java", t: "Phase 1 Exam · Java & OOP", href: "/exam/java.html", trackId: "java", ready: true,
       sub: "Prove you're ready for robot code." },
-    { id: "exam-frc", t: "Phase 2 Exam · FRC Robot Programming", href: "/exam/frc", trackId: "frc", ready: true,
+    { id: "exam-frc", t: "Phase 2 Exam · FRC Robot Programming", href: "/exam/frc.html", trackId: "frc", ready: true,
       sub: "Prove you're ready for build season." },
   ],
 };
@@ -252,10 +252,43 @@ window.COURSE.readyResources = function () {
 window.COURSE.examFor = function (trackId) {
   return (this.exams || []).find((e) => e.trackId === trackId) || null;
 };
+// The dashboard and moderator roster follow the same sequence. Exams sit
+// between phases without adding to the lesson totals.
+window.COURSE.activities = function () {
+  const lessons = this.readyList();
+  return this.tracks.flatMap(({ id }) => {
+    const phase = lessons.filter((l) => l.trackId === id);
+    const exam = this.examFor(id);
+    if (exam?.ready) phase.push({ ...exam, isExam: true });
+    return phase;
+  });
+};
+window.COURSE.nextActivity = function (done, examComplete) {
+  return this.activities().find((a) => a.isExam ? !examComplete(a.trackId) : !done[a.id]) || null;
+};
 window.COURSE.counts = function () {
   return this.tracks.map((tr) => ({
     id: tr.id,
     units: tr.units.length,
     lessons: tr.units.reduce((n, u) => n + u.lessons.length, 0),
   }));
+};
+
+// Each earned score is a separate progress item. Taking the maximum keeps an
+// offline retry on one computer from erasing a better result on another.
+window.COURSE.examResult = function (track, readSteps) {
+  const best = (part, max) => {
+    const valid = readSteps("exam." + track + "." + part)
+      .filter((n) => Number.isInteger(n) && n >= 0 && n <= max);
+    return valid.length ? Math.max(...valid) : null;
+  };
+  const sections = [1, 2, 3, 4].map((n) => best("s" + n, 5));
+  const coding = [21, 22, 23, 24, 25].map((n) => best("q" + n, 1));
+  const marked = coding.filter((n) => n !== null);
+  const attempted = sections.filter((n) => n !== null).length * 5 + marked.length;
+  const sum = (values) => values.reduce((total, n) => total + (n ?? 0), 0);
+  const score = sum(sections) + sum(marked);
+  sections.push(marked.length === 5 ? sum(marked) : null);
+  const next = sections.indexOf(null);
+  return { sections, coding, attempted, score, complete: next === -1, next: next === -1 ? null : next + 1 };
 };

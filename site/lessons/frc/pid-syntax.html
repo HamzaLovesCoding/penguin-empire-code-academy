@@ -6,14 +6,15 @@
   <title>PIDController in Code · Penguin Empire 2551</title>
   <meta name="description" content="WPILib's PIDController class: the constructor, calculate(measurement, setpoint), setTolerance and atSetpoint, reset, and the argument swap that silently drives your mechanism the wrong way." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-pid-syntax">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 6 · Closed-Loop Control</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 6</span>
         <h1 class="lesson-title">PIDController in Code</h1>
         <p class="lesson-lede">You already wrote a working controller by hand. This lesson swaps it for the class
           every other FRC programmer uses, so you can read their code and they can read yours.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: The Tuning Recipe</span>
+          <span class="meta-item">Unit 6</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: The Tuning Recipe</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Replace a hand-written P controller with WPILib's <code>PIDController</code>, and use
-            <code>atSetpoint()</code> to know when the mechanism has arrived.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Replace a hand-written P controller with WPILib's <code>PIDController</code>, and use
+          <code>atSetpoint()</code> to know when the mechanism has arrived.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -68,10 +60,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">The technique this team dropped, and why</div>
           <div class="c-body">
             <p>Motion profiling is a more sophisticated way of moving a mechanism. Instead of reacting to the error
@@ -87,7 +78,7 @@
         </div>
 
         <!-- ===================== WORTH ===================== -->
-        <h2 id="worth"><span class="section-h"><span class="num">2</span> What the class gives you</span></h2>
+        <h2 id="worth">What the class gives you</h2>
         <p>You wrote a working P controller in four lines last lesson. The honest first question is why bother with
           a class at all.</p>
 
@@ -109,22 +100,21 @@
           who can read what you wrote. On this team that is all four, so use the class.</p>
 
         <!-- ===================== SYNTAX ===================== -->
-        <h2 id="syntax"><span class="section-h"><span class="num">3</span> The verified syntax</span></h2>
+        <h2 id="syntax">The verified syntax</h2>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">Verified syntax · WPILib</div>
+          <div class="c-title">Verified WPILib syntax</div>
           <div class="c-body">
             <div class="code with-lines">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.math.controller.PIDController;
+              <div class="code-head"><span class="code-file">Arm.java</span></div>
+<pre><code class="language-java">import org.wpilib.math.controller.PIDController;
 
 // Three doubles, in this order: kP, kI, kD
 PIDController pid = new PIDController(0.05, 0.0, 0.0);
 
-double current = motor.getEncoder().getPosition();
+double current = motor.getEncoder().getPosition().get();
 double output  = pid.calculate(current, 50.0);   // (measurement, setpoint)
-motor.set(output);                               // a percent output, same as Unit 4</code></pre>
+motor.setThrottle(output);                               // a percent output, same as Unit 4</code></pre>
             </div>
           </div>
         </div>
@@ -134,9 +124,9 @@ motor.set(output);                               // a percent output, same as Un
           <li><b>The constructor takes three doubles</b> in the order <code>kP</code>, <code>kI</code>,
             <code>kD</code>. There are no names attached, only positions. Get the order wrong and it compiles
             perfectly and behaves strangely.</li>
-          <li><b><code>calculate</code> takes the measurement first and the setpoint second.</b> Section 4 is about
-            what happens when you get that backwards, because it is the most common mistake on this page.</li>
-          <li><b>The output goes straight into <code>set()</code>.</b> This is where Units 4, 5 and 6 join up.
+          <li><b><code>calculate</code> takes the measurement first and the setpoint second.</b> Getting that backwards is
+            the most common mistake on this page. See <a href="#order">The argument order trap</a>.</li>
+          <li><b>The output goes straight into <code>setThrottle()</code>.</b> This is where Units 4, 5 and 6 join up.
             Encoder reading in, percent output out.</li>
           <li><b>It still returns numbers outside the motor's range.</b> Adopting the class does not remove your
             clamp.</li>
@@ -145,8 +135,8 @@ motor.set(output);                               // a percent output, same as Un
         <p>Here is the same thing with PenguinBot's real numbers and the clamp Unit 6 has drilled into you.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.math.controller.PIDController;
+          <div class="code-head"><span class="code-file">Arm.java</span></div>
+<pre><code class="language-java">import org.wpilib.math.controller.PIDController;
 
 // One controller, created once, tuned in the previous lesson.
 private final PIDController armPid = new PIDController(0.2, 0.0, 0.0);
@@ -158,7 +148,6 @@ public void moveToward(double setpoint) {
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">The class has never heard of the 80 percent rule</div>
           <div class="c-body"><p>With <code>kP = 0.2</code> and the arm stowed at 0.0 rotations, the error is 9.0
             and <code>calculate</code> returns <strong>1.8</strong>. That is 180 percent output. WPILib will not warn
@@ -168,21 +157,21 @@ public void moveToward(double setpoint) {
         </div>
 
         <!-- ===================== ORDER ===================== -->
-        <h2 id="order"><span class="section-h"><span class="num">4</span> The argument order trap</span></h2>
+        <h2 id="order">The argument order trap</h2>
         <p><code>calculate(measurement, setpoint)</code>. Measurement first. Target second.</p>
         <p>Both arguments are <code>double</code>, so swapping them compiles without a warning. What it does is flip
           the sign of the error, which flips the sign of every output, which means the controller drives the
           mechanism <strong>away</strong> from the target. And because the mechanism is moving away, the error grows,
           so the output grows, so it never turns around.</p>
-        <p>You will run this in the sandbox in section 8. The arm ends up at minus 178 with the motor still pinned at
+        <p>You will run this in the sandbox under <a href="#run">Run it, then break it on purpose</a>. The arm ends up at minus 178 with the motor still pinned at
           full reverse.</p>
 
         <!-- ===================== TOLERANCE ===================== -->
-        <h2 id="tolerance"><span class="section-h"><span class="num">5</span> Tolerance and atSetpoint</span></h2>
+        <h2 id="tolerance">Tolerance and atSetpoint</h2>
         <p>Two calls turn "how far off am I" into a yes or no answer.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">pid.setTolerance(0.25);        // rotations. what counts as arrived
 
 double output = pid.calculate(getPosition(), 9.0);
@@ -193,7 +182,6 @@ if (pid.atSetpoint()) {        // true when the last calculate saw an error insi
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p><code>setTolerance</code>, <code>atSetpoint</code> and <code>reset</code> are not in
             our curriculum's verified syntax boxes, which only cover the constructor and
@@ -204,7 +192,6 @@ if (pid.atSetpoint()) {        // true when the last calculate saw an error insi
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Remember this call, because Unit 7 needs it</div>
           <div class="c-body"><p><code>atSetpoint()</code> is going to become a command's <code>isFinished()</code>,
             unchanged, in the very next unit. Every mechanism that has to finish before the next step can begin uses
@@ -217,7 +204,7 @@ if (pid.atSetpoint()) {        // true when the last calculate saw an error insi
           its way straight past.</p>
 
         <!-- ===================== RESET ===================== -->
-        <h2 id="reset"><span class="section-h"><span class="num">6</span> reset and stale state</span></h2>
+        <h2 id="reset">reset and stale state</h2>
         <p>A <code>PIDController</code> remembers things between calls. It keeps the accumulated integral and the
           previous error, because it needs both to compute I and D.</p>
         <p>That memory is a problem when you reuse the controller. Suppose you send the arm up, interrupt it halfway,
@@ -225,7 +212,7 @@ if (pid.atSetpoint()) {        // true when the last calculate saw an error insi
           the object, and the first output of the second attempt jumps for no reason you can see in the code.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">// Call this once when a move BEGINS, not every cycle.
 public void startMove() {
     pid.reset();      // clears the accumulated integral and the previous error
@@ -236,15 +223,14 @@ public void startMove() {
           behaviour starts" gets a proper name, and it is <code>initialize()</code>.</p>
 
         <!-- ===================== WHERE ===================== -->
-        <h2 id="where"><span class="section-h"><span class="num">7</span> Where the controller lives</span></h2>
+        <h2 id="where">Where the controller lives</h2>
         <p>One <code>PIDController</code> per mechanism, created once, stored in a field.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Never construct one inside a method that runs every cycle</div>
           <div class="c-body">
             <div class="code with-lines">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">wrong</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Wrong</span></div>
 <pre><code class="language-java">public void moveToward(double setpoint) {
     PIDController pid = new PIDController(0.2, 0.0, 0.0);   // WRONG
     setSpeed(pid.calculate(getPosition(), setpoint));
@@ -260,10 +246,9 @@ public void startMove() {
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">8</span> Run it, then break it on purpose</span></h2>
+        <h2 id="run">Run it, then break it on purpose</h2>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">Sim units again</div>
           <div class="c-body"><p>PenguinSim works in degrees, so the sandbox targets 50.0 with a gain of 0.02 and a
             tolerance of 1.0. PenguinBot's real arm targets 9.0 rotations with a gain of 0.2 and a tolerance of 0.25,
@@ -273,8 +258,9 @@ public void startMove() {
         <div class="sandbox" data-compiler data-sim data-title="PIDController">
           <script type="text/x-java" class="sb-src">
 // Real robot code would start with:
-//   import edu.wpi.first.math.controller.PIDController;
+//   import org.wpilib.math.controller.PIDController;
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Main {
@@ -282,16 +268,16 @@ public class Main {
         final double TARGET  = 50.0;   // the arm's scoring setpoint
         final double MAX_OUT = 0.8;    // the 80 percent rule. the controller does NOT know it
 
-        SparkMax arm = new SparkMax(3, MotorType.kBrushless);
+        SparkMax arm = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
         PIDController pid = new PIDController(0.02, 0.0, 0.0);   // kP, kI, kD  <-- CHANGE ME
         pid.setTolerance(1.0);
 
         for (int tick = 1; tick <= 120; tick++) {
-            double position = arm.getEncoder().getPosition();
+            double position = arm.getEncoder().getPosition().get();
             double raw      = pid.calculate(position, TARGET);       // (measurement, setpoint)
             double output   = Math.max(-MAX_OUT, Math.min(MAX_OUT, raw));
-            arm.set(output);
+            arm.setThrottle(output);
 
             PenguinSim.step();
 
@@ -300,7 +286,7 @@ public class Main {
                                   tick, position, raw, output, pid.atSetpoint());
             }
             if (pid.atSetpoint()) {
-                arm.set(0);
+                arm.setThrottle(0);
                 System.out.println("arrived at tick " + tick + ", stopping");
                 break;
             }
@@ -311,7 +297,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
 tick   1   pos   0.00   raw   1.00   out  0.80   atSetpoint false
 tick   2   pos   0.19   raw   1.00   out  0.80   atSetpoint false
@@ -327,11 +313,11 @@ arrived at tick 68, stopping</code></pre>
           and the clamp cuts it to 0.80. By tick 15 the controller is asking for 0.75, which is under the limit, so
           the two columns agree from there on. That is the clamp doing its job and then getting out of the way.</p>
 
-        <h3>Experiment 1 · swap the arguments</h3>
+        <h3>Experiment 1: swap the arguments</h3>
         <p>Change <code>pid.calculate(position, TARGET)</code> to <code>pid.calculate(TARGET, position)</code>. It
           compiles.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>tick   1   pos   0.00   raw  -1.00   out -0.80   atSetpoint false
 tick  30   pos -34.95   raw  -1.70   out -0.80   atSetpoint false
 tick  60   pos -82.67   raw  -2.65   out -0.80   atSetpoint false
@@ -343,23 +329,23 @@ tick 120   pos -178.67   raw  -4.57   out -0.80   atSetpoint false</code></pre>
           there is no point at which this recovers. On a real robot this is a mechanism driving into its hard stop at
           full power and staying there.</p>
 
-        <h3>Experiment 2 · use an untuned gain</h3>
+        <h3>Experiment 2: use an untuned gain</h3>
         <p>Set the gain to <code>0.005</code>. The loop runs all 120 ticks, <code>atSetpoint</code> stays false the
           whole time, and the "arrived" line never prints. The class does not rescue a bad number. It only does the
           arithmetic.</p>
 
-        <h3>Experiment 3 · delete the clamp</h3>
-        <p>Replace <code>output</code> with <code>raw</code> in the call to <code>arm.set()</code>. At this gain the
+        <h3>Experiment 3: delete the clamp</h3>
+        <p>Replace <code>output</code> with <code>raw</code> in the call to <code>arm.setThrottle()</code>. At this gain the
           simulator immediately reports being commanded outside the legal range, and the fried-motor warning from
           Unit 4 fires.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">9</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="fib"
              data-win="Tuned gain, calculate, and PenguinBot's scoring setpoint. That is all of the API you need this season."
              data-lose="The gain is the 0.2 you tuned last lesson. The method is calculate, and its arguments are measurement first, setpoint second, which is 9.0 rotations for the arm.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The verified syntax</span></div>
+          <div class="challenge-head"><span class="ch-title">The verified syntax</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete PenguinBot's arm controller.</p>
 <pre class="fib">PIDController pid = new PIDController(<span class="blank" data-answer="0.2|0.20"></span>, 0.0, 0.0);
@@ -375,7 +361,7 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
         <div class="challenge" data-kind="text"
              data-win="The wrong way, and it never turns around. Swapping the arguments flips the sign of every output, and because the arm is now moving away from the target the error grows, so the output grows too."
              data-lose="The wrong way. calculate works out setpoint minus measurement, so swapping the two flips the sign of every output. It compiles perfectly, which is what makes it nasty.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Swapped arguments</span></div>
+          <div class="challenge-head"><span class="ch-title">Swapped arguments</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You write <code>pid.calculate(TARGET, position)</code> by mistake. The arm
               starts at 0.0 and the target is above it. Which way does the arm move?</p>
@@ -388,7 +374,7 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">What comes back</span></div>
+          <div class="challenge-head"><span class="ch-title">What comes back</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">PenguinBot's arm is stowed at 0.0 rotations, the setpoint is 9.0, and the
               gain is 0.2. What does <code>calculate</code> return on the first call?</p>
@@ -404,7 +390,7 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Where does it live</span></div>
+          <div class="challenge-head"><span class="ch-title">Where does it live</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Where should the <code>PIDController</code> object be created?</p>
             <div class="options">
@@ -419,7 +405,7 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why reset</span></div>
+          <div class="challenge-head"><span class="ch-title">Why reset</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why call <code>reset()</code> when an arm move starts?</p>
             <div class="options">
@@ -434,38 +420,28 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">10</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking the controller moves the motor.</strong> It returns a number. You still call
-                <code>set()</code>, and you still clamp first.</li>
-              <li><strong>Putting the setpoint first.</strong> Measurement first, setpoint second. It compiles either
-                way and only one of them works.</li>
-              <li><strong>Expecting the class to replace tuning.</strong> It does the arithmetic. The numbers are
-                still yours and they still describe your mechanism.</li>
-              <li><strong>Constructing a controller every cycle.</strong> That throws away exactly the state that
-                makes I, D and <code>atSetpoint()</code> work, and nothing warns you.</li>
-              <li><strong>Reading <code>atSetpoint()</code> as "the mechanism has stopped."</strong> It means the
-                last <code>calculate()</code> saw a small error. A fast arm can be inside tolerance while sailing
-                straight through.</li>
-              <li><strong>Getting the constructor order wrong.</strong> <code>kP</code>, <code>kI</code>,
-                <code>kD</code>. Putting a gain in the I slot that belonged in the P slot gives you a mechanism that
-                winds up and takes off.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Thinking the controller moves the motor.</strong> It returns a number. You still call
+            <code>setThrottle()</code>, and you still clamp first.</li>
+          <li><strong>Putting the setpoint first.</strong> Measurement first, setpoint second. It compiles either
+            way and only one of them works.</li>
+          <li><strong>Expecting the class to replace tuning.</strong> It does the arithmetic. The numbers are
+            still yours and they still describe your mechanism.</li>
+          <li><strong>Constructing a controller every cycle.</strong> That throws away exactly the state that
+            makes I, D and <code>atSetpoint()</code> work, and nothing warns you.</li>
+          <li><strong>Reading <code>atSetpoint()</code> as "the mechanism has stopped."</strong> It means the
+            last <code>calculate()</code> saw a small error. A fast arm can be inside tolerance while sailing
+            straight through.</li>
+          <li><strong>Getting the constructor order wrong.</strong> <code>kP</code>, <code>kI</code>,
+            <code>kD</code>. Putting a gain in the I slot that belonged in the P slot gives you a mechanism that
+            winds up and takes off.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>The arm goes closed-loop for real</h3>
-            </div>
+            <h3>Project: The arm goes closed-loop for real</h3>
           </div>
           <div class="exercise-body">
             <p>Your <code>Arm</code> has a hand-written controller, a tuned gain, a homing routine and an
@@ -483,17 +459,18 @@ double output = pid.<span class="blank" data-answer="calculate"></span>(arm.getP
                 Notice how much of the controller code has to change.</li>
             </ol>
 
-            <div class="sandbox" data-compiler data-sim data-title="Your turn: Arm with PIDController">
+            <div class="sandbox" data-compiler data-starter data-sim data-title="Your turn: Arm with PIDController">
               <script type="text/x-java" class="sb-src">
 // On a real robot:
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
-//   import edu.wpi.first.math.controller.PIDController;
+//   import org.wpilib.math.controller.PIDController;
 
 public class Main {
 
     static class Arm {
-        private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+        private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
         // bonus: a follower on CAN ID 4
 
         public  static final double SCORE_POSITION  = 50.0;
@@ -506,7 +483,7 @@ public class Main {
         // 1) one PIDController field, gain 0.02, and setTolerance in the constructor
 
 
-        public double getPosition() { return pivot.getEncoder().getPosition(); }
+        public double getPosition() { return pivot.getEncoder().getPosition().get(); }
         public boolean isHomed()    { return homed; }
 
         public void home() {
@@ -563,7 +540,7 @@ public class Main {
 
             <p>Working code prints this:</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
 [sim] SparkMax on CAN ID 4 (kBrushless) is alive.
 Raising to score:
@@ -583,14 +560,15 @@ Stowing:
               <div class="reveal-body">
                 <p>Real-robot version, with real imports and PenguinBot's numbers in rotations.</p>
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java · solution</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import edu.wpi.first.math.controller.PIDController;
+import org.wpilib.math.controller.PIDController;
 
 public class Arm {
-    private final SparkMax pivot    = new SparkMax(3, MotorType.kBrushless);
-    private final SparkMax follower = new SparkMax(4, MotorType.kBrushless);   // bonus
+    private final SparkMax pivot    = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
+    private final SparkMax follower = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);   // bonus
 
     public  static final double SCORE_POSITION  = 9.0;    // rotations
     public  static final double STOWED_POSITION = 0.0;
@@ -606,7 +584,7 @@ public class Arm {
         pid.setTolerance(TOLERANCE);
     }
 
-    public double getPosition() { return pivot.getEncoder().getPosition(); }
+    public double getPosition() { return pivot.getEncoder().getPosition().get(); }
     public boolean isHomed()    { return homed; }
     public boolean atSetpoint() { return pid.atSetpoint(); }
 
@@ -617,13 +595,13 @@ public class Arm {
 
     public void setSpeed(double speed) {
         double safe = Math.max(-MAX_OUTPUT, Math.min(MAX_OUTPUT, speed));
-        pivot.set(safe);
-        follower.set(safe);      // bonus: two motors, one method
+        pivot.setThrottle(safe);
+        follower.setThrottle(safe);      // bonus: two motors, one method
     }
 
     public void stop() {
-        pivot.set(0);
-        follower.set(0);
+        pivot.setThrottle(0);
+        follower.setThrottle(0);
     }
 
     // Call once when a move BEGINS. Clears stale integral and previous error.
@@ -653,7 +631,6 @@ public class Arm {
                 </ul>
 
                 <div class="callout callout--tip">
-                  <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
                   <div class="c-title">Look at the shape of what you just wrote</div>
                   <div class="c-body">
                     <ul>
@@ -677,13 +654,12 @@ public class Arm {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What order does the <code>PIDController</code> constructor take its arguments?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What order does the <code>PIDController</code> constructor take its arguments?</div>
               <div class="options">
                 <label class="option" data-explain="Reversed. It compiles and gives you a controller with the D gain doing P's job."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">kD, kI, kP</span></label>
                 <label class="option" data-explain="None of those are constructor arguments. The setpoint goes to calculate and the tolerance goes to setTolerance."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">setpoint, tolerance, gain</span></label>
@@ -693,17 +669,17 @@ public class Arm {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does <code>calculate(current, setpoint)</code> return?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does <code>calculate(current, setpoint)</code> return?</div>
               <div class="options">
                 <label class="option" data-explain="It does not move anything and it does not predict a position. It returns a command for the motor."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The new position of the mechanism</span></label>
                 <label class="option" data-explain="The error is an input to the calculation, not its result. You can get it separately with getPositionError."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The error between the two values</span></label>
                 <label class="option" data-explain="That is atSetpoint, which is a separate call and returns a boolean."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Whether you have arrived yet</span></label>
-                <label class="option" data-correct data-explain="Correct, and it may well be outside the range a motor accepts, which is why you clamp it before passing it on."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An output to pass to <code>motor.set()</code></span></label>
+                <label class="option" data-correct data-explain="Correct, and it may well be outside the range a motor accepts, which is why you clamp it before passing it on."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An output to pass to <code>motor.setThrottle()</code></span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> You accidentally write <code>calculate(setpoint, measurement)</code>. What happens?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> You accidentally write <code>calculate(setpoint, measurement)</code>. What happens?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, and it gets worse over time. As the mechanism moves further away the error grows, so the wrong-way output grows too."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It compiles and drives away from the target</span></label>
                 <label class="option" data-explain="Nothing throws. The mechanism moves, confidently, in the wrong direction."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It throws an exception at runtime</span></label>
@@ -713,7 +689,7 @@ public class Arm {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Why create the <code>PIDController</code> once as a field?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Why create the <code>PIDController</code> once as a field?</div>
               <div class="options">
                 <label class="option" data-explain="Object creation is not the concern here. The concern is what gets thrown away with the old object."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Constructing objects every cycle is slow</span></label>
                 <label class="option" data-explain="Gains can live in a constants file. The controller itself holds live state and belongs with the mechanism."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It has to live in a constants file with the gains</span></label>
@@ -723,7 +699,7 @@ public class Arm {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why did this team stop using motion profiling?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why did this team stop using motion profiling?</div>
               <div class="options">
                 <label class="option" data-explain="It works, and plenty of teams use it successfully."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It did not work on their robot</span></label>
                 <label class="option" data-explain="That was not the stated reason. The reason was about maintenance cost, not ability."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It was too advanced for new students</span></label>
@@ -732,13 +708,13 @@ public class Arm {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 6 done. The arm arrives where you tell it.</b><span>Next: the thing that calls your code every 20 ms and notices when it is finished.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -746,8 +722,9 @@ public class Arm {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

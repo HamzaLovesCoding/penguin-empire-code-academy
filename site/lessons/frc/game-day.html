@@ -6,14 +6,15 @@
   <title>At the Competition · Penguin Empire 2551</title>
   <meta name="description" content="The programmer's job at a competition: what is different at a field, the pre-match checklist, the console triage table, and what not to change between matches." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-game-day">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 12 · Game Day</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 12</span>
         <h1 class="lesson-title">At the Competition</h1>
         <p class="lesson-lede">The last lesson of the course, and it has no code in it. On game day the code is
           finished. What is left is knowing what to look at.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: everything</span>
+          <span class="meta-item">Unit 12</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: everything</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Do the programmer's job at a competition. Get the robot on the field, watch the right things, and
-            diagnose the errors you will actually see.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Do the programmer's job at a competition. Get the robot on the field, watch the right things, and
+          diagnose the errors you will actually see.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -52,12 +44,13 @@
         <ol>
           <li><a href="#why">Why this matters</a></li>
           <li><a href="#different">What is different at a competition</a></li>
-          <li><a href="#laptop">Only one laptop can do this</a></li>
+          <li><a href="#laptop">The field laptop</a></li>
           <li><a href="#checklist">The pre-match checklist</a></li>
           <li><a href="#triage">Console triage</a></li>
           <li><a href="#isolate">Isolation, faster</a></li>
           <li><a href="#change">What to change between matches</a></li>
           <li><a href="#challenges">Practice challenges</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
           <li><a href="#exercise">Project: PenguinBot's competition checklist</a></li>
           <li><a href="#closing">Closing the course</a></li>
           <li><a href="#checkpoint">Checkpoint</a></li>
@@ -67,10 +60,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Your job is not to coach the driver</div>
           <div class="c-body">
             <p>This surprises people, so it is worth saying plainly and early. During a match, the programmer's job
@@ -91,7 +83,7 @@
         </div>
 
         <!-- ===================== DIFFERENT ===================== -->
-        <h2 id="different"><span class="section-h"><span class="num">2</span> What is different at a competition</span></h2>
+        <h2 id="different">What is different at a competition</h2>
         <p>Three things, and all three of them are yours.</p>
         <ul>
           <li>The <strong>radio must be imaged at the field's setup station</strong> before you play, with a
@@ -103,7 +95,6 @@
         </ul>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>The radio imaging procedure is <strong>the most likely item on this page to have
             changed</strong>. Radio hardware and its setup flow have both moved between seasons, and so has how a
@@ -113,17 +104,15 @@
         </div>
 
         <!-- ===================== LAPTOP ===================== -->
-        <h2 id="laptop"><span class="section-h"><span class="num">3</span> Only one laptop can do this</span></h2>
-        <p>From Unit 2: the Driver Station is Windows only. The team's Macs cannot enable the robot. Three
-          consequences that bite at eight in the morning.</p>
+        <h2 id="laptop">The field laptop</h2>
+        <p>FIRST Driver Station works on several platforms at practice. Initial 2027 laptop support for the Field Management System (FMS) is Windows only. Check the event rules and test the drive station before you travel.</p>
         <ul>
-          <li>Everyone's code has to reach <strong>that</strong> laptop before the first match.</li>
+          <li><strong>Keep a tested backup of the deployed code</strong> available offline, along with the right season’s tools.</li>
           <li>That laptop has to be <strong>charged</strong>, and its charger has to be in the bag.</li>
           <li>In a pinch you can write code <strong>on it</strong>.</li>
         </ul>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Whatever you do not have, the show goes on</div>
           <div class="c-body"><p>One of this team's captains had his own laptop die mid-season and wrote code on
             the driver-station laptop for the rest of the year. The robot did not care. Neither did the code.</p>
@@ -133,7 +122,7 @@
         </div>
 
         <!-- ===================== CHECKLIST ===================== -->
-        <h2 id="checklist"><span class="section-h"><span class="num">4</span> The pre-match checklist</span></h2>
+        <h2 id="checklist">The pre-match checklist</h2>
         <p>This is the central artifact of the lesson. It expands the bring-up checklist you wrote in Unit 2 with a
           competition's constraints.</p>
 
@@ -153,7 +142,7 @@
           <li>Driver Station open. Controller assigned to port 0.</li>
           <li>Communication green.</li>
           <li>Robot Code green.</li>
-          <li>Joystick green.</li>
+          <li>Gamepad connected.</li>
           <li>Console clear of errors before the match starts.</li>
         </ol>
 
@@ -164,7 +153,6 @@
         </ol>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">During the match: watch the console, not the robot</div>
           <div class="c-body"><p>Everyone watches the robot. Every single person in the stands is watching the
             robot, and your teammates are watching it too.</p>
@@ -173,7 +161,7 @@
         </div>
 
         <!-- ===================== TRIAGE ===================== -->
-        <h2 id="triage"><span class="section-h"><span class="num">5</span> Console triage</span></h2>
+        <h2 id="triage">Console triage</h2>
         <p>This is the whole course collapsed into diagnosis, and it is what you will come back to this page for.</p>
 
         <div class="tablewrap">
@@ -183,7 +171,7 @@
               <tr><td><code>CAN ID n timed out</code></td><td>A wiring break, more often than a wrong ID</td><td>The CAN chain at and before that device</td><td>Unit 2</td></tr>
               <tr><td>Communication red</td><td>Radio still booting, or the field connection</td><td>Wait one to two minutes, then check the Ethernet</td><td>Unit 1</td></tr>
               <tr><td>Robot Code red</td><td>Code not deployed, or it crashed</td><td>Redeploy, and read the console for an exception</td><td>Unit 2</td></tr>
-              <tr><td>Joystick red</td><td>Controller not assigned</td><td>Drag it into port 0 in the Driver Station</td><td>Unit 8</td></tr>
+              <tr><td>Gamepad missing</td><td>Controller not assigned</td><td>Check the cable and assign the controller to slot 0 in the Gamepad tab</td><td>Unit 8</td></tr>
               <tr><td>All green, nothing moves</td><td>The robot is not Enabled</td><td>Enable it</td><td>Unit 2</td></tr>
               <tr><td>One mechanism dead, others fine</td><td>That device's ID or wiring</td><td>Vendor client: does it see the device at all?</td><td>Unit 2</td></tr>
               <tr><td>Auto did nothing</td><td>A step hung with no timeout, or the wrong routine selected</td><td>The chooser, then the console</td><td>Unit 11</td></tr>
@@ -194,7 +182,6 @@
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Why row one names a location</div>
           <div class="c-body"><p><code>CAN ID 16 timed out</code> reads instantly as <em>back-left steering</em>,
             with no map and nobody to ask.</p>
@@ -204,7 +191,7 @@
         </div>
 
         <!-- ===================== ISOLATE ===================== -->
-        <h2 id="isolate"><span class="section-h"><span class="num">6</span> Isolation, faster</span></h2>
+        <h2 id="isolate">Isolation, faster</h2>
         <p>The four-step procedure from Unit 2 still applies, and it matters more here than it did in the shop.</p>
 
         <div class="diagram">1. Turn the mechanism by hand with the robot off.   -> is it mechanically free?
@@ -218,7 +205,7 @@
           approach, and it is what everyone does when they are panicking.</p>
 
         <!-- ===================== CHANGE ===================== -->
-        <h2 id="change"><span class="section-h"><span class="num">7</span> What to change between matches</span></h2>
+        <h2 id="change">What to change between matches</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -231,7 +218,6 @@
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">At a competition, prefer a known-working robot over a better one</div>
           <div class="c-body"><p>An untested deploy between matches is how a working robot becomes a broken one,
             and you will not find out which you have until the match has already started.</p>
@@ -240,10 +226,10 @@
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Triage</span></div>
+          <div class="challenge-head"><span class="ch-title">Triage</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Mid-match the console prints <code>CAN ID 16 timed out</code>. This code has
               worked all weekend. What is your first move?</p>
@@ -259,7 +245,7 @@
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Role boundaries</span></div>
+          <div class="challenge-head"><span class="ch-title">Role boundaries</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">During a match the driver is lining up badly and you can see it. What do you
               do?</p>
@@ -277,11 +263,11 @@
         <div class="challenge" data-kind="order"
              data-win="Physical setup, then connection, then the indicators, then the one setting that decides the autonomous period. Then your actual job."
              data-lose="Robot placed first, because the start pose is a promise your autonomous depends on. Then the three plugs, then the three indicators, then the chooser, and then watch the console.">
-          <div class="challenge-head"><span class="ch-kind">Put in order</span><span class="ch-title">At the field</span></div>
+          <div class="challenge-head"><span class="ch-title">At the field</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Drag these into the order they happen.</p>
             <ul class="order-list">
-              <li class="order-item" data-pos="3"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></span><span>Check Communication, Robot Code and Joystick</span></li>
+              <li class="order-item" data-pos="3"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></span><span>Check the connection, Robot Code and Gamepad status</span></li>
               <li class="order-item" data-pos="1"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></span><span>Place the robot on the marked start position</span></li>
               <li class="order-item" data-pos="5"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></span><span>Watch the console during the match</span></li>
               <li class="order-item" data-pos="2"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></span><span>Plug in Ethernet, controller and power</span></li>
@@ -293,7 +279,7 @@
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Six minutes</span></div>
+          <div class="challenge-head"><span class="ch-title">Six minutes</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Autonomous did nothing last match and you are not sure why. Six minutes
               until the next one. What do you do?</p>
@@ -311,7 +297,7 @@
         <div class="challenge" data-kind="text"
              data-win="Wait. The radio takes a minute or two to come up. More field time is lost to impatience here than to any actual fault."
              data-lose="Wait one to two minutes for the radio to boot. It is the same advice as Unit 1, and it is still the most common false alarm in FRC.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Communication red</span></div>
+          <div class="challenge-head"><span class="ch-title">Communication red</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You get to the field, plug everything in, and Communication is red. Before
               touching anything, what do you do?</p>
@@ -324,37 +310,27 @@
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Coaching the driver.</strong> The drive coach coaches. You watch the console and answer
-                questions, which is the job nobody else is doing.</li>
-              <li><strong>Thinking there is nothing to watch when the robot is working.</strong> The console is
-                where a fault announces itself before it becomes a failure. A timeout in match three is why you
-                check a connector before match four.</li>
-              <li><strong>Believing you can fix anything between matches.</strong> You have minutes. Prefer
-                switching to a known-working configuration over deploying an untested fix.</li>
-              <li><strong>Imaging the radio only once.</strong> Imaged at the field for the competition, re-imaged
-                at home afterwards. Both directions.</li>
-              <li><strong>Assuming any laptop can run the match.</strong> One Windows laptop, charged, with its
-                charger in the bag.</li>
-              <li><strong>Assuming vision will work because it worked in the shop.</strong> Different lighting.
-                Re-tune at the venue.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Coaching the driver.</strong> The drive coach coaches. You watch the console and answer
+            questions, which is the job nobody else is doing.</li>
+          <li><strong>Thinking there is nothing to watch when the robot is working.</strong> The console is
+            where a fault announces itself before it becomes a failure. A timeout in match three is why you
+            check a connector before match four.</li>
+          <li><strong>Believing you can fix anything between matches.</strong> You have minutes. Prefer
+            switching to a known-working configuration over deploying an untested fix.</li>
+          <li><strong>Imaging the radio only once.</strong> Imaged at the field for the competition, re-imaged
+            at home afterwards. Both directions.</li>
+          <li><strong>Assuming any laptop can run the match.</strong> One Windows laptop, charged, with its
+            charger in the bag.</li>
+          <li><strong>Assuming vision will work because it worked in the shop.</strong> Different lighting.
+            Re-tune at the venue.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>PenguinBot's competition checklist</h3>
-            </div>
+            <h3>Project: PenguinBot's competition checklist</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot is finished. Intake, arm, closed-loop control, commands, bindings, swerve, vision, and an
@@ -392,7 +368,7 @@
                   <li>Plug in Ethernet, controller, power.</li>
                   <li>Driver Station open, controller dragged into port 0.</li>
                   <li>Communication green, waiting one to two minutes if not.</li>
-                  <li>Robot Code green. Joystick green.</li>
+                  <li>Robot Code green. Gamepad connected.</li>
                   <li>Console clear before the match starts.</li>
                   <li>The chooser shows the routine we actually intend.</li>
                 </ul>
@@ -434,7 +410,7 @@
         </div>
 
         <!-- ===================== CLOSING ===================== -->
-        <h2 id="closing"><span class="section-h"><span class="num">10</span> Closing the course</span></h2>
+        <h2 id="closing">Closing the course</h2>
 
         <p>Twelve units ago you had never created a motor object.</p>
         <p>PenguinBot now runs an intake, reads its own arm position, holds a setpoint under closed-loop control,
@@ -443,7 +419,6 @@
         <p>Every one of those is a thing your team's robot needs somebody to do.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">The last piece of advice</div>
           <div class="c-body"><p>It comes from the person who recorded the onboarding this course was built
             from.</p>
@@ -454,13 +429,12 @@
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What is the programmer's main job during a match?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What is the programmer's main job during a match?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes, and it is the job nobody else on the team is doing."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Watching the console and answering questions</span></label>
                 <label class="option" data-explain="That is the drive coach's job, and two voices is worse than one."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Coaching the driver on where to go</span></label>
@@ -470,7 +444,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What three things get plugged in at the field?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What three things get plugged in at the field?</div>
               <div class="options">
                 <label class="option" data-explain="No display goes to the field. The driver station laptop's own screen is all you get."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Power, a display, and USB</span></label>
                 <label class="option" data-explain="The radio is on the robot, not on the laptop. You never plug a radio into the driver station."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Ethernet, power, and the robot radio</span></label>
@@ -480,7 +454,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> When does the radio get imaged?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> When does the radio get imaged?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Both directions, and forgetting the second one is why nothing works in the shop on Monday."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">At the field before you play, then again at home</span></label>
                 <label class="option" data-explain="It changes for competition. A season-start imaging will not carry you through an event."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Once, at the start of the season, and that's it</span></label>
@@ -490,7 +464,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Autonomous failed and you do not know why, with six minutes to the next match.</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Autonomous failed and you do not know why, with six minutes to the next match.</div>
               <div class="options">
                 <label class="option" data-explain="No time, and untested code is a bigger risk than a simpler routine that you know works."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Rewrite it from scratch in the pit</span></label>
                 <label class="option" data-explain="That is how a working robot becomes a broken one, and you find out on the field."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Deploy your best guess at a fix and hope</span></label>
@@ -500,7 +474,7 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> <code>CAN ID 16 timed out</code> appears. On PenguinBot, what is device 16?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> <code>CAN ID 16 timed out</code> appears. On PenguinBot, what is device 16?</div>
               <div class="options">
                 <label class="option" data-explain="That is 2. The grouped scheme puts mechanism motors in the low numbers."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The intake roller motor</span></label>
                 <label class="option" data-correct data-explain="Yes, and being able to say that in two seconds is exactly why the IDs were grouped by mechanism back in Unit 2."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The back-left swerve steering motor</span></label>
@@ -509,13 +483,13 @@
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You've finished the course.</b><span>Go and program a robot.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -523,8 +497,9 @@
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

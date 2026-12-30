@@ -43,14 +43,19 @@
 .hero-visual { margin: 64px 0 0; }
 .hero-frame {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  height: 360px; overflow: hidden;
+  min-height: 360px; overflow: hidden;
   border-radius: 16px; background: var(--lp-code);
   box-shadow: 0 0 0 1px var(--lp-frame-line), 0 24px 48px -24px rgba(0, 0, 0, .28);
 }
 .hero-win { border: 0; border-radius: 0; display: flex; flex-direction: column; }
 .hero-win .win-code { flex: 1; padding-top: 20px; }
+.hero-win .win-code .cl {
+  position: relative; padding-left: calc(1.5em + 16px);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.hero-win .win-code .cl::before { position: absolute; left: 0; }
 .hero-photo { position: relative; margin: 0; min-height: 0; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 56%; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% 56%; }
 /* What the Driver Station shows once the code is on the robot. */
 .hero-status {
   position: absolute; left: 16px; bottom: 16px;
@@ -105,8 +110,8 @@
 /* Photo first once the two panes can't sit side by side without clipping
    the code: the robot is what reads at this size. */
 @media (max-width: 900px) {
-  .hero-frame { height: auto; grid-template-columns: minmax(0, 1fr); }
-  .hero-photo { order: -1; aspect-ratio: 16 / 10; }
+  .hero-frame { grid-template-columns: minmax(0, 1fr); }
+  .hero-photo { order: -1; width: 100%; aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 760px) {
@@ -114,7 +119,8 @@
   .hero-lede { margin-top: 20px; }
   .hero-cta { display: grid; grid-template-columns: 1fr; margin-top: 28px; }
   .hero-visual { margin-top: 48px; }
-  .hero-win .win-code { font-size: .6875rem; padding: 16px; }
+  .hero-win .win-code { font-size: .75rem; padding: 16px; }
+  .hero-win .win-code .cl { padding-left: 2ch; text-indent: -2ch; }
   .hero-win .win-code .cl::before { display: none; }
 
   .facts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

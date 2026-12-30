@@ -6,14 +6,15 @@
   <title>RobotContainer &amp; Button Bindings · Penguin Empire 2551</title>
   <meta name="description" content="The most important file in the project: where the robot's objects are born, where inputs meet commands, and the six-step trace from a thumb to a spinning motor." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-robotcontainer">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 8 · Wiring It Together</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 8</span>
         <h1 class="lesson-title">RobotContainer &amp; Button Bindings</h1>
         <p class="lesson-lede">Our curriculum calls this the most important file in the project. It is where every
           layer you have built finally exists at the same time.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 30 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Controllers &amp; Ports</span>
+          <span class="meta-item">Unit 8</span>
+          <span class="meta-item">30 min</span>
+          <span class="meta-item">Needs: Controllers &amp; Ports</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Write a <code>RobotContainer</code> that owns one instance of each subsystem and binds controller
-            buttons to commands.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Write a <code>RobotContainer</code> that owns one instance of each subsystem and binds controller
+          buttons to commands.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -68,23 +60,22 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Six steps from a thumb to a motor</div>
           <div class="c-body">
             <p>Unit 3 promised you this trace. Every single thing in it now exists in your code.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the full signal flow</span><span class="code-spacer"></span></div>
-<pre><code>1. CommandPS5Controller, mapped to Driver Station port 0.
+              <div class="code-head"><span class="code-file">The full signal flow</span></div>
+<pre><code>1. CommandDualSenseController, mapped to Driver Station port 0.
 2. Button pressed, its state changes to true.
 3. onTrue fires an InstantCommand.
 4. The InstantCommand's lambda calls intake.runRoller(0.7).
-5. Inside runRoller, .set(0.7) is applied to the motor.
+5. Inside runRoller, .setThrottle(0.7) is applied to the motor.
 6. The motor runs at that speed until something changes it.</code></pre>
             </div>
-            <p>From step 6 the hardware path from Unit 1 takes over. The roboRIO puts a message on the CAN bus, the
+            <p>From step 6 the hardware path from Unit 1 takes over. The Systemcore puts a message on the CAN bus, the
               SparkMax receives it, and the Neo spins.</p>
             <p>That is the basic loop. Everything advanced in the rest of this course sits on top of
               it.</p>
@@ -96,7 +87,7 @@
           this is the file where the robot's objects live.</p>
 
         <!-- ===================== THREE ===================== -->
-        <h2 id="three"><span class="section-h"><span class="num">2</span> The three sections</span></h2>
+        <h2 id="three">The three sections</h2>
         <ul>
           <li><b>Top.</b> Declare the subsystems, the controller, and any commands you want to reuse.</li>
           <li><b>Constructor.</b> Set up dashboard widgets and the autonomous picker, then call
@@ -108,16 +99,15 @@
           once at startup and then sits still.</p>
 
         <!-- ===================== INSTANCES ===================== -->
-        <h2 id="instances"><span class="section-h"><span class="num">3</span> Where instances are born</span></h2>
+        <h2 id="instances">Where instances are born</h2>
         <p>One <code>ArmSubsystem</code>. One <code>IntakeSubsystem</code>. One controller. Created as fields here,
           and handed into every command's constructor.</p>
         <p>Unit 7 showed you what goes wrong otherwise. Two <code>ArmSubsystem</code> objects means two
-          <code>SparkMax(3, ...)</code> objects fighting over one motor, and it compiles perfectly.
+          <code>SparkMax(CANPort.CAN_S0, 3, ...)</code> objects fighting over one motor, and it compiles perfectly.
           <code>RobotContainer</code> being the single place they are constructed is what prevents that from ever
           happening.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">Why the ordering in this file is not arbitrary</div>
           <div class="c-body"><p>A binding like <code>() -&gt; intake.runRoller(0.7)</code> captures the
             <code>intake</code> field. The subsystem instance has to exist before the binding that refers to it is
@@ -126,7 +116,7 @@
         </div>
 
         <!-- ===================== INSTANT ===================== -->
-        <h2 id="instant"><span class="section-h"><span class="num">4</span> InstantCommand</span></h2>
+        <h2 id="instant">InstantCommand</h2>
         <p>Unit 3 said some behaviour is instantaneous and does not need a command class of its own.
           <code>InstantCommand</code> is how that behaviour gets to be a command anyway, so it can be bound to a
           button and dropped into a sequence.</p>
@@ -134,8 +124,8 @@
           because it ends straight away, the next step of a sequence fires immediately after it.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the smallest command there is</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.InstantCommand;
+          <div class="code-head"><span class="code-file">The smallest command there is</span></div>
+<pre><code class="language-java">import org.wpilib.command2.InstantCommand;
 
 new InstantCommand(() -&gt; intake.runRoller(0.7));</code></pre>
         </div>
@@ -144,7 +134,7 @@ new InstantCommand(() -&gt; intake.runRoller(0.7));</code></pre>
           when the command starts.</p>
 
         <!-- ===================== CHOOSE ===================== -->
-        <h2 id="choose"><span class="section-h"><span class="num">5</span> Choosing the binding</span></h2>
+        <h2 id="choose">Choosing the binding</h2>
         <p>Every binding is a decision. Three rules cover almost all of them.</p>
 
         <div class="tablewrap">
@@ -159,15 +149,15 @@ new InstantCommand(() -&gt; intake.runRoller(0.7));</code></pre>
         </div>
 
         <!-- ===================== FILE ===================== -->
-        <h2 id="file"><span class="section-h"><span class="num">6</span> The whole file</span></h2>
+        <h2 id="file">The whole file</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">RobotContainer.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">RobotContainer.java</span></div>
 <pre><code class="language-java">package frc.robot;
 
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.button.CommandDualSenseController;
 
 import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
@@ -181,8 +171,8 @@ public class RobotContainer {
     private final ArmSubsystem    arm    = new ArmSubsystem();
     private final IntakeSubsystem intake = new IntakeSubsystem();
 
-    private final CommandPS5Controller driver =
-        new CommandPS5Controller(OperatorConstants.kDriverControllerPort);
+    private final CommandDualSenseController driver =
+        new CommandDualSenseController(OperatorConstants.kDriverControllerPort);
 
     // ---- CONSTRUCTOR: wire it up, once, at startup -----------------------
     public RobotContainer() {
@@ -224,7 +214,6 @@ public class RobotContainer {
           <code>Robot.java</code> calls to get it. Unit 11 builds it.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>Current WPILib lets you pass subsystem requirements to <code>InstantCommand</code>
             alongside the action, which is worth doing so the scheduler knows what each binding claims. It also
@@ -234,7 +223,7 @@ public class RobotContainer {
         </div>
 
         <!-- ===================== NOT ===================== -->
-        <h2 id="not"><span class="section-h"><span class="num">7</span> What does not go here</span></h2>
+        <h2 id="not">What does not go here</h2>
         <ul>
           <li><b>No motor objects.</b> Those belong to subsystems, and only to subsystems.</li>
           <li><b>No gains or setpoints.</b> Those belong to <code>Constants</code>.</li>
@@ -245,10 +234,9 @@ public class RobotContainer {
           not. It connects things and then stops.</p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">8</span> Two mechanisms, no coordination</span></h2>
+        <h2 id="run">Two mechanisms, no coordination</h2>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">The sandbox fakes the controller</div>
           <div class="c-body"><p>PenguinSim has no controller, so the bindings are stored as
             <code>Runnable</code> fields and fired by a faked-press loop. The <code>RobotContainer</code> structure
@@ -260,24 +248,24 @@ public class RobotContainer {
 public class Main {
 
     static class IntakeSubsystem extends SubsystemBase {
-        private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
-        void runRoller(double s) { roller.set(s); }
-        void stop()              { roller.set(0); }
-        double commanded()       { return roller.get(); }
+        private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
+        void runRoller(double s) { roller.setThrottle(s); }
+        void stop()              { roller.setThrottle(0); }
+        double commanded()       { return roller.getThrottle(); }
         @Override public void periodic() { }
     }
 
     static class ArmSubsystem extends SubsystemBase {
-        private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+        private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
         private final PIDController pid = new PIDController(0.02, 0.0, 0.0);
         ArmSubsystem() { pid.setTolerance(1.0); }
-        double  getPosition() { return pivot.getEncoder().getPosition(); }
+        double  getPosition() { return pivot.getEncoder().getPosition().get(); }
         boolean atSetpoint()  { return pid.atSetpoint(); }
         void    startMove()   { pid.reset(); }
-        void    stop()        { pivot.set(0); }
+        void    stop()        { pivot.setThrottle(0); }
         void    goToScore()   {
             double o = pid.calculate(getPosition(), 50.0);
-            pivot.set(Math.max(-0.8, Math.min(0.8, o)));
+            pivot.setThrottle(Math.max(-0.8, Math.min(0.8, o)));
         }
         @Override public void periodic() { }
     }
@@ -347,7 +335,7 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
 [sim] SparkMax on CAN ID 2 (kBrushless) is alive.
 tick  1   arm  0.00   roller 0.00
@@ -368,7 +356,6 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Nothing in that file coordinates anything</div>
           <div class="c-body"><p>The arm was still travelling when the intake turned on at tick 10 and off at tick
             30, and neither disturbed the other. There is no code anywhere saying they are allowed to run
@@ -386,18 +373,18 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </ul>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">9</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="fib"
              data-win="Declarations at the top, configureBindings from the constructor, and the existing subsystem instance handed to the command."
              data-lose="One ArmSubsystem instance at the top, the port from Constants, the constructor calls configureBindings, and the binding passes the arm field rather than a new one.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The three sections</span></div>
+          <div class="challenge-head"><span class="ch-title">The three sections</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the file.</p>
 <pre class="fib">public class RobotContainer {
     private final ArmSubsystem arm = new <span class="blank" data-answer="ArmSubsystem"></span>();
-    private final CommandPS5Controller driver =
-        new CommandPS5Controller(OperatorConstants.<span class="blank" data-answer="kDriverControllerPort"></span>);
+    private final CommandDualSenseController driver =
+        new CommandDualSenseController(OperatorConstants.<span class="blank" data-answer="kDriverControllerPort"></span>);
 
     public RobotContainer() { <span class="blank" data-answer="configureBindings"></span>(); }
 
@@ -414,7 +401,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why wrap it</span></div>
+          <div class="challenge-head"><span class="ch-title">Why wrap it</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Why wrap <code>intake.runRoller(0.7)</code> in an
               <code>InstantCommand</code> instead of just calling it?</p>
@@ -432,7 +419,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         <div class="challenge" data-kind="text"
              data-win="Nothing. It carries on. Different subsystems, different requirements, no conflict."
              data-lose="The arm keeps going. The intake command requires the intake and the arm command requires the arm, so they never compete and both run.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Both at once</span></div>
+          <div class="challenge-head"><span class="ch-title">Both at once</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You press square, which runs the intake, while
               <code>ArmToScoreCommand</code> is still running. What happens to the arm?</p>
@@ -445,7 +432,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Where does it go</span></div>
+          <div class="challenge-head"><span class="ch-title">Where does it go</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Where should <code>new ArmSubsystem()</code> appear in the whole project?</p>
             <div class="options">
@@ -460,14 +447,14 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">What does not belong</span></div>
+          <div class="challenge-head"><span class="ch-title">What does not belong</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which of these does <strong>not</strong> belong in
               <code>RobotContainer</code>?</p>
             <div class="options">
               <label class="option" data-explain="It belongs here. The controller is one of the robot's objects and it is used by the bindings."><input type="radio" name="q-nb" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The driver's controller object</span></label>
               <label class="option" data-explain="Belongs here, and this is the only place they should ever be constructed."><input type="radio" name="q-nb" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One instance of each subsystem</span></label>
-              <label class="option" data-correct data-explain="Right. Motors belong to subsystems, and only to subsystems. A motor here means something outside the subsystem can drive it."><input type="radio" name="q-nb" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new SparkMax(3, MotorType.kBrushless)</code></span></label>
+              <label class="option" data-correct data-explain="Right. Motors belong to subsystems, and only to subsystems. A motor here means something outside the subsystem can drive it."><input type="radio" name="q-nb" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless)</code></span></label>
               <label class="option" data-explain="That is the file's main method and the reason it exists."><input type="radio" name="q-nb" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The <code>configureBindings()</code> method</span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
@@ -476,43 +463,33 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">10</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Treating this as where the robot runs.</strong> It is where the robot is wired. It runs
-                once at startup and nothing in it happens every 20 milliseconds.</li>
-              <li><strong>Letting each command create the subsystem it needs.</strong> One instance, created here,
-                handed in.</li>
-              <li><strong>Treating <code>InstantCommand</code> as a workaround.</strong> It is the intended tool for
-                instantaneous behaviour, and it is what makes a one-line action usable inside a sequence.</li>
-              <li><strong>Writing a full Command class for everything.</strong> For behaviour with duration, yes.
-                For setting a roller to 0.7, a lambda is the right amount of code.</li>
-              <li><strong>Expecting two simultaneous presses to conflict.</strong> Only if they require the same
-                subsystem.</li>
-              <li><strong>Calling subsystem methods on the class name.</strong> They are not static, which is the
-                whole reason this file exists.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Treating this as where the robot runs.</strong> It is where the robot is wired. It runs
+            once at startup and nothing in it happens every 20 milliseconds.</li>
+          <li><strong>Letting each command create the subsystem it needs.</strong> One instance, created here,
+            handed in.</li>
+          <li><strong>Treating <code>InstantCommand</code> as a workaround.</strong> It is the intended tool for
+            instantaneous behaviour, and it is what makes a one-line action usable inside a sequence.</li>
+          <li><strong>Writing a full Command class for everything.</strong> For behaviour with duration, yes.
+            For setting a roller to 0.7, a lambda is the right amount of code.</li>
+          <li><strong>Expecting two simultaneous presses to conflict.</strong> Only if they require the same
+            subsystem.</li>
+          <li><strong>Calling subsystem methods on the class name.</strong> They are not static, which is the
+            whole reason this file exists.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>PenguinBot becomes drivable</h3>
-            </div>
+            <h3>Project: PenguinBot becomes drivable</h3>
           </div>
           <div class="exercise-body">
             <p>Every layer exists separately: subsystems, commands, constants and a binding plan. Nothing has ever
               connected them. Write the file that does.</p>
             <ol class="task-list">
               <li><b>Fields.</b> One <code>ArmSubsystem</code>, one <code>IntakeSubsystem</code>, one
-                <code>CommandPS5Controller</code> on the port from <code>Constants</code>.</li>
+                <code>CommandDualSenseController</code> on the port from <code>Constants</code>.</li>
               <li><b>Constructor</b> calls <code>configureBindings()</code>.</li>
               <li><b>Bindings.</b> Cross raises the arm with <code>onTrue</code>, square intakes with
                 <code>whileTrue</code>, circle outtakes with <code>whileTrue</code>, triangle is a panic stop with
@@ -529,23 +506,23 @@ tick 80   arm 49.69   roller 0.00</code></pre>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
-                <p>The file is the one in section 6. What matters is the trace.</p>
+                <p>The file is the one shown above, under <a href="#file">The whole file</a>. What matters is the trace.</p>
 
                 <p><b>The six-step trace for pressing square</b></p>
                 <ol class="task-list">
                   <li>The driver presses square on the controller assigned to Driver Station <b>port 0</b>.</li>
-                  <li><code>CommandPS5Controller</code>, created in <code>RobotContainer</code> with
+                  <li><code>CommandDualSenseController</code>, created in <code>RobotContainer</code> with
                     <code>kDriverControllerPort</code>, sees the state change to true.</li>
                   <li>The <code>whileTrue</code> binding in <code>configureBindings()</code> schedules the
                     <code>InstantCommand</code>.</li>
                   <li>The <code>InstantCommand</code>'s lambda runs
                     <code>intake.runRoller(IntakeConstants.kIntakeSpeed)</code>.</li>
                   <li><code>IntakeSubsystem.runRoller</code>, the only code in the project that touches this motor,
-                    calls <code>roller.set(0.7)</code>.</li>
+                    calls <code>roller.setThrottle(0.7)</code>.</li>
                   <li>The SparkMax on <b>CAN ID 2</b> drives the Neo and the roller spins until something changes
                     it.</li>
                 </ol>
-                <p>Steps 5 and 6 hand off to the hardware path from Unit 1: roboRIO, then CAN, then the SparkMax,
+                <p>Steps 5 and 6 hand off to the hardware path from Unit 1: Systemcore, then CAN, then the SparkMax,
                   then the Neo.</p>
 
                 <p><b>The bonus, and why it is bad.</b> <code>cross().onFalse(stowArm)</code> means the arm drops the
@@ -563,23 +540,22 @@ tick 80   arm 49.69   roller 0.00</code></pre>
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What are the three sections of <code>RobotContainer</code>?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What are the three sections of <code>RobotContainer</code>?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes. Objects at the top, wiring in the constructor, bindings in their own method."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Declarations, constructor, <code>configureBindings()</code></span></label>
                 <label class="option" data-explain="Motors belong to subsystems. Nothing in this file should construct hardware."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Motors, sensors, and the commands that use them</span></label>
                 <label class="option" data-explain="That is a Command's lifecycle, which belongs to individual behaviours rather than to this file."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">initialize, execute, end</span></label>
-                <label class="option" data-explain="Those are Robot.java's modes, which is the next lesson."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Teleop, autonomous, and test modes</span></label>
+                <label class="option" data-explain="Those are Robot.java's modes, which is the next lesson."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Teleop, autonomous, and utility modes</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does <code>InstantCommand</code> do?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does <code>InstantCommand</code> do?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, and ending immediately is what makes it usable in a sequence, because the next step fires straight after."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Runs its action once and ends straight away</span></label>
                 <label class="option" data-explain="Same loop as every other command. It just ends immediately rather than running faster."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Runs faster than other commands</span></label>
@@ -589,7 +565,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> How many <code>IntakeSubsystem</code> objects should exist on the robot?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> How many <code>IntakeSubsystem</code> objects should exist on the robot?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. One mechanism, one owner, one object."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Exactly one, in <code>RobotContainer</code></span></label>
                 <label class="option" data-explain="Each one would create its own motor object on CAN ID 2 and they would fight."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One per command that uses it</span></label>
@@ -599,7 +575,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Pressing two buttons that command two <em>different</em> subsystems does what?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Pressing two buttons that command two <em>different</em> subsystems does what?</div>
               <div class="options">
                 <label class="option" data-explain="Only when they share a requirement. Different subsystems never compete."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The second interrupts the first</span></label>
                 <label class="option" data-explain="Perfectly legal and extremely common. A driver intaking while the arm moves is a normal match."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Throws an error</span></label>
@@ -609,7 +585,7 @@ tick 80   arm 49.69   roller 0.00</code></pre>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why can you not write <code>ArmSubsystem.goToScore()</code>?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why can you not write <code>ArmSubsystem.goToScore()</code>?</div>
               <div class="options">
                 <label class="option" data-explain="It is public. Access is not the problem."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The method is private to the subsystem</span></label>
                 <label class="option" data-correct data-explain="Exactly, and it is one of the two reasons this file exists at all."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It isn't static, so it needs an object</span></label>
@@ -618,13 +594,13 @@ tick 80   arm 49.69   roller 0.00</code></pre>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>PenguinBot is drivable.</b><span>Next: making one button press do three things in order.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -632,8 +608,9 @@ tick 80   arm 49.69   roller 0.00</code></pre>
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

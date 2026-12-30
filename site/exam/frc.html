@@ -6,56 +6,43 @@
   <title>Phase 2 Exam · FRC Robot Programming · Penguin Empire 2551</title>
   <meta name="description" content="Twenty-five questions across five sections covering hardware, closed-loop control, commands, driving, vision, autonomous and game day. Each section scores separately." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
-<body data-page="exam">
+<body data-page="exam" data-exam="frc">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--ocean">Phase 2 exam</span>
-        <h1 style="margin-top:12px">FRC Robot Programming</h1>
-        <p>Prove you are ready for build season. Twenty-five questions, weighted toward the mistakes that actually
-          cost teams matches rather than the ones that fail to compile.</p>
+        <h1>FRC Robot Programming</h1>
+        <p>Diagnose robot faults and finish the code. Use the 2027 beta APIs, including REVLib and Commands v2.</p>
+        <div class="lesson-meta"><span class="meta-item">Phase 2 exam</span></div>
       </div>
     </div>
 
-    <div class="container" style="padding-block: var(--s-8)">
+    <div class="container">
+      <div data-exam-summary></div>
       <div class="prose">
 
-        <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
-          <div class="c-title">How this is scored, and what it is testing</div>
-          <div class="c-body">
-            <p>Five sections, each scored separately so a weak score names the unit to re-read.</p>
-            <p>Most of these questions are about <strong>silent failures</strong>. Code that compiles, deploys,
-              enables, and then quietly does the wrong thing. That is deliberate, because the compiler already
-              catches everything else, and a robot that does nothing looks exactly like a robot that was never
-              programmed.</p>
-          </div>
-        </div>
-
         <!-- ===================== SECTION 1 ===================== -->
-        <h2 id="s1"><span class="section-h"><span class="num">1</span> Hardware and the toolchain</span></h2>
+        <h2 id="s1">Section 1: Hardware and the toolchain</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 1</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> The console prints <code>CAN ID 16 timed out</code>. On PenguinBot, what should you check first?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> The console prints <code>CAN ID 16 timed out</code>. On PenguinBot, what should you check first?</div>
               <div class="options">
                 <label class="option" data-explain="That is CAN ID 2. Grouping the IDs by mechanism is what lets you rule this out instantly."><input type="radio" name="f1q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The intake roller and its motor</span></label>
                 <label class="option" data-correct data-explain="Right. IDs 14 to 17 are swerve steering, front-left through back-right, so 16 is back-left. A timeout is usually wiring rather than a wrong ID."><input type="radio" name="f1q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Back-left steering module wiring</span></label>
@@ -66,7 +53,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Your code says <code>new SparkMax(2, ...)</code> but the physical controller is set to ID 5. What happens?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Your code says <code>new SparkMax(CANPort.CAN_S0, 2, ...)</code> but the physical controller is set to ID 5. What happens?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. Your code only ever requests an ID. The device is told its ID in the vendor client, and a mismatch is invisible until you run it."><input type="radio" name="f1q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It deploys, and that motor never responds</span></label>
                 <label class="option" data-explain="The compiler has never seen your robot and cannot possibly know what ID a device is set to."><input type="radio" name="f1q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A compile error about the device ID</span></label>
@@ -77,7 +64,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> A mechanism does not move. What do you check <em>first</em>?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> A mechanism does not move. What do you check <em>first</em>?</div>
               <div class="options">
                 <label class="option" data-explain="Last. Reading code first is the slowest possible approach and it is what everyone does when panicking."><input type="radio" name="f1q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your subsystem code for that mechanism</span></label>
                 <label class="option" data-explain="Useful, and later. It only tells you about your own code, which is the least likely thing to have changed."><input type="radio" name="f1q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Add print statements and redeploy</span></label>
@@ -88,7 +75,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Communication is red the moment you plug in at the field. What do you do?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Communication is red the moment you plug in at the field. What do you do?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. The radio takes a minute or two to boot, and more field time is lost to impatience here than to any real fault."><input type="radio" name="f1q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Wait one to two minutes</span></label>
                 <label class="option" data-explain="Power cycling restarts the boot you were already waiting through, so it makes you slower."><input type="radio" name="f1q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Power cycle the robot immediately</span></label>
@@ -99,7 +86,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Everything is green on the Driver Station and nothing moves. Most likely?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Everything is green on the Driver Station and nothing moves. Most likely?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. Green indicators mean connected and running. They do not mean enabled, and this catches everyone at least once."><input type="radio" name="f1q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The robot is not Enabled</span></label>
                 <label class="option" data-explain="Robot Code green means your code is running. That indicator is specifically telling you it is not this."><input type="radio" name="f1q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The code failed to deploy</span></label>
@@ -114,29 +101,27 @@
         </div>
 
         <!-- ===================== SECTION 2 ===================== -->
-        <h2 id="s2"><span class="section-h"><span class="num">2</span> Sensors and closed-loop control</span></h2>
+        <h2 id="s2">Section 2: Sensors and closed-loop control</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 2</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q6.</span> <code>motor.get()</code> returns 0.7 and the mechanism is not moving. What does that tell you?</div>
+              <div class="cp-prompt"><span class="qn">6.</span> <code>motor.getThrottle()</code> returns 0.7 and the mechanism is not moving. What does that tell you?</div>
               <div class="options">
-                <label class="option" data-correct data-explain="Exactly. get() reads back your own command, so it looks identical whether the mechanism is spinning, stalled, or has a snapped belt."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only that you asked for 0.7, nothing more</span></label>
+                <label class="option" data-correct data-explain="Exactly. getThrottle() reads back your own command, so it looks identical whether the mechanism is spinning, stalled, or has a snapped belt."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Only that you asked for 0.7, nothing more</span></label>
                 <label class="option" data-explain="get() returns what you commanded. It is not a measurement of anything physical."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The motor is spinning at 70 percent of full speed</span></label>
                 <label class="option" data-explain="It reports your command faithfully. The controller is not broken, it is answering a different question than you thought."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The motor controller is faulty and needs a swap</span></label>
-                <label class="option" data-explain="Encoder readings come from getEncoder(). get() never touches a sensor."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder is reading 0.7 rotations</span></label>
+                <label class="option" data-explain="Encoder readings come from getEncoder(). getThrottle() returns your request."><input type="radio" name="f2q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder is reading 0.7 rotations</span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q7.</span> The arm's encoder reads <code>9.0</code>. What can you safely conclude?</div>
+              <div class="cp-prompt"><span class="qn">7.</span> The arm's encoder reads <code>9.0</code>. What can you safely conclude?</div>
               <div class="options">
                 <label class="option" data-explain="Only if a conversion factor says so. By default the reading is motor rotations."><input type="radio" name="f2q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The arm is 9 degrees from horizontal</span></label>
                 <label class="option" data-explain="Nothing in the reading knows the mechanism's range of travel."><input type="radio" name="f2q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The arm is 90 percent of the way up</span></label>
@@ -147,7 +132,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q8.</span> A tuning run reports <code>settled at 1140 ms, overshoot 7.6%, direction changes 23</code>. It settled faster than any other gain you tried. Ship it?</div>
+              <div class="cp-prompt"><span class="qn">8.</span> A tuning run reports <code>settled at 1140 ms, overshoot 7.6%, direction changes 23</code>. It settled faster than any other gain you tried. Ship it?</div>
               <div class="options">
                 <label class="option" data-explain="Settling time alone is not a tuning target, and this is exactly the run that looks best on a position plot."><input type="radio" name="f2q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Yes, it is the fastest</span></label>
                 <label class="option" data-explain="That changes what the report says without changing what the mechanism is doing to itself."><input type="radio" name="f2q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Widen the tolerance</span></label>
@@ -158,7 +143,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q9.</span> You write <code>pid.calculate(9.0, arm.getPosition())</code> instead of the other way round. What happens?</div>
+              <div class="cp-prompt"><span class="qn">9.</span> You write <code>pid.calculate(9.0, arm.getPosition())</code> instead of the other way round. What happens?</div>
               <div class="options">
                 <label class="option" data-explain="Both parameters are doubles, so the compiler cannot tell them apart. That is precisely what makes this dangerous."><input type="radio" name="f2q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A compile error about argument order</span></label>
                 <label class="option" data-explain="It is not symmetric. Swapping them flips the sign of every output the controller produces."><input type="radio" name="f2q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing, the arithmetic is symmetric</span></label>
@@ -169,7 +154,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q10.</span> Why does every PID sample in this course clamp its output?</div>
+              <div class="cp-prompt"><span class="qn">10.</span> Why does every PID sample in this course clamp its output?</div>
               <div class="options">
                 <label class="option" data-explain="WPILib accepts anything inside plus or minus one without complaint. The clamp is the team's rule."><input type="radio" name="f2q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">WPILib requires it on every output</span></label>
                 <label class="option" data-explain="It caps the top speed and does not prevent overshoot. A bad gain overshoots at 0.8 just as happily."><input type="radio" name="f2q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It prevents the arm overshooting</span></label>
@@ -184,18 +169,16 @@
         </div>
 
         <!-- ===================== SECTION 3 ===================== -->
-        <h2 id="s3"><span class="section-h"><span class="num">3</span> Commands, subsystems and structure</span></h2>
+        <h2 id="s3">Section 3: Commands, subsystems and structure</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 3</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q11.</span> Which method is guaranteed to run whenever a command stops, however it stops?</div>
+              <div class="cp-prompt"><span class="qn">11.</span> Which method is guaranteed to run whenever a command stops, however it stops?</div>
               <div class="options">
                 <label class="option" data-explain="It may never have returned true. An interrupted command is stopped from outside without its end condition ever being met."><input type="radio" name="f3q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>isFinished()</code>, when it returns true</span></label>
                 <label class="option" data-correct data-explain="Right, and it is why that is where you stop the motor. Not inside an if."><input type="radio" name="f3q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>end(boolean interrupted)</code></span></label>
@@ -206,7 +189,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q12.</span> A command's <code>isFinished()</code> waits for a speed the mechanism cannot physically reach. What do you observe?</div>
+              <div class="cp-prompt"><span class="qn">12.</span> A command's <code>isFinished()</code> waits for a speed the mechanism cannot physically reach. What do you observe?</div>
               <div class="options">
                 <label class="option" data-explain="Nothing crashes. The code is doing exactly what its end condition told it to do."><input type="radio" name="f3q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An exception with a stack trace</span></label>
                 <label class="option" data-explain="Nothing warns you. The framework cannot know your condition is impossible."><input type="radio" name="f3q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A console warning about the speed</span></label>
@@ -217,7 +200,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q13.</span> You create <code>new ArmSubsystem()</code> in <code>RobotContainer</code> and again inside a command. What breaks?</div>
+              <div class="cp-prompt"><span class="qn">13.</span> You create <code>new ArmSubsystem()</code> in <code>RobotContainer</code> and again inside a command. What breaks?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right, and requirements will not save you, because the scheduler sees two different subsystems and cannot know they share hardware."><input type="radio" name="f3q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Two objects drive the same motor and fight</span></label>
                 <label class="option" data-explain="It compiles perfectly, which is what makes this dangerous."><input type="radio" name="f3q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It will not compile with two instances</span></label>
@@ -228,7 +211,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q14.</span> You delete <code>CommandScheduler.getInstance().run()</code> from <code>robotPeriodic()</code>. What happens?</div>
+              <div class="cp-prompt"><span class="qn">14.</span> You delete <code>CommandScheduler.getInstance().run()</code> from <code>robotPeriodic()</code>. What happens?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. It deploys, connects, shows Robot Code green and enables, and every button does nothing. Without that one line, the whole framework sits idle."><input type="radio" name="f3q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The whole command framework stops, silently</span></label>
                 <label class="option" data-explain="It compiles. Removing a method call is never a compile error."><input type="radio" name="f3q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A compile error in <code>Robot.java</code></span></label>
@@ -239,7 +222,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q15.</span> You bind <code>cross().onTrue(armToScore)</code> and tap the button for one cycle. The move takes 68 cycles. Where does the arm end up?</div>
+              <div class="cp-prompt"><span class="qn">15.</span> You bind <code>cross().onTrue(armToScore)</code> and tap the button for one cycle. The move takes 68 cycles. Where does the arm end up?</div>
               <div class="options">
                 <label class="option" data-explain="That is whileTrue behaviour. onTrue does not tie the command's life to the button."><input type="radio" name="f3q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Wherever it got to in one cycle</span></label>
                 <label class="option" data-explain="A single cycle of contact is enough to produce a rising edge, which is all onTrue needs."><input type="radio" name="f3q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It never starts, the tap is too short</span></label>
@@ -254,18 +237,16 @@
         </div>
 
         <!-- ===================== SECTION 4 ===================== -->
-        <h2 id="s4"><span class="section-h"><span class="num">4</span> Driving, vision and autonomous</span></h2>
+        <h2 id="s4">Section 4: Driving, vision and autonomous</h2>
 
         <div class="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3>Section 4</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q16.</span> The robot faces west. The driver pushes the left stick north. Field-centric is on. What happens?</div>
+              <div class="cp-prompt"><span class="qn">16.</span> The robot faces west. The driver pushes the left stick north. Field-centric is on. What happens?</div>
               <div class="options">
                 <label class="option" data-explain="That is robot-centric behaviour, where the stick is relative to the robot's own nose."><input type="radio" name="f4q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It drives west, the way it is facing</span></label>
                 <label class="option" data-explain="The left stick translates on its own. No rotation is required or produced."><input type="radio" name="f4q1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing until you rotate first</span></label>
@@ -276,7 +257,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q17.</span> The robot drives crabwise instead of straight, and one wheel is audibly fighting. Most likely?</div>
+              <div class="cp-prompt"><span class="qn">17.</span> The robot drives crabwise instead of straight, and one wheel is audibly fighting. Most likely?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Exactly. One wheel fighting three is the signature of a wrong steering encoder offset."><input type="radio" name="f4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One module's steering offset is wrong</span></label>
                 <label class="option" data-explain="A gyro error rotates all motion together and consistently. It does not make one wheel disagree with the other three."><input type="radio" name="f4q2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The gyro was zeroed facing the wrong way</span></label>
@@ -287,7 +268,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q18.</span> TX reads <code>0.0</code>. What can you conclude?</div>
+              <div class="cp-prompt"><span class="qn">18.</span> TX reads <code>0.0</code>. What can you conclude?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct, and it is why every vision command must check validity before acting on any reading."><input type="radio" name="f4q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing, until you check for a target</span></label>
                 <label class="option" data-explain="Or there is no target in view at all. Both produce the same number."><input type="radio" name="f4q3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">You are perfectly aimed at the tag</span></label>
@@ -298,9 +279,9 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q19.</span> Your autonomous path puts the robot in front of the goal. Why follow it with a vision aim?</div>
+              <div class="cp-prompt"><span class="qn">19.</span> Your autonomous path puts the robot in front of the goal. Why follow it with a vision aim?</div>
               <div class="options">
-                <label class="option" data-correct data-explain="Right. Drive approximately, then correct precisely. The path covers metres and vision covers degrees."><input type="radio" name="f4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Paths are approximate; aiming needs precision</span></label>
+                <label class="option" data-correct data-explain="Right. Drive approximately, then correct precisely. The path covers metres and vision covers degrees."><input type="radio" name="f4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Paths are approximate and aiming needs precision</span></label>
                 <label class="option" data-explain="Collision avoidance is a separate concern, and the path was drawn to avoid obstacles."><input type="radio" name="f4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In case the path hits something on the way</span></label>
                 <label class="option" data-explain="Vision is slower, which is why it is used only for the final correction."><input type="radio" name="f4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Vision is faster than following a path</span></label>
                 <label class="option" data-explain="Nothing requires it except wanting to score reliably, which turns out to be reason enough."><input type="radio" name="f4q4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">PathPlanner requires an aim step after a path</span></label>
@@ -309,7 +290,7 @@
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q20.</span> Autonomous worked all week in the shop and fails at the venue. Name the most likely cause that is not in the code.</div>
+              <div class="cp-prompt"><span class="qn">20.</span> Autonomous worked all week in the shop and fails at the venue. Name the most likely cause that is not in the code.</div>
               <div class="options">
                 <label class="option" data-explain="Possible, and much less likely than the physical setup. The code is identical to the one that worked."><input type="radio" name="f4q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A bug in WPILib that only shows up at events</span></label>
                 <label class="option" data-explain="The robot is the same shape it was in the shop. Dimensions do not change in transit."><input type="radio" name="f4q5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The robot's measured dimensions</span></label>
@@ -324,18 +305,18 @@
         </div>
 
         <!-- ===================== SECTION 5 ===================== -->
-        <h2 id="s5"><span class="section-h"><span class="num">5</span> Writing robot code</span></h2>
+        <h2 id="s5">Section 5: Writing robot code</h2>
         <p>Five to complete rather than choose. These are the lines you will type most often.</p>
 
         <div class="challenge" data-kind="fib"
              data-win="A motor on its CAN ID, a clamped output, and an encoder read. Three lines you will write on every mechanism."
-             data-lose="The constructor takes the CAN ID and the motor type. set() takes a percent output, clamped. getPosition() comes off getEncoder().">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q21 · A motor and its encoder</span></div>
+             data-lose="The constructor takes the CAN port, device ID and motor type. setThrottle() takes a percent output, clamped. getPosition() comes off getEncoder().">
+          <div class="challenge-head"><span class="ch-title">21. A motor and its encoder</span></div>
           <div class="challenge-body">
-            <p class="challenge-prompt">Complete the intake's hardware.</p>
-<pre class="fib">SparkMax roller = new SparkMax(<span class="blank" data-answer="2"></span>, MotorType.kBrushless);
-roller.<span class="blank" data-answer="set"></span>(Math.max(-0.8, Math.min(0.8, speed)));
-double pos = roller.<span class="blank" data-answer="getEncoder"></span>().getPosition();</pre>
+            <p class="challenge-prompt">Complete the intake on bus S0 using device ID 2.</p>
+<pre class="fib">SparkMax roller = new SparkMax(CANPort.CAN_S0, <span class="blank" data-answer="2"></span>, MotorType.kBrushless);
+roller.<span class="blank" data-answer="setThrottle"></span>(Math.max(-0.8, Math.min(0.8, speed)));
+double pos = roller.<span class="blank" data-answer="getEncoder"></span>().getPosition().get();</pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
               <button class="btn btn--sm btn--ghost reset-btn" type="button">Reset</button>
@@ -347,7 +328,7 @@ double pos = roller.<span class="blank" data-answer="getEncoder"></span>().getPo
         <div class="challenge" data-kind="fib"
              data-win="Measurement first, setpoint second, clamped on the way out. That order is the one to never get wrong."
              data-lose="calculate takes the measurement first and the setpoint second. Swapping them compiles and drives the mechanism away from the target.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q22 · A closed loop</span></div>
+          <div class="challenge-head"><span class="ch-title">22. A closed loop</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete one cycle of closed-loop control toward <code>SCORE</code>.</p>
 <pre class="fib">double out = pid.<span class="blank" data-answer="calculate"></span>(arm.<span class="blank" data-answer="getPosition"></span>(), SCORE);
@@ -363,7 +344,7 @@ arm.setSpeed(out);   // setSpeed clamps internally</pre>
         <div class="challenge" data-kind="fib"
              data-win="Four methods, and every command you will ever write uses these and only these."
              data-lose="initialize runs once at the start, execute runs every cycle, isFinished is the end condition, and end runs once on the way out.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q23 · The lifecycle</span></div>
+          <div class="challenge-head"><span class="ch-title">23. The lifecycle</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Name each method from what it does.</p>
 <pre class="fib"><span class="blank" data-answer="initialize"></span>()                  // once, when the command begins
@@ -381,7 +362,7 @@ arm.setSpeed(out);   // setSpeed clamps internally</pre>
         <div class="challenge" data-kind="fib"
              data-win="Cross rather than x, whileTrue for hold-to-run, and addRequirements so nothing else drives the arm."
              data-lose="The PS5 X button is cross. Hold-to-run is whileTrue. addRequirements tells the scheduler which subsystem the command needs.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Q24 · Wiring it up</span></div>
+          <div class="challenge-head"><span class="ch-title">24. Wiring it up</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the binding and the requirement.</p>
 <pre class="fib">driver.<span class="blank" data-answer="cross"></span>().onTrue(new ArmToScoreCommand(arm));
@@ -400,36 +381,37 @@ driver.square().<span class="blank" data-answer="whileTrue"></span>(new RunIntak
         <div class="challenge" data-kind="text"
              data-win="robotPeriodic. It runs in every mode including disabled, which is why the scheduler call belongs there and nowhere else."
              data-lose="robotPeriodic. Put the scheduler call in teleopPeriodic instead and autonomous does nothing at all.">
-          <div class="challenge-head"><span class="ch-kind">Short answer</span><span class="ch-title">Q25 · Where the engine lives</span></div>
+          <div class="challenge-head"><span class="ch-title">25. Where the engine lives</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which method in <code>Robot.java</code> must contain
               <code>CommandScheduler.getInstance().run()</code>?</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="a method name" data-answer="robotPeriodic|robotPeriodic()|robot periodic|robotperiodic" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="a method name" data-answer="robotPeriodic|robotPeriodic()" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
 
+        <div data-exam-finish></div>
+
         <!-- ===================== AFTER ===================== -->
-        <h2 id="after"><span class="section-h"><span class="num">6</span> What your scores mean</span></h2>
+        <h2 id="after">What your scores mean</h2>
 
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Weak section</th><th>Go back to</th></tr></thead>
             <tbody>
-              <tr><td>1 · Hardware and toolchain</td><td>Units 1 to 3</td></tr>
-              <tr><td>2 · Sensors and closed-loop control</td><td>Units 4 to 6</td></tr>
-              <tr><td>3 · Commands, subsystems and structure</td><td>Units 7 and 8. This is the load-bearing one</td></tr>
-              <tr><td>4 · Driving, vision and autonomous</td><td>Units 9 to 11</td></tr>
-              <tr><td>5 · Writing robot code</td><td>The <a href="/reference/wpilib">WPILib cheat-sheet</a>, then the unit the syntax came from</td></tr>
+              <tr><td>1. Hardware and toolchain</td><td>Units 1 to 3</td></tr>
+              <tr><td>2. Sensors and closed-loop control</td><td>Units 4 to 6</td></tr>
+              <tr><td>3. Commands, subsystems and structure</td><td>Units 7 and 8. This is the load-bearing one</td></tr>
+              <tr><td>4. Driving, vision and autonomous</td><td>Units 9 to 11</td></tr>
+              <tr><td>5. Writing robot code</td><td>The <a href="/reference/wpilib.html">WPILib cheat-sheet</a>, then the unit the syntax came from</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">If you scored well, here is what that means</div>
           <div class="c-body">
             <p>You can create a motor, read a sensor, hold a setpoint under closed-loop control, write a behaviour
@@ -447,6 +429,7 @@ driver.square().<span class="blank" data-answer="whileTrue"></span>(new RunIntak
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

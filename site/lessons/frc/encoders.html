@@ -6,14 +6,15 @@
   <title>Reading Position &amp; Velocity · Penguin Empire 2551</title>
   <meta name="description" content="Encoders turn what you pushed into what actually happened. getEncoder(), getPosition() and getVelocity(), their real units, and a live sandbox where you watch a mechanism ramp up." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-encoders">
   <main id="main" class="content">
@@ -21,29 +22,20 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 5 · Sensing</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 5</span>
         <h1 class="lesson-title">Reading Position &amp; Velocity</h1>
         <p class="lesson-lede">Unit 4 taught you to push. This lesson teaches you to look. Every closed loop, every
           vision alignment, and every autonomous routine in this course depends on it.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Moving a Motor</span>
+          <span class="meta-item">Unit 5</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: Moving a Motor</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Read a mechanism's position and velocity in code, and say what the numbers mean and what they do not.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Read a mechanism's position and velocity in code, and say what the numbers mean and what they do not.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -65,10 +57,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Two ordinary jobs you cannot do yet</div>
           <div class="c-body">
             <p>After Unit 4 you can spin a motor. Now try to write these:</p>
@@ -76,16 +67,16 @@
               <li>Shoot once the flywheel reaches 4000 RPM.</li>
               <li>Raise the arm to the scoring position and stop there.</li>
             </ul>
-            <p>Neither is possible. <code>motor.set(0.7)</code> is you pushing. It tells you nothing about what
+            <p>Neither is possible. <code>motor.setThrottle(0.7)</code> is you pushing. It tells you nothing about what
               happened. The motor could be spinning at 3000 RPM, or stalled against a game piece, or spinning freely
-              because the belt snapped. <code>set(0.7)</code> looks identical in all three cases.</p>
+              because the belt snapped. <code>setThrottle(0.7)</code> looks identical in all three cases.</p>
             <p>An encoder turns "I pushed" into "here is what happened." Everything in Units 6, 10 and 11 sits on
               top of it.</p>
           </div>
         </div>
 
         <!-- ===================== WHAT ===================== -->
-        <h2 id="what"><span class="section-h"><span class="num">2</span> What an encoder is</span></h2>
+        <h2 id="what">What an encoder is</h2>
         <p>An <strong>encoder</strong> is a sensor that reports how far a shaft has turned and how fast it is
           turning. Two readings, and the whole rest of this course uses one or the other.</p>
         <p>You almost certainly already have one. A SparkMax driving a Neo reads that Neo's built in encoder, and a
@@ -93,7 +84,6 @@
           into.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">The Neo's encoder is not optional</div>
           <div class="c-body"><p>REV's documentation is direct about this: running a brushless motor like a Neo
             without its integrated encoder plugged into the SparkMax's encoder port can damage the motor. The
@@ -102,32 +92,34 @@
         </div>
 
         <!-- ===================== SYNTAX ===================== -->
-        <h2 id="syntax"><span class="section-h"><span class="num">3</span> Reading it in code</span></h2>
+        <h2 id="syntax">Reading it in code</h2>
         <p>Two calls. One to reach the encoder, one to ask it a question.</p>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">Verified syntax · REVLib</div>
+          <div class="c-title">REVLib 2027 beta</div>
           <div class="c-body">
             <div class="code with-lines">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
-SparkMax armPivot = new SparkMax(3, MotorType.kBrushless);
+SparkMax armPivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
-double pos = armPivot.getEncoder().getPosition();   // rotations
-double vel = armPivot.getEncoder().getVelocity();   // RPM</code></pre>
+double pos = armPivot.getEncoder().getPosition().get();   // rotations
+double vel = armPivot.getEncoder().getVelocity().get();   // RPM</code></pre>
             </div>
-            <p style="margin-top:12px"><code>getEncoder()</code> hands you a <code>RelativeEncoder</code>, which is
-              the built in one. Then <code>getPosition()</code> and <code>getVelocity()</code> ask it for numbers.
-              You can hold onto the encoder in a field instead of calling <code>getEncoder()</code> twice, and both
-              styles are common.</p>
+            <p style="margin-top:12px"><code>getEncoder()</code> returns a <code>RelativeEncoder</code>. In REVLib 2027 the position and velocity readings are <strong>signals</strong>. Call <code>.get()</code> on a signal to read its latest value.</p>
+            <p>The sandbox always has a valid reading. On hardware, check <code>isValid()</code> before relying on feedback and handle a missing sample explicitly. For example, only log valid velocity readings:</p>
+            <div class="code"><pre><code class="language-java">var velocity = armPivot.getEncoder().getVelocity();
+            if (velocity.isValid()) {
+                org.wpilib.telemetry.Telemetry.log("Arm/VelocityRPM", velocity.get());
+            }</code></pre></div>
           </div>
         </div>
 
         <!-- ===================== UNITS ===================== -->
-        <h2 id="units"><span class="section-h"><span class="num">4</span> What the numbers mean</span></h2>
+        <h2 id="units">What the numbers mean</h2>
         <p>This is where people get burned, so read the table rather than guessing.</p>
 
         <div class="tablewrap">
@@ -136,7 +128,7 @@ double vel = armPivot.getEncoder().getVelocity();   // RPM</code></pre>
             <tbody>
               <tr><td><code>getPosition()</code></td><td>Rotations</td><td>How far the motor shaft has turned, counted from wherever the encoder was last zeroed</td></tr>
               <tr><td><code>getVelocity()</code></td><td>RPM</td><td>How fast the motor shaft is turning right now</td></tr>
-              <tr><td><code>motor.get()</code></td><td>Percent output</td><td>What you <em>asked for</em>. Not a measurement at all</td></tr>
+              <tr><td><code>motor.getThrottle()</code></td><td>Percent output</td><td>What you <em>asked for</em>. Not a measurement at all</td></tr>
             </tbody>
           </table>
         </div>
@@ -159,7 +151,6 @@ double vel = armPivot.getEncoder().getVelocity();   // RPM</code></pre>
           This course leaves both at their defaults and works in rotations and RPM throughout.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>How you apply configuration to a SPARK has changed across REVLib versions. Current
             REVLib uses a configuration object applied with <code>configure()</code>, and older code sets parameters
@@ -168,7 +159,7 @@ double vel = armPivot.getEncoder().getVelocity();   // RPM</code></pre>
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">5</span> Watch a mechanism spin up</span></h2>
+        <h2 id="run">Watch a mechanism spin up</h2>
         <p>Run this. It creates PenguinBot's arm motor on CAN ID 3, pushes at 30 percent, and prints the encoder
           every fifth cycle of the robot's 20 ms loop.</p>
 
@@ -176,22 +167,23 @@ double vel = armPivot.getEncoder().getVelocity();   // RPM</code></pre>
           <script type="text/x-java" class="sb-src">
 // On a real robot this file would start with:
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
 // PenguinSim provides stand-ins with the same names and the same method shapes.
 
 public class Main {
     public static void main(String[] args) {
-        SparkMax armPivot = new SparkMax(3, MotorType.kBrushless);
+        SparkMax armPivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
         double speed = 0.3;              // <-- CHANGE ME: try 0.6, then -0.3, then 0.9
-        armPivot.set(speed);
+        armPivot.setThrottle(speed);
 
         for (int tick = 1; tick <= 25; tick++) {
             PenguinSim.step();           // one 20 ms robot loop. Unit 7 explains the real one.
 
             if (tick % 5 == 0) {
-                double pos = armPivot.getEncoder().getPosition();
-                double vel = armPivot.getEncoder().getVelocity();
+                double pos = armPivot.getEncoder().getPosition().get();
+                double vel = armPivot.getEncoder().getVelocity().get();
                 System.out.printf("tick %2d   position = %8.2f   velocity = %8.2f%n",
                                   tick, pos, vel);
             }
@@ -204,7 +196,7 @@ public class Main {
         <p>At <code>speed = 0.3</code> you get this:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
 tick  5   position =     0.92   velocity =    14.17
 tick 10   position =     2.83   velocity =    21.64
@@ -214,7 +206,6 @@ tick 25   position =    10.78   velocity =    28.77</code></pre>
         </div>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">The sandbox's units are not the real ones</div>
           <div class="c-body"><p>PenguinSim reports degrees and degrees per second, because it drives one generic
             simulated mechanism. A real REVLib encoder reports <strong>rotations</strong> and <strong>RPM</strong>,
@@ -237,7 +228,7 @@ tick 25   position =    10.78   velocity =    28.77</code></pre>
         </div>
 
         <!-- ===================== LAG ===================== -->
-        <h2 id="lag"><span class="section-h"><span class="num">6</span> Why velocity ramps</span></h2>
+        <h2 id="lag">Why velocity ramps</h2>
         <p>Look at the velocity column again. It climbs fast at first, then flattens: 14.17, then 21.64, then 25.59,
           then 27.67, then 28.77. It is approaching a ceiling and never quite arriving.</p>
         <p>This is not the encoder being slow. The encoder reports faithfully. It is the mechanism taking time to get
@@ -256,18 +247,18 @@ tick 25   position =    10.78   velocity =    28.77</code></pre>
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- predict -->
         <div class="challenge" data-kind="text"
              data-win="21.56. Double the push, double the result, because nothing else in the model changed."
              data-lose="At 0.3 the arm reached 10.78 by tick 25. Doubling the output doubles it to 21.56. Run it and check.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Before you run it</span></div>
+          <div class="challenge-head"><span class="ch-title">Before you run it</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">In the sandbox, set <code>speed = 0.6</code>. What is the position at tick 25?
               Work it out from the 0.3 run before you press Run.</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="a number" data-answer="21.56|21.6|21.56 |21" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="a number" data-answer="21.56|21.6" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -281,13 +272,13 @@ tick 25   position =    10.78   velocity =    28.77</code></pre>
 
         <!-- fib -->
         <div class="challenge" data-kind="fib"
-             data-win="That is the verified syntax. One call to reach the encoder, one to read it."
-             data-lose="getEncoder() hands you the built in encoder. Then getPosition() or getVelocity() asks it for a number.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Read both values</span></div>
+             data-win="Correct. Get the encoder, choose the signal, then read its value."
+             data-lose="getEncoder() hands you the built in encoder. Read the position or velocity signal, then call get() for the value.">
+          <div class="challenge-head"><span class="ch-title">Read both values</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the two readings.</p>
-<pre class="fib">double pos = armPivot.<span class="blank" data-answer="getEncoder"></span>().<span class="blank" data-answer="getPosition"></span>();   // rotations
-double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<span class="blank" data-answer="getVelocity"></span>();   // RPM</pre>
+<pre class="fib">double pos = armPivot.<span class="blank" data-answer="getEncoder"></span>().<span class="blank" data-answer="getPosition"></span>().get();   // rotations
+double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<span class="blank" data-answer="getVelocity"></span>().get();   // RPM</pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
               <button class="btn btn--sm btn--ghost reset-btn" type="button">Reset</button>
@@ -298,14 +289,14 @@ double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<sp
 
         <!-- mcq which reading -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Which reading?</span></div>
+          <div class="challenge-head"><span class="ch-title">Which reading?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You want to shoot only once the flywheel is up to speed. Which reading do you
               check?</p>
             <div class="options">
               <label class="option" data-explain="That tells you how far it has turned in total, which for a flywheel is a meaningless ever growing number."><input type="radio" name="q-read" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>getPosition()</code></span></label>
               <label class="option" data-correct data-explain="Right. RPM is the flywheel's readiness. Position would just keep counting up forever."><input type="radio" name="q-read" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>getVelocity()</code></span></label>
-              <label class="option" data-explain="That returns what you commanded, not what is happening. It reads 0.7 whether the wheel is spinning or jammed."><input type="radio" name="q-read" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor.get()</code></span></label>
+              <label class="option" data-explain="That returns what you commanded, not what is happening. It reads 0.7 whether the wheel is spinning or jammed."><input type="radio" name="q-read" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>motor.getThrottle()</code></span></label>
               <label class="option" data-explain="That is what teams do before they have encoders, and it fails the moment the battery sags."><input type="radio" name="q-read" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Neither. Time it with a stopwatch</span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
@@ -315,7 +306,7 @@ double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<sp
 
         <!-- mcq meaning -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">What is 9.0?</span></div>
+          <div class="challenge-head"><span class="ch-title">What is 9.0?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt"><code>getPosition()</code> on the arm returns <code>9.0</code>. What is that?</p>
             <div class="options">
@@ -333,10 +324,10 @@ double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<sp
         <div class="challenge" data-kind="text"
              data-win="No. It has barely started. Velocity ramps up over many cycles, which is why the flywheel needs a command that waits."
              data-lose="No. The mechanism takes time to reach speed, so on the first cycle the velocity is near zero. Watch the velocity column climb in the sandbox.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">First cycle</span></div>
+          <div class="challenge-head"><span class="ch-title">First cycle</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You call <code>getVelocity()</code> on the very first cycle after
-              <code>set(0.8)</code>. Is it already at full speed?</p>
+              <code>setThrottle(0.8)</code>. Is it already at full speed?</p>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="yes or no" data-answer="no|nope|no its lower|lower|not yet|no it's lower|no it is lower" aria-label="Your answer" />
             </div>
@@ -346,34 +337,24 @@ double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<sp
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Using <code>motor.get()</code> as a speed reading.</strong> It returns what you asked for.
-                Only the encoder tells you what actually happened, and that is why you need a sensor.</li>
-              <li><strong>Assuming position is in degrees.</strong> Motor rotations by default, through whatever
-                gearbox sits between the motor and the mechanism.</li>
-              <li><strong>Thinking you need to buy an encoder.</strong> Your SparkMax and your Kraken already have
-                one. It is a method call away.</li>
-              <li><strong>Expecting velocity to hit its target immediately.</strong> It ramps, because a real
-                mechanism has mass. This is why "wait until up to speed" has to be a behaviour with an end.</li>
-              <li><strong>Reading position 0 as "the arm is down."</strong> Position 0 means wherever the encoder was
-                last zeroed. The next lesson is entirely about that.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Using <code>motor.getThrottle()</code> as a speed reading.</strong> It returns what you asked for.
+            Only the encoder tells you what actually happened, and that is why you need a sensor.</li>
+          <li><strong>Assuming position is in degrees.</strong> Motor rotations by default, through whatever
+            gearbox sits between the motor and the mechanism.</li>
+          <li><strong>Thinking you need to buy an encoder.</strong> Your SparkMax and your Kraken already have
+            one. It is a method call away.</li>
+          <li><strong>Expecting velocity to hit its target immediately.</strong> It ramps, because a real
+            mechanism has mass. This is why "wait until up to speed" has to be a behaviour with an end.</li>
+          <li><strong>Reading position 0 as "the arm is down."</strong> Position 0 means wherever the encoder was
+            last zeroed. The next lesson is entirely about that.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>An arm that knows where it is</h3>
-            </div>
+            <h3>Project: An arm that knows where it is</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot has an <code>Intake</code> class from Unit 4 with <code>intake()</code>,
@@ -392,10 +373,11 @@ double vel = armPivot.<span class="blank" data-answer="getEncoder"></span>().<sp
 
             <p>Write it in the sandbox below. The <code>main</code> method is already there to exercise your class.</p>
 
-            <div class="sandbox" data-compiler data-sim data-title="Your turn: the Arm class">
+            <div class="sandbox" data-compiler data-starter data-sim data-title="Your turn: the Arm class">
               <script type="text/x-java" class="sb-src">
 // On a real robot:
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Main {
@@ -441,30 +423,31 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java · solution</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Arm {
     // CAN ID 3, PenguinBot's arm pivot, from the map in Unit 2
-    private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+    private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
     public void setSpeed(double speed) {
         // Bonus: never exceed the team's 80% rule, whatever the caller asks for
         double safe = Math.max(-0.8, Math.min(0.8, speed));
-        pivot.set(safe);
+        pivot.setThrottle(safe);
     }
 
     public void stop() {
-        pivot.set(0);
+        pivot.setThrottle(0);
     }
 
     public double getPosition() {
-        return pivot.getEncoder().getPosition();   // rotations
+        return pivot.getEncoder().getPosition().get();   // rotations
     }
 
     public double getVelocity() {
-        return pivot.getEncoder().getVelocity();   // RPM
+        return pivot.getEncoder().getVelocity().get();   // RPM
     }
 
     public void printStatus() {
@@ -493,33 +476,32 @@ public class Arm {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What does <code>motor.getEncoder().getVelocity()</code> return?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What does <code>motor.getEncoder().getVelocity().get()</code> return?</div>
               <div class="options">
-                <label class="option" data-explain="That is what you commanded, and you read it with get()."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Percent output</span></label>
+                <label class="option" data-explain="That is what you commanded, and you read it with getThrottle()."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Percent output</span></label>
                 <label class="option" data-explain="Not from the encoder. Voltage is a different reading entirely."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Voltage</span></label>
-                <label class="option" data-explain="That is getPosition()."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Rotations turned so far</span></label>
+                <label class="option" data-explain="That is getPosition().get()."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Rotations turned so far</span></label>
                 <label class="option" data-correct data-explain="Yes, RPM by default, and it is what you would tune a flywheel against."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The motor's speed in RPM</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Where does the encoder on PenguinBot's arm come from?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Where does the encoder on PenguinBot's arm come from?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. It reads the Neo's built in encoder, and it is one method call away on the motor object you already made."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The SparkMax, from the Neo's built-in encoder</span></label>
                 <label class="option" data-explain="You can add one, and you do not have to. The next lesson covers when you would."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A separate sensor the team wired to the arm</span></label>
-                <label class="option" data-explain="The roboRIO reads the value over CAN. It does not contain the sensor."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The roboRIO's own sensor port</span></label>
+                <label class="option" data-explain="The Systemcore reads the value over CAN. It does not contain the sensor."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The Systemcore's own sensor port</span></label>
                 <label class="option" data-explain="The Driver Station displays. It does not sense anything."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The Driver Station, through the controller</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why does the sandbox's velocity climb gradually instead of jumping to its ceiling?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why does the sandbox's velocity climb gradually instead of jumping to its ceiling?</div>
               <div class="options">
                 <label class="option" data-explain="The encoder reports faithfully. The mechanism is what takes time."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder only updates its reading every few cycles</span></label>
                 <label class="option" data-explain="Bus traffic is not what you are seeing, and the sandbox has no bus at all."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The CAN bus is congested with other traffic</span></label>
@@ -529,7 +511,7 @@ public class Arm {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Position reads <code>9.0</code> on the arm. Which statement is safe?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Position reads <code>9.0</code> on the arm. Which statement is safe?</div>
               <div class="options">
                 <label class="option" data-explain="Only if a conversion factor and a known zero say so, and neither is true by default."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The arm is 9 degrees from horizontal</span></label>
                 <label class="option" data-correct data-explain="Yes, and wherever it was last zeroed is the next lesson's entire subject."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The shaft is 9 rotations from the last zero</span></label>
@@ -539,7 +521,7 @@ public class Arm {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Why is this lesson a prerequisite for PID in Unit 6?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Why is this lesson a prerequisite for PID in Unit 6?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Exactly. No sensor, no closed loop. You would just be pushing and hoping."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">PID needs a measurement to compare with the target</span></label>
                 <label class="option" data-explain="It needs a measurement. Position is the common one for an arm, and velocity for a flywheel."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">PID specifically needs a velocity, not a position</span></label>
@@ -548,13 +530,13 @@ public class Arm {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Your robot can measure itself now.</b><span>Next: what position zero actually means, and how to make it mean something.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -562,8 +544,9 @@ public class Arm {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

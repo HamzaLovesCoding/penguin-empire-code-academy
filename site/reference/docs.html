@@ -6,23 +6,23 @@
   <title>Official Docs Index · Penguin Empire 2551</title>
   <meta name="description" content="Where to look things up: WPILib, REV, CTRE, Limelight and PathPlanner, plus the full list of claims in this course that need re-checking every season." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="reference">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--dot">Reference</span>
-        <h1 style="margin-top:12px">Official Docs Index</h1>
+        <h1>Official Docs Index</h1>
         <p>Where to look things up, and the honest list of everything in this course that has a shelf life.</p>
       </div>
     </div>
@@ -33,6 +33,7 @@
         <nav class="toc" aria-label="On this page">
           <strong>On this page</strong>
           <ol>
+            <li><a href="#season-2027">2027 beta notes</a></li>
             <li><a href="#where">Where to look</a></li>
             <li><a href="#recheck">The season re-check list</a></li>
             <li><a href="#gaps">Where this course deliberately stops</a></li>
@@ -40,8 +41,23 @@
           </ol>
         </nav>
 
-        <!-- ===================== WHERE ===================== -->
-        <h2 id="where"><span class="section-h"><span class="num">1</span> Where to look</span></h2>
+        <h2 id="season-2027">2027 beta notes</h2>
+        <p>Reviewed December 29, 2026. These examples target the public beta. Check the <a href="https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta" target="_blank" rel="noopener noreferrer">release notes</a> and your team’s installed versions before deploying.</p>
+
+        <div class="tablewrap">
+          <table class="data">
+            <thead><tr><th>Part</th><th>Course baseline</th><th>Official source</th></tr></thead>
+            <tbody>
+              <tr><td>Java tools</td><td>Java 25 · WPILib 2027.1-1.0-beta · Commands v2</td><td><a href="https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html" target="_blank" rel="noopener noreferrer">Installer</a> · <a href="https://github.wpilib.org/allwpilib/docs/2027/java/index.html" target="_blank" rel="noopener noreferrer">Java API</a></td></tr>
+              <tr><td>Controller</td><td>Systemcore image 2027.1.0-beta · examples on S0</td><td><a href="https://docs.wpilib.org/en/stable/docs/zero-to-motion/imaging-your-systemcore.html" target="_blank" rel="noopener noreferrer">Image guide</a> · <a href="https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html" target="_blank" rel="noopener noreferrer">CAN addresses</a></td></tr>
+              <tr><td>Driver Station</td><td>FIRST Driver Station 2027.1.0-beta</td><td><a href="https://github.com/wpilibsuite/FirstDriverStation-Public/releases" target="_blank" rel="noopener noreferrer">Downloads</a> · <a href="https://wpilib.org/blog/the-2027-first-driver-station" target="_blank" rel="noopener noreferrer">Field support</a></td></tr>
+              <tr><td>Motor control</td><td>REVLib 2027.0.0-beta-1 · SparkMax and NEO</td><td><a href="https://software-metadata.revrobotics.com/REVLib-2027.json" target="_blank" rel="noopener noreferrer">Vendor dependency</a></td></tr>
+              <tr><td>Field coordinates</td><td>Origin at field center · +X toward blue</td><td><a href="https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html" target="_blank" rel="noopener noreferrer">Axes and headings</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For a 2026 project, keep a copy, use the WPILib importer and review the <a href="https://docs.wpilib.org/en/stable/docs/yearly-overview/yearly-changelog.html" target="_blank" rel="noopener noreferrer">API changes</a>. The final game manual, field layout and event requirements still need a kickoff check. Verify vendor tools against the actual robot with a mentor.</p>
+        <h2 id="where">Where to look</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -50,27 +66,27 @@
               <tr>
                 <td><b>WPILib</b></td>
                 <td>The authoritative reference for everything in Phase 2. Commands, subsystems, PID, robot modes, the scheduler.</td>
-                <td><a href="https://docs.wpilib.org" rel="noopener">docs.wpilib.org</a></td>
+                <td><a href="https://docs.wpilib.org" target="_blank" rel="noopener noreferrer">docs.wpilib.org</a></td>
               </tr>
               <tr>
                 <td><b>REV Robotics</b></td>
                 <td>Neo motors, SparkMax controllers, REVLib, and the Hardware Client for setting CAN IDs.</td>
-                <td><a href="https://docs.revrobotics.com" rel="noopener">docs.revrobotics.com</a></td>
+                <td><a href="https://docs.revrobotics.com" target="_blank" rel="noopener noreferrer">docs.revrobotics.com</a></td>
               </tr>
               <tr>
                 <td><b>CTRE Phoenix</b></td>
                 <td>Kraken motors, Phoenix Tuner, and the CTRE swerve generator.</td>
-                <td><a href="https://docs.ctr-electronics.com" rel="noopener">docs.ctr-electronics.com</a></td>
+                <td><a href="https://docs.ctr-electronics.com" target="_blank" rel="noopener noreferrer">docs.ctr-electronics.com</a></td>
               </tr>
               <tr>
                 <td><b>Limelight</b></td>
                 <td>Vision setup, camera configuration, AprilTag pipelines and the reading methods. Our curriculum calls this one the most valuable of the set.</td>
-                <td><a href="https://docs.limelightvision.io" rel="noopener">docs.limelightvision.io</a></td>
+                <td><a href="https://docs.limelightvision.io" target="_blank" rel="noopener noreferrer">docs.limelightvision.io</a></td>
               </tr>
               <tr>
                 <td><b>PathPlanner</b></td>
                 <td>Drawing paths, registering named commands, and building autonomous routines.</td>
-                <td><a href="https://pathplanner.dev" rel="noopener">pathplanner.dev</a></td>
+                <td><a href="https://pathplanner.dev" target="_blank" rel="noopener noreferrer">pathplanner.dev</a></td>
               </tr>
               <tr>
                 <td><b>The team's OOP refresher</b></td>
@@ -82,7 +98,6 @@
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Navigate to your season, always</div>
           <div class="c-body"><p>Every one of those sites keeps documentation for several years at once, and a search
             engine will happily hand you a page from three seasons ago that looks entirely current.</p>
@@ -91,7 +106,7 @@
         </div>
 
         <!-- ===================== RECHECK ===================== -->
-        <h2 id="recheck"><span class="section-h"><span class="num">2</span> The season re-check list</span></h2>
+        <h2 id="recheck">The season re-check list</h2>
         <p>Every claim in this course that has a shelf life, with where it appears. Work down this list at kickoff
           and you will catch almost everything before it wastes a build session.</p>
 
@@ -122,7 +137,7 @@
               <tr><td>The generated project template's file layout</td><td>Regenerated each season</td><td><a href="/lessons/frc/src-tree.html">U3</a>, <a href="/lessons/frc/constants.html">U7</a>, <a href="/lessons/frc/robot-java.html">U8</a></td></tr>
               <tr><td>The autonomous chooser class and how it publishes</td><td>WPILib internals</td><td><a href="/lessons/frc/auto-routines.html">U11</a></td></tr>
               <tr><td>Dashboard recommendations</td><td>Tools get deprecated and replaced</td><td><a href="/lessons/frc/dashboards.html">U2</a></td></tr>
-              <tr><td>roboRIO version and imaging</td><td>Hardware generations</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
+              <tr><td>Systemcore version and imaging</td><td>Hardware generations</td><td><a href="/lessons/frc/roborio-radio-can.html">U1</a></td></tr>
               <tr><td>Vendordep URLs</td><td>Version-pinned by definition</td><td><a href="/lessons/frc/vendordeps.html">U2</a></td></tr>
             </tbody>
           </table>
@@ -133,8 +148,8 @@
         <ul>
           <li><b>All of Phase 1.</b> Java has not broken source compatibility in this course's lifetime.</li>
           <li><b>What P, I and D each do</b>, and the tuning recipe. That is control theory, not an API.</li>
-          <li><b>The command lifecycle's four method names</b> and their meanings.</li>
-          <li><b>Init runs at the start of a mode. Periodic runs every 20 ms while in it.</b></li>
+          <li><b>The lifecycle of a command in Commands v2.</b> Commands v3 is a separate framework.</li>
+          <li><b>The difference between a one-time transition and a recurring control loop.</b> Method names and periods depend on the framework.</li>
           <li><b>Field-centric versus robot-centric</b> control, and why a gyro is required for one of them.</li>
           <li><b>That a position means nothing until you know where zero is</b>, whether that is an unhomed encoder,
             a gyro zeroed facing the wrong way, or a robot placed off its start pose.</li>
@@ -142,7 +157,7 @@
         </ul>
 
         <!-- ===================== GAPS ===================== -->
-        <h2 id="gaps"><span class="section-h"><span class="num">3</span> Where this course deliberately stops</span></h2>
+        <h2 id="gaps">Where this course deliberately stops</h2>
         <p>Four pages teach structure and decisions rather than code, because no verified API was available when
           they were written. This is deliberate. A course that prints an invented method signature teaches you a
           call that does not exist, which is worse than teaching nothing.</p>
@@ -163,7 +178,7 @@
           programmer is to write it back into the lesson.</p>
 
         <!-- ===================== HOW ===================== -->
-        <h2 id="how"><span class="section-h"><span class="num">4</span> How to read vendor docs</span></h2>
+        <h2 id="how">How to read vendor docs</h2>
         <p>A short skill nobody teaches explicitly, and it is most of what senior programmers actually do.</p>
 
         <ul>
@@ -180,7 +195,6 @@
         </ul>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">The habit worth keeping from this course</div>
           <div class="c-body"><p>Every code block in Phase 2 is either verified against a source, or explicitly
             flagged as needing a check. That is not caution for its own sake. It is what stops a team building three
@@ -194,6 +208,7 @@
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

@@ -6,14 +6,15 @@
   <title>REV &amp; CTRE Hardware Clients · Penguin Empire 2551</title>
   <meta name="description" content="Use the REV Hardware Client and Phoenix Tuner to set CAN IDs, push firmware, read sticky faults, and prove in fifteen seconds whether a dead mechanism is code, wiring, or build." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-vendor-clients">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 2 · The Toolchain</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 2</span>
         <h1 class="lesson-title">REV &amp; CTRE Hardware Clients</h1>
         <p class="lesson-lede">These two desktop applications talk to motor controllers directly, with no robot code
           involved. That is what makes them the fastest debugging tools you own.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Vendor Libraries</span>
+          <span class="meta-item">Unit 2</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Vendor Libraries</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Use a vendor hardware client to prove whether a dead mechanism is a code problem, a wiring problem, or a
-            build problem, before writing a line of code.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Use a vendor hardware client to prove whether a dead mechanism is a code problem, a wiring problem, or a
+          build problem, before writing a line of code.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -65,10 +57,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Two days, and the answer took fifteen seconds</div>
           <div class="c-body">
             <p>The team once lost two full days to a motor that had stopped running. The cause turned out to be a
@@ -83,7 +74,7 @@
         </div>
 
         <!-- ===================== TWO ===================== -->
-        <h2 id="two"><span class="section-h"><span class="num">2</span> Two clients, two vendors</span></h2>
+        <h2 id="two">Two clients, two vendors</h2>
         <p>Each vendor ships a desktop application for its own hardware. They are not interchangeable, and they do
           not even connect the same way.</p>
 
@@ -97,11 +88,10 @@
           </table>
         </div>
 
-        <p>The USB-C detail matters more than it sounds. A SparkMax can be tested on a workbench with no roboRIO, no
+        <p>The USB-C detail matters more than it sounds. A SparkMax can be tested on a workbench with no Systemcore, no
           radio, and no robot at all. A Kraken has to be on a powered robot you can reach over the network.</p>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <div class="c-title">Verify for current season</div>
           <div class="c-body"><p>Vendor tools get renamed and replaced. REV notes that teams on REVLib 2026 or newer
             need REV Hardware Client 2, and CTRE's tool has been through several versions. Download the version that
@@ -109,7 +99,7 @@
         </div>
 
         <!-- ===================== REV ===================== -->
-        <h2 id="rev"><span class="section-h"><span class="num">3</span> Inside the REV Hardware Client</span></h2>
+        <h2 id="rev">Inside the REV Hardware Client</h2>
         <p>Plug a SparkMax into your laptop over USB-C and the client finds it automatically. Selecting the device
           reveals four tabs worth knowing.</p>
 
@@ -121,7 +111,6 @@
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Save before you unplug</div>
           <div class="c-body"><p>Changes you make in the client are not permanent until you persist them to the
             controller's memory. In older versions of the client that button was labelled Burn Flash. As of client
@@ -130,7 +119,7 @@
         </div>
 
         <!-- ===================== FAULTS ===================== -->
-        <h2 id="faults"><span class="section-h"><span class="num">4</span> Sticky faults</span></h2>
+        <h2 id="faults">Sticky faults</h2>
         <p>A <strong>sticky fault</strong> is a record that something went wrong at some point. It does not mean
           something is wrong now. The device latches the fault so you can find out about a problem that happened
           during a match, while you were looking at the field instead of a screen.</p>
@@ -146,7 +135,7 @@
           evidence.</p>
 
         <!-- ===================== ISOLATE ===================== -->
-        <h2 id="isolate"><span class="section-h"><span class="num">5</span> Isolation, as a procedure</span></h2>
+        <h2 id="isolate">Isolation, as a procedure</h2>
         <p>When a mechanism does not move, there are exactly three places the problem can be.</p>
 
         <div class="diagram">
@@ -174,13 +163,13 @@ value, or none  a dead motor    seized, unbolted</span>
           at correct code for two days.</p>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">6</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- match -->
         <div class="challenge" data-kind="match"
              data-win="Four tools, four jobs. Knowing which one answers your question is most of debugging."
              data-lose="REV for REV hardware over USB-C, Phoenix Tuner for CTRE hardware over the radio, the Driver Station to enable and watch, VS Code to build and deploy.">
-          <div class="challenge-head"><span class="ch-kind">Match them up</span><span class="ch-title">Tool to job</span></div>
+          <div class="challenge-head"><span class="ch-title">Tool to job</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Click a tool, then click the job it does.</p>
             <div class="match">
@@ -208,7 +197,7 @@ value, or none  a dead motor    seized, unbolted</span>
 
         <!-- order -->
         <div class="challenge" data-kind="order">
-          <div class="challenge-head"><span class="ch-kind">Put them in order</span><span class="ch-title">Isolate the fault</span></div>
+          <div class="challenge-head"><span class="ch-title">Isolate the fault</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The intake does not move. Drag these checks into the order that eliminates
               the most possibilities soonest.</p>
@@ -230,7 +219,7 @@ value, or none  a dead motor    seized, unbolted</span>
 
         <!-- mcq sticky -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">A sticky fault</span></div>
+          <div class="challenge-head"><span class="ch-title">A sticky fault</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The client shows a sticky fault on the arm's SparkMax. What does that tell
               you?</p>
@@ -247,14 +236,14 @@ value, or none  a dead motor    seized, unbolted</span>
 
         <!-- short answer -->
         <div class="challenge" data-kind="text"
-             data-win="In your code. The motor, the controller, the power wiring and the mechanism just proved themselves."
-             data-lose="In your code. If the motor spins with no robot program involved, everything downstream of your code is healthy, so stop looking at the wiring.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">It spins in the client</span></div>
+             data-win="Check the robot code next. Compare the CAN bus, device ID and commanded output with the client settings."
+             data-lose="The roller worked under direct control. Compare the robot code and CAN settings next. A single successful test cannot rule out an intermittent fault.">
+          <div class="challenge-head"><span class="ch-title">It spins in the client</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You run the intake motor from the REV client and the roller spins perfectly.
-              Where is the bug?</p>
+              Which should you check next, the robot code or the roller bearings?</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="one or two words" data-answer="code|in the code|my code|the code|software|in my code" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="one or two words" data-answer="robot code|code|in the code|my code|the code|software|in my code|the robot code" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -262,37 +251,27 @@ value, or none  a dead motor    seized, unbolted</span>
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">7</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Reading a sticky fault as a live problem.</strong> It means something was wrong at some
-                point. Clear it after you fix the cause, and if it returns it is live.</li>
-              <li><strong>Thinking CAN IDs are set in code.</strong> Your code says which ID it wants. The vendor
-                client is where the device is told its ID. Mismatch them and nothing moves and nothing complains at
-                compile time.</li>
-              <li><strong>Assuming a dead motor means bad code.</strong> Prove it. Run the motor from the client and
-                find out in fifteen seconds whether code is even involved.</li>
-              <li><strong>Treating the two clients as interchangeable.</strong> Each talks only to its own vendor's
-                hardware, over a different connection.</li>
-              <li><strong>Leaving firmware to somebody else.</strong> Programmers push firmware. It sits on your list
-                right next to imaging the roboRIO.</li>
-              <li><strong>Configuring a device only in the client.</strong> Settings that live on a device and not in
-                your repository are invisible to the next person, and they vanish if the controller is replaced.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Reading a sticky fault as a live problem.</strong> It means something was wrong at some
+            point. Clear it after you fix the cause, and if it returns it is live.</li>
+          <li><strong>Thinking CAN IDs are set in code.</strong> Your code says which ID it wants. The vendor
+            client is where the device is told its ID. Mismatch them and nothing moves and nothing complains at
+            compile time.</li>
+          <li><strong>Assuming a dead motor means bad code.</strong> Prove it. Run the motor from the client and
+            find out in fifteen seconds whether code is even involved.</li>
+          <li><strong>Treating the two clients as interchangeable.</strong> Each talks only to its own vendor's
+            hardware, over a different connection.</li>
+          <li><strong>Leaving firmware to somebody else.</strong> Programmers push firmware. It sits on your list
+            right next to imaging the Systemcore.</li>
+          <li><strong>Configuring a device only in the client.</strong> Settings that live on a device and not in
+            your repository are invisible to the next person, and they vanish if the controller is replaced.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>PenguinBot's device sheet</h3>
-            </div>
+            <h3>Project: PenguinBot's device sheet</h3>
           </div>
           <div class="exercise-body">
             <p>PenguinBot's project has REVLib installed. Before any code can address a motor, every device needs a
@@ -336,23 +315,22 @@ value, or none  a dead motor    seized, unbolted</span>
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> How does the REV Hardware Client connect to a SparkMax?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> How does the REV Hardware Client connect to a SparkMax?</div>
               <div class="options">
                 <label class="option" data-explain="That is how Phoenix Tuner reaches Krakens."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Over the radio</span></label>
                 <label class="option" data-correct data-explain="Yes, which means you can test a SparkMax on a bench with no robot at all."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">USB-C, straight to the device</span></label>
-                <label class="option" data-explain="The Driver Station talks to the roboRIO, not to individual controllers."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Through the Driver Station</span></label>
+                <label class="option" data-explain="The Driver Station talks to the Systemcore, not to individual controllers."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Through the Driver Station</span></label>
                 <label class="option" data-explain="Your laptop is not on the CAN bus. The bus lives entirely on the robot."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Over the CAN bus from your laptop</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What is running the motor from the client's Run tab for?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What is running the motor from the client's Run tab for?</div>
               <div class="options">
                 <label class="option" data-explain="Motors do not hold charge."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Charging the motor before a match</span></label>
                 <label class="option" data-explain="That is a different operation, and it lives in a different tab."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Calibrating the encoder against a hard stop</span></label>
@@ -362,7 +340,7 @@ value, or none  a dead motor    seized, unbolted</span>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> You clear a sticky fault, run the mechanism, and the fault comes straight back. That means…</div>
+              <div class="cp-prompt"><span class="qn">3.</span> You clear a sticky fault, run the mechanism, and the fault comes straight back. That means…</div>
               <div class="options">
                 <label class="option" data-explain="Clearing worked. The fault re-occurred, which is different."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Clearing did not work</span></label>
                 <label class="option" data-explain="Faults can be ignored, and doing that is how a robot dies mid match."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Nothing. Sticky faults can be ignored</span></label>
@@ -372,7 +350,7 @@ value, or none  a dead motor    seized, unbolted</span>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Where does a device's CAN ID actually get set?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Where does a device's CAN ID actually get set?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. The device is told its ID in the vendor client, and your code has to match."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the device, using the vendor client</span></label>
                 <label class="option" data-explain="Your code states which ID it wants to talk to. It cannot assign one."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">In the constructor argument in your code</span></label>
@@ -381,13 +359,13 @@ value, or none  a dead motor    seized, unbolted</span>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You can prove where a fault is.</b><span>Next: the numbers those clients assign, and the one error message they cause.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -395,8 +373,9 @@ value, or none  a dead motor    seized, unbolted</span>
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

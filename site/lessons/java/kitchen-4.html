@@ -3,44 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alice's Kitchen 4 · Recipes &amp; Health · Penguin Empire 2551</title>
+  <title>Alice's Kitchen 4: Recipes &amp; Health · Penguin Empire 2551</title>
   <meta name="description" content="Stage 4 of the capstone project. Build meals out of ingredients, add a health bar, and run the whole story from start to finish." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-kitchen-4">
   <main id="main" class="content">
     <div class="content-inner">
 
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J6 · Capstone Project</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 33</span>
-        <h1 class="lesson-title">Alice's Kitchen 4 · Recipes &amp; Health</h1>
+        <h1 class="lesson-title">Alice's Kitchen 4: Recipes &amp; Health</h1>
         <p class="lesson-lede">The last stage. A meal is made from ingredients, behaves like any other
           food, and fills a health bar. Then you run the whole story.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 60 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Project</span>
+          <span class="meta-item">Lesson 33</span>
+          <span class="meta-item">60 min</span>
         </div>
       </header>
 
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Make a class that is both a product and an ingredient, and finish the program.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Make a class that is both a product and an ingredient, and finish the program.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -57,17 +49,17 @@
 
       <div class="prose">
 
-        <h2 id="start"><span class="section-h"><span class="num">1</span> Where you start</span></h2>
+        <h2 id="start">Where you start</h2>
         <p>Begin from your stage 3 solution. You have <code>Item</code>, <code>Appliance</code>,
           <code>Food</code>, <code>Person</code> and <code>Kitchen</code>, with a proximity rule and a
           working inventory.</p>
 
-        <h2 id="meal"><span class="section-h"><span class="num">2</span> A meal is a food</span></h2>
+        <h2 id="meal">A meal is a food</h2>
         <p>The project requires that a meal behaves the same way as the other foods, so it can be eaten and
           used in further recipes. That is a single decision in the code.</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">static class Meal extends Food {</code></pre>
         </div>
 
@@ -76,7 +68,7 @@
           <code>eat</code> works on it immediately. That is polymorphism from lesson 26 paying off.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">static class Meal extends Food {
     private ArrayList&lt;String&gt; ingredients;
 
@@ -94,12 +86,12 @@
           meal counts as clean, so <code>eat</code> will accept it without the student having to remember
           to wash it.</p>
 
-        <h2 id="health"><span class="section-h"><span class="num">3</span> The health bar</span></h2>
+        <h2 id="health">The health bar</h2>
         <p>Add a health field to <code>Person</code> and raise it when something is eaten. Clamp it at 100
           using <code>Math.min</code> from lesson 4, or with an <code>if</code>.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">private int health = 0;
 
 public int getHealth() { return health; }
@@ -116,15 +108,11 @@ public void eat(Food food) {
 }</code></pre>
         </div>
 
-        <h2 id="tasks"><span class="section-h"><span class="num">4</span> Your tasks</span></h2>
+        <h2 id="tasks">Your tasks</h2>
 
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Stage 4</div>
-              <h3>Recipes &amp; Health</h3>
-            </div>
+            <h3>Stage 4: recipes &amp; health</h3>
           </div>
           <div class="exercise-body">
             <ol class="task-list">
@@ -156,7 +144,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show the complete program</summary>
               <div class="reveal-body">
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">import java.util.ArrayList;
 
 public class Main {
@@ -303,7 +291,7 @@ public class Main {
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">   0 1 2 3 4 5 6
 0  . . . . . . F
 1  . . . . . . .
@@ -334,7 +322,7 @@ Final health: 50</code></pre>
           </div>
         </div>
 
-        <h2 id="done"><span class="section-h"><span class="num">5</span> What you built</span></h2>
+        <h2 id="done">What you built</h2>
         <p>The finished program uses most of the Java track.</p>
         <ul>
           <li>Variables, types and operators for positions, health and the clean flag.</li>
@@ -352,20 +340,20 @@ Final health: 50</code></pre>
         <div class="challenge" data-kind="text"
              data-win="Correct. Eating twice at 25 each gives 50."
              data-lose="It is 50. Each successful eat adds 25, and two of them succeeded. The dirty tomato was refused.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Final health</span></div>
+          <div class="challenge-head"><span class="ch-title">Final health</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Alice tries to eat a dirty tomato, washes it and eats it, then eats
               a meal. Each successful meal adds 25. What is her final health?</p>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type a number…" data-answer="50" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
           </div>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Why eat accepts a Meal</span></div>
+          <div class="challenge-head"><span class="ch-title">Why eat accepts a Meal</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt"><code>eat</code> takes a <code>Food</code> and was never changed.
               Why does it accept a <code>Meal</code>?</p>
@@ -383,7 +371,7 @@ Final health: 50</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="Correct. Extend Food, pass the name up with super, and mark it clean so it can be eaten."
              data-lose="Meal extends Food so it can be eaten, passes the name to super, and calls wash so it counts as clean.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Build the Meal class</span></div>
+          <div class="challenge-head"><span class="ch-title">Build the Meal class</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the class so a meal can be eaten like any other food.</p>
 <pre class="fib">static class Meal extends <span class="blank" data-answer="Food"></span> {
@@ -403,14 +391,13 @@ Final health: 50</code></pre>
 
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Why does <code>Meal</code> extend <code>Food</code> rather than <code>Item</code>?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Why does <code>Meal</code> extend <code>Food</code> rather than <code>Item</code>?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Correct. Extending Food means every method that already accepts a Food accepts a Meal with no change."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">So it works anywhere a <code>Food</code> is expected</span></label>
                 <label class="option" data-explain="Meal could extend Item and compile. It just would not work with eat."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because <code>Item</code> cannot be extended by two classes</span></label>
@@ -420,7 +407,7 @@ Final health: 50</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Why does the <code>Meal</code> constructor call <code>wash()</code>?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Why does the <code>Meal</code> constructor call <code>wash()</code>?</div>
               <div class="options">
                 <label class="option" data-explain="Java requires super first, but not wash. That call is a design decision."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because Java requires it</span></label>
                 <label class="option" data-explain="wash sets a flag. It has nothing to do with the ingredient list."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To empty the ingredient list after cooking</span></label>
@@ -430,7 +417,7 @@ Final health: 50</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Which structure holds the kitchen floor, and which holds the inventory?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Which structure holds the kitchen floor, and which holds the inventory?</div>
               <div class="options">
                 <label class="option" data-explain="Each one uses the structure that fits its behaviour, which is the point of the exercise."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Both use a 2D array</span></label>
                 <label class="option" data-explain="It is the other way round. The floor has a fixed size and the inventory does not."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An <code>ArrayList</code> for the floor, a 2D array for the inventory</span></label>
@@ -440,7 +427,7 @@ Final health: 50</code></pre>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> What is the clearest sign that the item family was designed well?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> What is the clearest sign that the item family was designed well?</div>
               <div class="options">
                 <label class="option" data-explain="Line count is not the measure. The measure is how much had to change."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The program is short and easy to scroll through</span></label>
                 <label class="option" data-correct data-explain="Correct. Adding Meal required no change to eat, to the inventory, or to the kitchen."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Adding <code>Meal</code> needed no changes to existing methods</span></label>
@@ -449,12 +436,12 @@ Final health: 50</code></pre>
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <div class="mark-complete">
-          <div class="mc-text"><b>Phase 1 complete.</b><span>You can read and write Java. Phase 2 puts it on the robot, starting with the hardware the code runs on.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -462,8 +449,9 @@ Final health: 50</code></pre>
     </div>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

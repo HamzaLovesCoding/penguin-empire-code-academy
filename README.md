@@ -1,23 +1,19 @@
 # Penguin Empire 2551 · Code Academy
 
-An interactive tutorial website that takes a new FRC Team 2551 programmer from **zero coding
-experience** to **programming a competition robot** in Java + WPILib.
+Team 2551’s programming course has **64 lessons, 2 exams and 4 reference pages**.
+Students can practice as guests or sign in to sync progress between computers.
 
-Every season, a rookie shows up wanting to write robot code and gets handed a 40-page PDF and
-a "just read the WPILib docs." This is the replacement: a sequenced, 68-lesson curriculum where
-you write and run real Java in the browser on the very first page, and end up shipping a swerve
-drivetrain with vision-assisted autonomous.
+[Published site](https://hamzalovescoding.github.io/penguin-empire-code-academy/) ·
+[Curriculum manifest](site/assets/js/course.js) · [2027 beta notes](site/reference/docs.html#season-2027)
 
-**→ Live site: <https://hamzalovescoding.github.io/penguin-empire-code-academy/>**
-
-**Status:** 47 of 68 lessons written and live. Both phases are fully outlined; the remaining
-lessons are drafted as specs and render as "coming soon" in the sidebar.
+This README describes the local source. GitHub Pages updates separately when the
+Pages workflow runs on `main`.
 
 ---
 
 ## The curriculum
 
-**Phase 1 · Java & Object-Oriented Programming** — 6 units, no robot yet. Starts at
+**Phase 1 · Java & Object-Oriented Programming** — 33 lessons in 6 units, no robot needed. Starts at
 "what even is a variable" and ends with interfaces, polymorphism, and a multi-stage capstone
 project. This exists because most FRC programming tutorials assume Java you don't have.
 
@@ -30,67 +26,99 @@ project. This exists because most FRC programming tutorials assume Java you don'
 | J5 | Object-Oriented Programming — classes, fields, encapsulation, inheritance, interfaces, enums, lambdas |
 | J6 | Capstone — a four-stage project built up across the whole phase |
 
-**Phase 2 · FRC Robot Programming** — 13 units, real hardware. What the roboRIO/radio/CAN bus
-actually are, the WPILib toolchain, project anatomy, motors, encoders, PID, the command-based
-framework, swerve, Limelight vision, autonomous routines, and game day.
+**Phase 2 · FRC Robot Programming** covers 31 lessons in 13 units. It starts with
+Systemcore, the radio and CAN. Students build up to motor control, encoders, PID,
+commands, swerve, vision, autonomous routines and competition troubleshooting.
+
+The current examples use Java 25, WPILib `2027.1-1.0-beta`, Commands v2 and REVLib
+`2027.0.0-beta-1`. The example controller uses bus S0. The [season guide](site/reference/docs.html#season-2027)
+links to the release notes and lists what to recheck when the final game manual,
+field layout, official images and vendor libraries arrive. Hardware exercises
+require mentor supervision and settings specific to your robot.
 
 ---
 
-## What makes it more than a pile of HTML
+## How the course works
 
-The lessons are interactive, not just prose. Everything below is a custom widget in
-[widgets.js](site/assets/js/widgets.js) — no framework, no dependencies:
+- **Java editors.** OneCompiler runs a single Java file per editor. Copy and
+  Download use the latest file reported by that editor. Do not put credentials
+  in a third-party editor. Save edits before leaving the page or signing out.
+- **PenguinSim.** [The simulation](site/assets/js/sim/README.md) follows each
+  FRC exercise in the same file. It provides small stand-ins for SparkMax,
+  sensors, PID and command scheduling. Its encoder uses degrees and degrees per
+  second. Real REV encoder defaults are rotations and RPM.
+- **Practice.** A lesson unlocks completion after each graded challenge and
+  checkpoint has been solved. A checkpoint needs every answer correct in one
+  attempt. The CAN map and all five Driver Station scenarios count too. The
+  course remembers solved tasks and honors earlier lesson completions.
+  Exploratory diagrams, hardware checklists and editor runs stay optional.
+- **Exams.** Each phase closes with four five-question sections and five coding
+  prompts. Each section keeps its best score. The coding prompts keep their
+  individual best results. A zero counts as attempted. An unanswered part
+  stays blank. All 25 questions must be graded to finish, with no minimum score.
+  Completing every lesson in a phase makes its exam the next activity. Students
+  can still browse ahead. Lesson percentages exclude the exams.
+- **Progress.** Grading happens in the browser. Scores are practice records,
+  unsuitable for proctored assessment. Only completion markers and scores sync.
+  The site does not save answer text in the progress table.
+- **[Rewards](site/rewards.html)** — the first completion of each lesson earns 10 credits.
+  Six packs of FRC parts each give one random piece per open. Each pack lists its
+  pieces and their chances, and never repeats a piece. There are 24
+  pack cards to find and eight more to unlock at 3, 6, 12, 20, 30, 40, 50 and
+  64 lessons. Each card explains the part’s role.
+  The collection supports search, filters, sorting and saved cards. The milestone
+  path links to the next lesson that will earn credit.
+- **[Quick review](site/play.html).** Ten questions drawn from finished lessons, with
+  a speed bonus. Missed questions come back in later rounds. It reads the questions
+  from the lesson pages, so editing a lesson updates it. The best score and missed
+  questions stay in the browser. Rounds pay no credits, because the lessons already
+  pay exactly what the full card set costs. A prompt that only makes sense beside its
+  lesson is skipped by `NEEDS_LESSON` in `play.js`.
+- **Feedback.** A first wrong choice gets a hint and another try. The second shows the
+  answer. Sounds are synthesized in `feel.js` and have a mute button. Motion and
+  confetti follow the system’s reduced-motion setting.
 
-- **A live Java compiler.** Code blocks marked `data-compiler` run real Java against
-  OneCompiler and print real output, including real compiler errors. Robot-shaped lessons add
-  `data-sim`, which prepends **PenguinSim** — a small fake-WPILib shim
-  ([penguinsim.java.txt](site/assets/js/sim/penguinsim.java.txt)) so `TalonFX`, `CANSparkMax`,
-  and `XboxController` code compiles and behaves plausibly without a robot on the bench.
-- **Signal path diagram** — click any part of the battery → breaker → PDP → motor controller →
-  motor chain to learn what it does; cut a wire and everything downstream goes dark.
-- **Driver Station trainer** — you're shown three status lights and have to diagnose the fault.
-- **CAN ID assigner** — hands you a device list and catches duplicates, reserved IDs, and
-  out-of-range values, which is the single most common rookie wiring mistake.
-- **File tree explorer**, drag-to-order, match-pairs, fill-in-the-blank code, predict-the-output,
-  multiple choice, and scored end-of-unit checkpoints.
-- **Progress tracking** for completed lessons and setup checklists, saved in the browser
-  and synced to an optional account.
+## QA
 
-Lessons also carry "war story" callouts — `--pitfall`, `--season`, `--verified` — for the
-things that only get learned by losing a match to them.
+The site uses plain HTML, CSS and JavaScript. The course manifest drives the
+sidebar, curriculum, dashboard, exams and navigation. Node runs local tools
+and packages the files for GitHub Pages.
 
----
-
-## Tech
-
-Deliberately a **static site**: plain HTML, CSS, and vanilla JS. No build step, no framework,
-no npm install to read a lesson. That's a design decision, not laziness — this has to be
-maintainable by the next student who inherits it, and "learn React first" would kill it.
-
-- ~3,000 lines of hand-written CSS/JS across 5 stylesheets and 3 scripts
-- Design tokens + the team's real brand colors and logo in [brand.css](site/assets/css/brand.css)
-- Mobile-first; every lesson is checked for horizontal overflow at 390 px
-- One manifest file drives the sidebar, syllabus, progress %, and prev/next links
-
-Node is used only for local tooling (dev server, screenshots, QA), never to build the site.
-
-### QA gates
-
-Two Puppeteer harnesses run against every live lesson before a batch ships:
+With Node 22+ and Chrome installed, run the full browser suite from the repository root.
 
 ```bash
-node audit.mjs    # markup contract, broken links, console errors, 390px overflow
-node smoke.mjs    # clicks every "Check" button with right AND wrong answers
+npm ci
+npm test
 ```
 
----
+Set `CHROME` to your Chrome or Chromium executable if it is outside the default
+macOS installation. The test runner rebuilds `_site/` **without account settings**,
+serves it on a temporary loopback port under the repository path and closes
+the server when finished. It uses isolated browser profiles. The account test
+intercepts authentication and password reset calls. The network audit also
+checks the site’s external scripts and fonts.
+
+For a running dev server, optionally set `BASE` and run individual checks.
+
+```bash
+node audit.mjs             # pages, section links, console, widgets and 390px layout
+node smoke.mjs             # exercise grading and the gate on every lesson
+node progress-smoke.mjs    # account UI, exam retries, keyboard navigation and moderator CSV
+node rewards-smoke.mjs     # packs, credits, filters, restored cards and layouts
+node feel-smoke.mjs        # retries, lesson bar, finish screen, sound and Quick review
+```
+
+The password-reset handler has a separate Deno test that stubs the admin calls.
+
+```bash
+deno test --no-lock --node-modules-dir=none --allow-env supabase/functions/reset-password/index.test.ts
+```
 
 ## Running it locally
 
-Needs [Node.js](https://nodejs.org) — only for the dev server and QA tools.
+The local server only needs [Node.js](https://nodejs.org).
 
 ```bash
-npm install       # only if you want to run audit.mjs / smoke.mjs
 node serve.mjs    # → http://localhost:4321
 ```
 
@@ -107,44 +135,96 @@ node build-pages.mjs /penguin-empire-code-academy
 
 ### Accounts
 
-Progress always saves in the browser, so nobody has to sign in. When the build
-has Supabase settings, a **Sign in** button appears in the header. Students
-pick a username and password (no email), and their lessons and checklist ticks
-sync to that account in the background. Anything done before signing in is
-added to the account. Signing out clears the browser's copy, since team
-laptops are shared.
+Guest progress is stored in this browser. Signing in merges it with the student’s
+account. Sign out on shared laptops to clear the local copy. Check the sync
+indicator before signing out, especially after working offline.
 
-Setup, once, in a Supabase project:
+For a new Supabase project, use the following setup.
 
-1. Run `supabase/migrations/20261208000000_progress.sql` (SQL editor or `supabase db push`).
-   It creates one `progress` table that students can only read and write their own rows of.
-2. Under **Authentication → Sign In / Providers → Email**, turn **Confirm email off**.
-   Usernames become placeholder addresses (`name@students.pe2551.invalid`) that can't
-   receive mail, so confirmation would block every sign-up.
-3. Add two GitHub Actions variables, from **Project Settings → API**:
-   `SITE_SUPABASE_URL` (the project URL) and `SITE_SUPABASE_ANON_KEY` (the anon/publishable key).
-   The anon key is meant to be public; row-level security is what protects the data.
-
-There's no self-serve password reset. To reset a student, find
-`<username>@students.pe2551.invalid` under **Authentication → Users** and set a new password.
-Builds and `node serve.mjs` runs without the two variables stay guest-only.
-
-To try it locally, copy `.env.example` to `.env.local` (git-ignored), fill in the two values, and run:
+1. Apply [the progress migration](supabase/migrations/20261208000000_progress.sql)
+   and [the moderator migration](supabase/migrations/20261210000000_moderators.sql)
+   in timestamp order. Row-level security keeps writes scoped to the signed-in user.
+2. Turn off email confirmation in Supabase Auth. Usernames map to reserved,
+   undeliverable addresses of the form `name@students.pe2551.invalid`.
+3. For a local preview, supply `SITE_SUPABASE_URL` and `SITE_SUPABASE_ANON_KEY`
+   using the names in [.env.example](.env.example). For Pages, the workflow
+   reads the same two GitHub Actions variables. Only a public publishable or
+   anonymous key belongs in the site. Both settings are optional in guest mode.
 
 ```bash
 node --env-file=.env.local serve.mjs
 ```
+
+**Moderators** use [the moderator page](site/moderator/index.html) with an
+existing account. The moderator migration documents how the project owner
+assigns the role. The database controls roster access. Moderators can inspect
+lessons, checklists and exam results by section, and export CSV. A student
+cannot grant themselves access through the interface.
+
+**Username recovery** requires both the [recovery migration](supabase/migrations/20261229000000_account_recovery.sql)
+and the [reset-password Edge Function](supabase/functions/reset-password/index.ts).
+Publishing static files alone cannot install either. Apply the migration
+before deploying the function to the same project. Keep its admin key in the
+Edge runtime. [The function configuration](supabase/config.toml) permits a
+signed-out request because the endpoint checks a single-use code.
+Once both are installed, set `SITE_ACCOUNT_RECOVERY=true` in the local
+environment or in GitHub Actions variables and rebuild. Until then, the
+sign-in dialog directs students to a programming lead for password resets.
+
+After confirming the current password, students can save a code from the
+account menu. Only its digest is stored. Codes expire after one year. Issuing
+a new code, changing the password or using the code invalidates the old one.
+If recovery is unavailable or a student has no code, a project administrator
+must verify the student’s identity and reset the password in Supabase Auth.
+
+**Storage format** uses `check:practice.<lesson-id>:<step>` for solved activities,
+`check:exam.<track>.s1:<score>` through `s4` for quiz scores and
+`check:exam.<track>.q21:<0-or-1>` through `q25` for coding questions. The best
+recorded score wins when merging devices. Keep lesson IDs, order of graded
+tasks, section order and prompt numbers stable to preserve previous work.
+These records share the existing progress table and require no extra columns.
+
+---
+
+### Reward storage
+
+The wallet counts completed lessons, including old progress. Undoing a completion
+keeps its credit via a permanent `check:credited.<lesson-id>:0` tick. Each card
+drawn from a pack uses one `check:pack-cards:<card-id>` tick. These share the existing progress sync
+and stay separate from lesson counts. Keep card IDs and prices stable in
+`site/assets/js/site.js`. If two offline purchases exceed the balance when merged,
+the shop funds them in card order and unlocks reserved pieces as more credits arrive.
+
+A pack holds two Commons (35% each), an Uncommon (20%) and a Rare (10%). Cards already
+drawn drop out and the rest share the chance. Opening every pack four times costs 640
+credits, exactly what all 64 lessons pay, so everyone can finish the collection.
+
+Saving a card uses `check:saved-cards:<card-id>` and works on locked cards too.
+Keep the card IDs stable when extending the catalog. The draw is saved
+before the animation runs. Skip and replay only change the presentation.
+With reduced motion enabled, students see the card immediately.
+
+Like the lesson checkmarks, these collectibles are self-reported and have no
+cash value. Card art and descriptions live in `site/assets/img/cards-*.webp`
+and `site/assets/js/rewards.js`.
 
 ---
 
 ## Layout
 
 ```
-site/                           ← everything that gets deployed
+site/                           ← public pages plus the local-only hero-lab.html
   index.html                    ← landing page
+  dashboard.html                ← student progress, activity and exams
   syllabus.html                 ← full curriculum, rendered from the manifest
+  exam/  reference/             ← phase exams and reference pages
+  moderator/                    ← team progress and CSV export
+  rewards.html                  ← pack shop, card collection and milestones
+  play.html                     ← Quick review rounds
+  404.html                      ← shown by GitHub Pages for a missing address
   lessons/java/*.html           ← Phase 1
   lessons/frc/*.html            ← Phase 2
+  assets/vendor/                ← highlight.js 11.9.0, unmodified
   assets/css/  brand.css        ← design tokens, colors, fonts, buttons
                layout.css       ← header / sidebar / footer shell
                lesson.css       ← reading view + every interactive widget
@@ -152,7 +232,11 @@ site/                           ← everything that gets deployed
                hero.css         ← landing hero
   assets/js/   course.js        ← THE CURRICULUM MANIFEST (single source of truth)
                site.js          ← header/sidebar/footer, progress tracking
-               widgets.js       ← all interactive widgets
+               account.js       ← sign-in, sync and account recovery
+               widgets.js       ← interactive grading and editors
+               rewards.js       ← card collection, milestones and packs
+               play.js          ← Quick review questions, scoring and results
+               feel.js          ← sounds, confetti and the mute button
                sim/             ← PenguinSim fake-WPILib shim
 content/                        ← authoring material (not deployed)
   source/                       ← extracted text of 2551's onboarding curriculum
@@ -169,7 +253,7 @@ manifest, then set `ready: true` with an `href` once the page exists.
 
 ```js
 { id: "j-variables", t: "Variables & Data Types",
-  ready: true, href: "/lessons/java/variables", dur: "20 min" }
+  ready: true, href: "/lessons/java/variables.html", dur: "20 min" }
 ```
 
 ---
@@ -181,7 +265,7 @@ manifest, then set `ready: true` with an `href` once the page exists.
 3. Set `<body data-page="lesson" data-lesson="THE-ID-FROM-THE-MANIFEST">`.
 4. Build the content out of the blocks below.
 5. Flip that lesson to `ready: true` in `course.js`.
-6. Run `node audit.mjs` and `node smoke.mjs` — both must be green.
+6. Run `npm test` and check the new lesson in both color themes.
 
 ### Interactive building blocks
 
@@ -190,7 +274,7 @@ Just write the HTML; `widgets.js` finds and wires it up.
 | Block | What it is |
 |-------|-----------|
 | `<div class="sandbox" data-compiler>` + `<script type="text/x-java" class="sb-src">` | **Live Java compiler** (runs real code via OneCompiler) |
-| `<div class="sandbox" data-compiler data-sim>` | Same, with **PenguinSim** prepended so robot-shaped code runs |
+| `<div class="sandbox" data-compiler data-sim>` | Same, with **PenguinSim** appended so robot-shaped code runs |
 | `<div class="challenge" data-kind="fib">` with `<span class="blank" data-answer="...">` | Fill-in-the-blank code |
 | `<div class="challenge" data-kind="text">` with `<input class="answer-input" data-answer="a\|b">` | Predict-the-output / short answer |
 | `<div class="challenge" data-kind="mcq">` with `<label class="option" data-correct>` | Multiple choice |
@@ -201,7 +285,7 @@ Just write the HTML; `widgets.js` finds and wires it up.
 | `<div class="canid" data-reserved="0,1">` with `.ci-row` | **CAN ID assigner** — checks duplicates, reserved IDs, 0–63 range |
 | `<div class="ftree">` with `.ft-row` | **File tree** — click a file to see what belongs in it |
 | `<ol class="checklist" data-key="...">` | Install checklist with saved progress |
-| `<ul class="order-list">` with `.order-item[data-pos]` | Drag-to-order |
+| `<ul class="order-list">` with `.order-item[data-pos]` | Order via drag or up/down buttons |
 | `<details class="reveal">` | Hint / reveal-solution accordion |
 | `.callout--why / --verified / --pitfall / --season / --tip / --note` | War-story & syntax sidebars |
 | `.code` / `.code.with-lines` | Syntax-highlighted code block with copy button |
@@ -214,11 +298,10 @@ Just write the HTML; `widgets.js` finds and wires it up.
 
 ## Content sources
 
-Lessons are built from Team 2551's own onboarding curriculum and verified against the official
+Lessons draw on Team 2551’s onboarding curriculum and the official
 [WPILib](https://docs.wpilib.org/), [REV](https://docs.revrobotics.com/),
 [CTRE/Phoenix](https://pro.docs.ctr-electronics.com/), [Limelight](https://docs.limelightvision.io/),
-and [PathPlanner](https://pathplanner.dev/) docs. WPILib changes every year — anything
-season-specific is flagged **"verify for current season"** rather than silently going stale.
+and [PathPlanner](https://pathplanner.dev/) docs. Use the dated release notes in the course when older authoring specs refer to previous seasons.
 
 ---
 

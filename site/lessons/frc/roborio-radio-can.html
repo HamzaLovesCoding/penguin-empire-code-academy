@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoboRIO, Radio &amp; the CAN Bus · Penguin Empire 2551</title>
-  <meta name="description" content="Trace a command from your code to a spinning motor. The roboRIO, the radio, the CAN bus loop and the PDH, plus what fails when each one breaks." />
+  <title>Systemcore, Radio &amp; the CAN Bus · Penguin Empire 2551</title>
+  <meta name="description" content="Trace a command from your code to a spinning motor. The Systemcore, the radio, the CAN bus and the PDH, plus what fails when each one breaks." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-roborio-radio-can">
   <main id="main" class="content">
@@ -21,37 +22,28 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 1 · The Robot's Body</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 1</span>
-        <h1 class="lesson-title">RoboRIO, Radio &amp; the CAN Bus</h1>
+        <h1 class="lesson-title">Systemcore, Radio &amp; the CAN Bus</h1>
         <p class="lesson-lede">One line of your code has to travel through four pieces of hardware before a wheel turns.
           Learn that path now and you will diagnose most robot failures without opening your code at all.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Unit 0</span>
+          <span class="meta-item">Unit 1</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Unit 0</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Trace a command from your code to a spinning motor, name every component it passes through, and
-            predict what fails when any one of them breaks.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Trace a command from your code to a spinning motor, name every component it passes through, and
+          predict what fails when any one of them breaks.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
         <strong>On this page</strong>
         <ol>
           <li><a href="#why">Why this matters</a></li>
-          <li><a href="#rio">The roboRIO</a></li>
+          <li><a href="#rio">The Systemcore</a></li>
           <li><a href="#radio">The radio</a></li>
           <li><a href="#can">The CAN bus</a></li>
           <li><a href="#pdh">The PDH</a></li>
@@ -67,45 +59,35 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-          <div class="c-title">One broken wire kills the whole loop</div>
+          <div class="c-title">One bad connection, several silent motors</div>
           <div class="c-body">
-            <p>The CAN bus is a loop. Every motor controller sits on the same pair of wires, and the chain runs out
-              from the roboRIO, through each device, and back. One crimp that vibrated apart during a match is
-              enough. Every device past the break stops answering.</p>
-            <p>This happens often. Expect it. It is the reason an experienced programmer, watching several motors go
-              dead at once, does not start by re-reading their code.</p>
+            <p>The intake spins, but three drive motors all stop answering. Look at their wiring order. One loose crimp on a shared CAN line can explain all three timeouts.</p>
+            <p>Each bus has two ends. Trace from Systemcore through the devices toward the far terminator. A break can also spoil termination for devices on the near side, so check the whole line with your electrical lead.</p>
           </div>
         </div>
 
         <!-- ===================== RIO ===================== -->
-        <h2 id="rio"><span class="section-h"><span class="num">2</span> The roboRIO</span></h2>
-        <p>The roboRIO is the computer bolted to the robot. WPILib calls it "the main robot controller" and says it
-          "serves as the brain for the robot running team-generated code." You write code on your laptop, build it,
-          and deploy it onto the roboRIO. From then on the roboRIO runs it, on its own, about fifty times a second.</p>
+        <h2 id="rio">The Systemcore</h2>
+        <p><strong>Limelight Systemcore</strong> is the 2027 robot controller. Its Raspberry Pi Compute Module 5 runs your deployed Java program. A normal <code>TimedRobot</code> runs a loop every 20 ms by default, about 50 times per second.</p>
         <p>Two facts to keep:</p>
         <ul>
           <li><strong>Your code does not run on your laptop.</strong> The laptop sends commands and displays output.
-            Everything else happens on the roboRIO.</li>
-          <li><strong>You image it every season.</strong> Imaging flashes the roboRIO with the current year's system
-            image using the roboRIO Imaging Tool, which arrives with the FRC Game Tools you install in Unit 2. An
-            unimaged roboRIO will not accept this season's code.</li>
+            Everything else happens on the Systemcore.</li>
+          <li><strong>Match the image to the tools.</strong> The operating system on the controller must be compatible with your project and Driver Station. A code deploy only replaces the robot program.</li>
         </ul>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Verify for current season</div>
-          <div class="c-body"><p>Which roboRIO your team runs matters. Team 2551 used a roboRIO 1 and planned to move
-            to a roboRIO 2, which boots from a microSD card and is imaged differently. Check the current WPILib and
-            NI documentation for your model before imaging anything.</p></div>
+          <div class="c-title">Imaging Systemcore</div>
+          <div class="c-body"><p>Use the <a href="https://docs.wpilib.org/en/stable/docs/zero-to-motion/imaging-your-systemcore.html" target="_blank" rel="noopener noreferrer">WPILib imaging guide</a> with a mentor. Match the <code>.llupdate</code> file to your hardware revision, connect by USB or Wi-Fi and use OS Update in the web interface. Leave power connected throughout.</p>
+            <p>The old NI imaging tool is for roboRIO. Our <a href="/reference/docs.html#season-2027">2027 notes</a> list the tools used in this course.</p></div>
         </div>
 
         <!-- ===================== RADIO ===================== -->
-        <h2 id="radio"><span class="section-h"><span class="num">3</span> The radio</span></h2>
-        <p>The radio is the robot's wireless access point. It connects to the roboRIO over Ethernet and gives your
+        <h2 id="radio">The radio</h2>
+        <p>The radio is the robot's wireless access point. It connects to the Systemcore over Ethernet and gives your
           laptop and the Driver Station a way to reach the robot without a cable.</p>
         <p>The current FRC radio is the <strong>Vivid-Hosting VH-109</strong>. WPILib notes it "uses Wi-Fi 6E to avoid
           the common congestion problems that plague 2.4 GHz Wi-Fi networks," and it carries four Ethernet ports, so
@@ -120,12 +102,11 @@
             used." You take the robot to the field's setup station and their computer handles it. Afterwards you
             reconfigure it for your own shop network.</li>
           <li><strong>You can bypass it entirely.</strong> Plug an Ethernet cable from your laptop straight into the
-            roboRIO. That is called tethering, and it removes the radio from the problem. It is the fastest way to
+            Systemcore. That is called tethering, and it removes the radio from the problem. It is the fastest way to
             find out whether a connection failure is a radio problem or a robot problem.</li>
         </ul>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">The single most useful move in Unit 1</div>
           <div class="c-body"><p>When you cannot connect, tether by Ethernet before you change anything. If the tether
             works, the robot and your code are fine and the radio is the suspect. If the tether also fails, stop
@@ -133,19 +114,16 @@
         </div>
 
         <!-- ===================== CAN ===================== -->
-        <h2 id="can"><span class="section-h"><span class="num">4</span> The CAN bus</span></h2>
-        <p>CAN is the wiring that carries instructions from the roboRIO to every motor controller. It is a green and
-          yellow twisted pair, and the important part is its shape.</p>
-        <p>CAN is <strong>one shared loop</strong>, not one cable per motor. The pair leaves the roboRIO, passes
-          through every device in turn, goes through the Power Distribution Hub, and returns to the roboRIO. Because
-          all devices share the same two wires, each device needs a unique number so the roboRIO can address exactly
-          one of them. That number is its <strong>CAN ID</strong>, and it gets a full lesson in Unit 2.</p>
-        <p>Under the hood the roboRIO sends a heartbeat message on the bus every 20 ms. Devices that stop hearing it,
-          or that the roboRIO stops hearing from, report a timeout. That is the origin of the error message you will
-          see more than any other:</p>
+        <h2 id="can">The CAN bus</h2>
+        <p>CAN carries control messages and sensor data over a shared twisted pair. Systemcore has five CAN FD buses, S0 through S4. We use <strong>S0</strong> in these examples. Your code must select the bus you actually wired.</p>
+        <p>On one bus, run the pair from Systemcore through the devices in a line. <strong>Terminate both ends.</strong> Systemcore provides termination at its end. Use the appropriate far-end terminator, and leave intermediate termination off. Never connect the far end back to the controller.</p>
+        <div class="diagram"><span class="hl">S0</span> ── PDH ── SparkMax ── <span class="hl">120 Ω</span>
+        <span class="dim">terminated                  far end</span></div>
+        <p>Each device has an address. PenguinBot uses a distinct <strong>CAN ID</strong> for each one so a message can be traced to a particular mechanism.</p>
+        <p>Systemcore sends a heartbeat every 20 ms. A missing response from a device can show up in the console like this:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Driver Station console</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Driver Station console</span></div>
 <pre><code>ERROR  CAN ID 16 timed out</code></pre>
         </div>
 
@@ -154,32 +132,31 @@
           exact message shows up again in Unit 12.</p>
 
         <!-- ===================== PDH ===================== -->
-        <h2 id="pdh"><span class="section-h"><span class="num">5</span> The PDH</span></h2>
+        <h2 id="pdh">The PDH</h2>
         <p>The Power Distribution Hub is where battery power gets split up and sent out to everything on the robot.
           REV's hub has 20 high current channels rated to 40 A, three low current channels at 15 A, and one
           switchable low current channel. Older robots use CTRE's Power Distribution Panel, which does the same job
           through auto resetting circuit breakers.</p>
         <p>The part people forget: <strong>the PDH is also a device on the CAN bus.</strong> It reports channel
-          currents and it sits on the loop like any motor controller does. That is why it holds a reserved CAN ID on
-          most teams, and why a problem at the PDH can break communication and not just power.</p>
+          currents, so a connection problem may cost you telemetry as well as control of a mechanism. In our practice map it has ID 1.</p>
 
         <!-- ===================== PATH ===================== -->
-        <h2 id="path"><span class="section-h"><span class="num">6</span> The signal path, live</span></h2>
+        <h2 id="path">The signal path, live</h2>
         <p>Here is the whole chain for PenguinBot's intake roller. Click any part to see what it does. Click any wire
           to cut it and see what the failure looks like.</p>
 
         <div class="sigpath" data-hint="Click a part to see what it does. Click a wire to cut it and watch what stops answering.">
           <div class="sp-chain">
             <div class="sp-node" data-info="The robot's computer. It stores your deployed code and runs it about every 20 ms. It also sends the CAN heartbeat that every other device listens for.">
-              <span class="sp-name">RoboRIO</span><span class="sp-sub">runs your code</span>
+              <span class="sp-name">Systemcore</span><span class="sp-sub">runs your code</span>
             </div>
-            <button class="sp-wire" data-label="the CAN bus out of the roboRIO"
-              data-symptom="Nothing on the bus answers. The console fills with timeouts for every device at once. When everything is dead, suspect the start of the loop or the roboRIO itself, not twelve separate motors."></button>
-            <div class="sp-node" data-info="Splits battery power out to every device, and sits on the CAN loop as a device of its own. Usually holds a reserved CAN ID.">
+            <button class="sp-wire" data-label="the CAN bus out of the Systemcore"
+              data-symptom="Nothing on the bus answers. The console fills with timeouts for every device at once. When everything is dead, suspect the start of the bus or the Systemcore itself, not twelve separate motors."></button>
+            <div class="sp-node" data-info="Splits battery power out to every device, and sits on the CAN bus as a device of its own. Usually holds a reserved CAN ID.">
               <span class="sp-name">PDH</span><span class="sp-sub">CAN ID 1</span>
             </div>
             <button class="sp-wire" data-label="the CAN bus after the PDH"
-              data-symptom="Devices before the break keep working. Devices after it print CAN ID n timed out. Some answering and some not is the signature of a break in the loop."></button>
+              data-symptom="In this example, devices before the break keep working. Devices after it print CAN ID n timed out. Some answering and some not is the signature of a break in the bus."></button>
             <div class="sp-node" data-info="The motor controller for the intake. It receives your percent output command over CAN and delivers matching power to the motor plugged into it.">
               <span class="sp-name">SparkMax</span><span class="sp-sub">CAN ID 2</span>
             </div>
@@ -197,16 +174,16 @@
         </div>
 
         <div class="vocab">
-          <div class="vocab-term"><dt>roboRIO</dt><dd>The controller that stores and runs your deployed code. Imaged once per season.</dd></div>
-          <div class="vocab-term"><dt>radio</dt><dd>The robot's wireless access point. Connects to the roboRIO by Ethernet and takes one to two minutes to boot.</dd></div>
-          <div class="vocab-term"><dt>CAN bus</dt><dd>A shared twisted pair loop carrying commands from the roboRIO to every device and back.</dd></div>
+          <div class="vocab-term"><dt>Systemcore</dt><dd>The controller that stores and runs your deployed code. Imaged once per season.</dd></div>
+          <div class="vocab-term"><dt>radio</dt><dd>The robot's wireless access point. Connects to the Systemcore by Ethernet and takes one to two minutes to boot.</dd></div>
+          <div class="vocab-term"><dt>CAN bus</dt><dd>A twisted pair carrying messages along a line terminated at both ends.</dd></div>
           <div class="vocab-term"><dt>CAN ID</dt><dd>The unique number that identifies one device on the bus. Covered in Unit 2.</dd></div>
-          <div class="vocab-term"><dt>PDH</dt><dd>Power Distribution Hub. Sends power out to the robot and sits on the CAN loop as a device.</dd></div>
-          <div class="vocab-term"><dt>tether</dt><dd>Connecting your laptop to the roboRIO with an Ethernet cable, which takes the radio out of the picture.</dd></div>
+          <div class="vocab-term"><dt>PDH</dt><dd>Power Distribution Hub. Sends power out to the robot and sits on the CAN bus as a device.</dd></div>
+          <div class="vocab-term"><dt>tether</dt><dd>Connecting your laptop to the Systemcore with an Ethernet cable, which takes the radio out of the picture.</dd></div>
         </div>
 
         <!-- ===================== FAILURES ===================== -->
-        <h2 id="failures"><span class="section-h"><span class="num">7</span> What breaks and what you see</span></h2>
+        <h2 id="failures">What breaks and what you see</h2>
         <p>This table is the payoff of the whole lesson. Read it as symptom to cause, not cause to symptom, because
           symptoms are what you actually get handed.</p>
 
@@ -214,7 +191,7 @@
           <table class="data">
             <thead><tr><th>What is broken</th><th>What you see</th></tr></thead>
             <tbody>
-              <tr><td>RoboRIO not imaged for this season</td><td>Code will not deploy, or deploys and will not run</td></tr>
+              <tr><td>Systemcore not imaged for this season</td><td>Code will not deploy, or deploys and will not run</td></tr>
               <tr><td>Radio still booting</td><td>No Communications light. Wait one to two minutes</td></tr>
               <tr><td>Radio not configured for the field</td><td>Cannot connect at competition, works fine in the shop</td></tr>
               <tr><td>One CAN wire broken</td><td>Devices past the break time out with <code>CAN ID n timed out</code></td></tr>
@@ -226,24 +203,24 @@
 
         <p>The reasoning skill underneath the table is <strong>narrowing by scope</strong>:</p>
         <ul>
-          <li><strong>Everything dead.</strong> Look upstream at power, the roboRIO, or the very start of the bus.</li>
-          <li><strong>One branch dead.</strong> Look for a break in the CAN loop between the last device that works
+          <li><strong>Everything dead.</strong> Look upstream at power, the Systemcore, or the very start of the bus.</li>
+          <li><strong>Several devices silent.</strong> Look for a break in the CAN bus between the last device that works
             and the first that does not.</li>
           <li><strong>One device dead.</strong> Look at that device's ID and its own wiring.</li>
         </ul>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">8</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- mcq 1 -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Diagnose by scope</span></div>
+          <div class="challenge-head"><span class="ch-title">Diagnose by scope</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You enable the robot. The intake and the arm both work. The two back swerve
               motors do nothing, and the console prints <code>CAN ID 16 timed out</code>. Where do you look first?</p>
             <div class="options">
               <label class="option" data-explain="The intake works, so the code that runs the bus is clearly running. Nothing in this symptom points at code."><input type="radio" name="q-scope" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The intake code, since it shares the bus</span></label>
-              <label class="option" data-correct data-explain="Right. Some devices answer and some do not. That is the signature of a break in the loop, between the last working device and the dead ones."><input type="radio" name="q-scope" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The CAN wiring just before the dead motors</span></label>
+              <label class="option" data-correct data-explain="Right. Some devices answer and some do not. That can indicate a break in the bus, between the last working device and the dead ones."><input type="radio" name="q-scope" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The CAN wiring just before the dead motors</span></label>
               <label class="option" data-explain="You are connected. You can read console output, so communications are up."><input type="radio" name="q-scope" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your laptop's Wi-Fi connection to the robot</span></label>
               <label class="option" data-explain="A dead battery takes down everything at once, not two motors out of twelve."><input type="radio" name="q-scope" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The battery and its main breaker</span></label>
             </div>
@@ -254,12 +231,12 @@
 
         <!-- fib -->
         <div class="challenge" data-kind="fib"
-             data-win="That is the path every motor.set() call travels."
-             data-lose="Between the roboRIO and the motor there are two things: the wiring that carries the message, and the device that receives it and delivers power.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Complete the signal path</span></div>
+             data-win="That is the path every motor.setThrottle() call travels."
+             data-lose="Between the Systemcore and the motor there are two things: the wiring that carries the message, and the device that receives it and delivers power.">
+          <div class="challenge-head"><span class="ch-title">Complete the signal path</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Fill in the two missing stages.</p>
-<pre class="fib">RoboRIO  →  <span class="blank" data-answer="CAN bus|CAN|can bus|the CAN bus"></span>  →  <span class="blank" data-answer="SparkMax|motor controller|spark max|Spark Max"></span>  →  Neo  →  spin</pre>
+<pre class="fib">Systemcore  →  <span class="blank" data-answer="CAN bus|CAN|can bus|the CAN bus"></span>  →  <span class="blank" data-answer="SparkMax|motor controller|spark max|Spark Max"></span>  →  Neo  →  spin</pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
               <button class="btn btn--sm btn--ghost reset-btn" type="button">Reset</button>
@@ -277,7 +254,7 @@
         <div class="challenge" data-kind="text"
              data-win="Wait. The radio takes one to two minutes to boot. More new member debugging time is lost to impatience here than to any real bug."
              data-lose="Wait. Nothing yet. The radio needs one to two minutes after power on before it will connect. Only if it is still dead after that do you start looking.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">No communication</span></div>
+          <div class="challenge-head"><span class="ch-title">No communication</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You power on the robot and immediately try to connect. The Driver Station
               shows no communication. Before you change anything, what should you do?</p>
@@ -291,14 +268,14 @@
 
         <!-- mcq 2 -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">What does the PDH do?</span></div>
+          <div class="challenge-head"><span class="ch-title">What does the PDH do?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Pick the most complete description.</p>
             <div class="options">
               <label class="option" data-explain="Half right, and the missing half is the one that surprises people."><input type="radio" name="q-pdh" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It only distributes power to each motor</span></label>
               <label class="option" data-correct data-explain="Yes. It is why the PDH holds a reserved CAN ID on most teams, and why a fault there can break communication rather than just power."><input type="radio" name="q-pdh" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It distributes power and is also a CAN device</span></label>
               <label class="option" data-explain="That is the radio."><input type="radio" name="q-pdh" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It provides the robot's Wi-Fi link to the laptop</span></label>
-              <label class="option" data-explain="That is the roboRIO."><input type="radio" name="q-pdh" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It runs your code</span></label>
+              <label class="option" data-explain="That is the Systemcore."><input type="radio" name="q-pdh" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It runs your code</span></label>
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -306,35 +283,24 @@
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">9</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking CAN works like USB.</strong> There is no cable per motor. It is one shared loop,
-                which is exactly why every device needs a unique ID and why one break takes out everything after it.</li>
-              <li><strong>Reading "no communication" as "my code is broken."</strong> Your code has not been reached
-                yet. Communications is the network layer. Robot Code is a separate indicator on the Driver Station.</li>
-              <li><strong>Treating imaging as one time setup.</strong> The roboRIO gets imaged every season, because
-                every season ships a new WPILib and a new image.</li>
-              <li><strong>Blaming code for a mechanical break.</strong> If the console is clean and the encoder
-                reports movement but nothing happens, the failure is past the motor. Check the belt.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Wiring a ring.</strong> Each CAN bus is a line with termination at both ends. Record the bus, wiring order and IDs together.</li>
+          <li><strong>Reading "no communication" as "my code is broken."</strong> Your code has not been reached
+            yet. Communications is the network layer. Robot Code is a separate indicator on the Driver Station.</li>
+          <li><strong>Treating imaging as one time setup.</strong> The Systemcore gets imaged every season, because
+            every season ships a new WPILib and a new image.</li>
+          <li><strong>Blaming code for a mechanical break.</strong> If the console is clean and the encoder
+            reports movement but nothing happens, the failure is past the motor. Check the belt.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>PenguinBot's body map</h3>
-            </div>
+            <h3>Project: PenguinBot's body map</h3>
           </div>
           <div class="exercise-body">
-            <p>In Unit 4 you will write a line that calls <code>motor.set(0.7)</code> on PenguinBot's intake. Before
+            <p>In Unit 4 you will write a line that calls <code>motor.setThrottle(0.7)</code> on PenguinBot's intake. Before
               that line can do anything, you need to know what it travels through.</p>
             <ol class="task-list">
               <li><b>Draw or list the complete path</b> from a line of your code to the intake roller physically
@@ -346,13 +312,13 @@
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal a reference answer</summary>
               <div class="reveal-body">
                 <p><strong>Your laptop.</strong> You write and build the code here.</p>
-                <p>Down over Wi-Fi or Ethernet. Breaks if the radio is still booting or the roboRIO is not imaged for
+                <p>Down over Wi-Fi or Ethernet. Breaks if the radio is still booting or the Systemcore is not imaged for
                   this season. Symptom: the deploy fails, or it succeeds and there is no Robot Code light.</p>
-                <p><strong>RoboRIO.</strong> Stores and runs your code, executing the loop about every 20 ms.</p>
+                <p><strong>Systemcore.</strong> Stores and runs your code, executing the loop about every 20 ms.</p>
                 <p>Down the CAN bus, a green and yellow twisted pair. Breaks if a wire vibrates loose. Symptom:
                   <code>CAN ID n timed out</code> for every device past the break.</p>
-                <p><strong>PDH.</strong> Power out to the robot, and a device on the CAN loop.</p>
-                <p>The CAN loop continues through the rest of the devices and returns to the roboRIO.</p>
+                <p><strong>PDH.</strong> Power out to the robot, and a device on the CAN bus.</p>
+                <p>The CAN pair continues through the other devices on this bus. It ends at the far terminator.</p>
                 <p><strong>SparkMax, CAN ID 2.</strong> The intake's motor controller. Breaks if the ID in your code
                   does not match the ID set on the device. Symptom: that one motor does nothing, everything else is
                   normal.</p>
@@ -372,33 +338,32 @@
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 4</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> Where does your compiled code actually run?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> Where does your compiled code actually run?</div>
               <div class="options">
                 <label class="option" data-explain="The laptop sends commands and shows the console. The code runs on the robot."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the driver station laptop</span></label>
                 <label class="option" data-explain="The radio only carries the network link."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the radio</span></label>
                 <label class="option" data-explain="The SparkMax receives instructions. It does not run your program."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the SparkMax</span></label>
-                <label class="option" data-correct data-explain="Yes. You push compiled code onto the roboRIO and it runs there, on its own."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the roboRIO</span></label>
+                <label class="option" data-correct data-explain="Yes. You push compiled code onto the Systemcore and it runs there, on its own."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the Systemcore</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> The CAN bus is best described as…</div>
+              <div class="cp-prompt"><span class="qn">2.</span> The CAN bus is best described as…</div>
               <div class="options">
                 <label class="option" data-explain="CAN is wire. The wireless part of the robot is the radio."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A wireless protocol between devices</span></label>
-                <label class="option" data-correct data-explain="Correct. That is why unique IDs matter and why one break silences everything downstream."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A shared wire loop every device sits on</span></label>
-                <label class="option" data-explain="That would be a star, with one cable per device. CAN is shared."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One cable running from the roboRIO to each motor</span></label>
+                <label class="option" data-correct data-explain="Correct. That is why unique IDs matter and why one break silences everything downstream."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A shared twisted pair terminated at both ends</span></label>
+                <label class="option" data-explain="That would be a star, with one cable per device. CAN is shared."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">One cable running from the Systemcore to each motor</span></label>
                 <label class="option" data-explain="That is the PDH's red and black output. CAN is the green and yellow pair."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The red and black power distribution wiring</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> You power on the robot and there is no communication. Most likely first cause?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> You power on the robot and there is no communication. Most likely first cause?</div>
               <div class="options">
                 <label class="option" data-explain="Your code has not been reached yet. Communications comes first, and it is a separate indicator from Robot Code."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A bug in the robot code you deployed</span></label>
                 <label class="option" data-explain="A wrong ID silences one device. You would still have communications."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A wrong CAN ID</span></label>
@@ -408,22 +373,22 @@
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Every device on the CAN loop times out at once and the robot has power. Most likely explanation?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Every device on the CAN bus times out at once and the robot has power. Most likely explanation?</div>
               <div class="options">
-                <label class="option" data-correct data-explain="Yes. Narrow by scope: everything dead points upstream, at the start of the loop or the roboRIO, not at individual devices."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A break early on the CAN loop, or a stopped roboRIO</span></label>
+                <label class="option" data-correct data-explain="Yes. Narrow by scope: everything dead points upstream, at the start of the bus or the Systemcore, not at individual devices."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A break early on the CAN bus, or a stopped Systemcore</span></label>
                 <label class="option" data-explain="Look for one cause, not twelve. Simultaneous identical failures almost always share a single upstream source."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Every motor on the robot failed at the same moment</span></label>
                 <label class="option" data-explain="Too much output damages a motor over time. It does not cause bus timeouts."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Someone commanded 90% output for too long</span></label>
                 <label class="option" data-explain="Dashboards only display values. They do not affect the bus."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The dashboard on the laptop is closed</span></label>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>You can trace a command end to end.</b><span>Next: motors and motor controllers, and which manual belongs to which.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -431,8 +396,9 @@
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

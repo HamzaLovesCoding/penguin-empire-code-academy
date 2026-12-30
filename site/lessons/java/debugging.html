@@ -6,14 +6,15 @@
   <title>Reading Errors &amp; Debugging · Penguin Empire 2551</title>
   <meta name="description" content="Read a red wall of text and know exactly what to do. Compiler errors, stack traces, and the logic error that costs two days because it never shows you anything at all." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="j-debugging">
   <main id="main" class="content">
@@ -21,31 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 1 · Java &amp; OOP</a><span class="sep">/</span>
-          <span>Unit J1 · Getting Started</span>
-        </nav>
-        <span class="badge badge--ocean">Lesson 6</span>
         <h1 class="lesson-title">Reading Errors &amp; Debugging</h1>
         <p class="lesson-lede">Debugging means cutting the search space
           in half, then in half again, until only one thing is left. This lesson gives you the three tools
           for doing that.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Beginner</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Phase 1 · Foundations</span>
+          <span class="meta-item">Lesson 6</span>
+          <span class="meta-item">25 min</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Look at a red wall of text, say what kind of problem it is, name the line it happened on,
-            and find a wrong answer that produced no error at all.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Look at a red wall of text, say what kind of problem it is, name the line it happened on,
+          and find a wrong answer that produced no error at all.</p>
       </div>
 
       <!-- ===================== TOC ===================== -->
@@ -64,7 +55,7 @@
           <li><a href="#run">Run it yourself</a></li>
           <li><a href="#challenges">Practice challenges</a></li>
           <li><a href="#mistakes">Common misconceptions</a></li>
-          <li><a href="#exercise">Project: The broken startup report</a></li>
+          <li><a href="#exercise">Mini-project: The broken startup report</a></li>
           <li><a href="#checkpoint">Checkpoint</a></li>
         </ol>
       </nav>
@@ -72,10 +63,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why" id="warstory">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Isolate the problem</div>
           <div class="c-body">
             <p>When a mechanism doesn't move, three sub-teams each have an opinion. Software says it's
@@ -98,7 +88,7 @@
           too high. Two days is what it costs when you search by staring instead of by halving.</p>
 
         <!-- ===================== KINDS ===================== -->
-        <h2 id="kinds"><span class="section-h"><span class="num">2</span> Three kinds of wrong</span></h2>
+        <h2 id="kinds">Three kinds of wrong</h2>
         <p>They are not equally expensive, and the rest of this lesson builds on this table.</p>
 
         <div class="vocab">
@@ -112,19 +102,18 @@
           you should be afraid of is the one that produces no error.</p>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Red squiggle vs yellow squiggle</div>
-          <div class="c-body"><p><strong>Red</strong> = an error; the code will not build.
+          <div class="c-body"><p><strong>Red</strong> = an error. The code will not build.
             <strong>Yellow</strong> = a warning, usually something declared and never used. It's annoying but it won't
-            stop the build. Learn to tell them apart at a glance; you'll see both constantly in Phase 2.</p></div>
+            stop the build. Learn to tell them apart at a glance. You'll see both constantly in Phase 2.</p></div>
         </div>
 
         <!-- ===================== ANATOMY ===================== -->
-        <h2 id="anatomy"><span class="section-h"><span class="num">3</span> Anatomy of a compiler error</span></h2>
+        <h2 id="anatomy">Anatomy of a compiler error</h2>
         <p>Every compiler error has four parts. Learn them once and you can read all of them.</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">compiler output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Compiler output</span></div>
 <pre><code class="language-text">Main.java:3: error: ';' expected
         int canId = 2
                      ^
@@ -135,12 +124,11 @@
           <div class="vocab-term"><dt>Main.java</dt><dd>Which file.</dd></div>
           <div class="vocab-term"><dt>:3</dt><dd>Which line. <strong>Start here.</strong></dd></div>
           <div class="vocab-term"><dt>error:</dt><dd>This is fatal, not a warning.</dd></div>
-          <div class="vocab-term"><dt>';' expected</dt><dd>What the compiler wanted and didn't get.</dd></div>
+          <div class="vocab-term"><dt><code>';' expected</code></dt><dd>What the compiler wanted and didn't get.</dd></div>
           <div class="vocab-term"><dt>^</dt><dd>The exact character it gave up at.</dd></div>
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">When the named line looks fine, check the line above</div>
           <div class="c-body"><p>The caret points at where the compiler <em>noticed</em>, which is often
             just past where you went wrong. A missing semicolon on line 3 is frequently reported at line 4,
@@ -148,12 +136,12 @@
         </div>
 
         <!-- ===================== FOUR ===================== -->
-        <h2 id="four"><span class="section-h"><span class="num">4</span> The four you'll actually see</span></h2>
+        <h2 id="four">The four you'll actually see</h2>
 
         <p><strong>(a) <code>';' expected</code>: the missing semicolon.</strong> Add the <code>;</code>.
           Note the caret sits at the end of the previous line's content.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">error</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Error</span></div>
 <pre><code class="language-text">Main.java:3: error: ';' expected
         int canId = 2
                      ^</code></pre>
@@ -162,21 +150,21 @@
         <p><strong>(b) <code>cannot find symbol</code>: a name Java has never heard of.</strong> This is
           the typo error, and Java tells you exactly which name it looked for.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">error</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Error</span></div>
 <pre><code class="language-text">Main.java:4: error: cannot find symbol
         System.out.println(canID);
                            ^
   symbol:   variable canID
   location: class Main</code></pre>
         </div>
-        <p><code>canId</code> was declared; <code>canID</code> was used. One capital letter. The same
+        <p><code>canId</code> was declared, but <code>canID</code> was used. One capital letter. The same
           message appears when you misspell a method, forget to declare a variable at all, or write
           <code>string</code> instead of <code>String</code>.</p>
 
         <p><strong>(c) <code>incompatible types</code>: the wrong shape of thing.</strong> The message
           names <em>both</em> types and which direction the problem runs.</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">error</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Error</span></div>
 <pre><code class="language-text">Main.java:3: error: incompatible types: possible lossy conversion from double to int
         int ticks = 4.0;
                     ^</code></pre>
@@ -189,7 +177,7 @@
           the compiler finally ran out of file still waiting for a closing brace. Count your braces.</p>
 
         <!-- ===================== FIRST ===================== -->
-        <h2 id="first"><span class="section-h"><span class="num">5</span> Fix the first error first</span></h2>
+        <h2 id="first">Fix the first error first</h2>
         <p>One missing semicolon can produce fifteen errors, because everything after it confused the
           parser. Students delete code in a panic. Don't.</p>
         <p class="lead">Fix the topmost error, recompile, and look again.</p>
@@ -197,12 +185,12 @@
           lesson's project.</p>
 
         <!-- ===================== RUNTIME ===================== -->
-        <h2 id="runtime"><span class="section-h"><span class="num">6</span> Stack traces</span></h2>
+        <h2 id="runtime">Stack traces</h2>
         <p>An <strong>exception</strong> is the program hitting something impossible <em>while running</em>
           and stopping, rather than continuing with nonsense. Java prints a <strong>stack trace</strong>:</p>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">console</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Console</span></div>
 <pre><code class="language-text">Reading sensors...
 Exception in thread "main" java.lang.ArithmeticException: / by zero
         at Main.main(Main.java:6)</code></pre>
@@ -219,7 +207,6 @@ Exception in thread "main" java.lang.ArithmeticException: / by zero
           before the crash ran normally, so the output before the crash shows you how far it got.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">Find your own file name in the trace</div>
           <div class="c-body"><p>A real stack trace can be a dozen <code>at ...</code> lines deep, most of
             them inside Java's own code. <strong>The line you care about is the one with your file name in
@@ -232,21 +219,16 @@ Exception in thread "main" java.lang.ArithmeticException: / by zero
           <div class="vocab-term"><dt>"Penguin".charAt(7)</dt><dd><code>StringIndexOutOfBoundsException: Index 7 out of bounds for length 7</code></dd></div>
           <div class="vocab-term"><dt>.length() on a null String</dt><dd><code>NullPointerException</code>. The box is empty, so there's no thing there to ask. Unit J4 gives this its own lesson.</dd></div>
         </div>
-        <p>The exception <strong>type</strong> is a category; the <strong>message</strong> is the specifics.
+        <p>The exception <strong>type</strong> is a category. The <strong>message</strong> is the specifics.
           After ten of these you'll read <code>Index 7 out of bounds for length 7</code> and know the answer
           before you've found the line.</p>
 
         <!-- ===================== LOGIC ===================== -->
-        <h2 id="logic"><span class="section-h"><span class="num">7</span> The error with no error message</span></h2>
+        <h2 id="logic">The error with no error message</h2>
         <p>Here's a program that compiles cleanly, runs cleanly, and lies to you:</p>
 
         <div class="code with-lines">
-          <div class="code-head">
-            <div class="code-dots"><i></i><i></i><i></i></div>
-            <span class="code-file">Main.java</span>
-            <span class="code-lang">Java</span>
-            <span class="code-spacer"></span>
-          </div>
+          <div class="code-head"></div>
 <pre><code class="language-java">int encoderTicks = 90;
 int ticksPerRotation = 20;
 double rotations = encoderTicks / ticksPerRotation;   // both int - the .5 is discarded
@@ -255,7 +237,7 @@ System.out.println("Arm is at " + degrees + " degrees");</code></pre>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Arm is at 1440.0 degrees</code></pre>
         </div>
 
@@ -266,7 +248,7 @@ System.out.println("Arm is at " + degrees + " degrees");</code></pre>
           the encoder.</p>
 
         <!-- ===================== PRINT ===================== -->
-        <h2 id="print"><span class="section-h"><span class="num">8</span> Print debugging</span></h2>
+        <h2 id="print">Print debugging</h2>
         <p>You can't see inside a running program, so you make it tell you what it's doing. Put a <code>println</code> after
           every step that produces a value, and <strong>label every one</strong>.</p>
 
@@ -279,7 +261,7 @@ System.out.println("Arm is at " + degrees + " degrees");</code></pre>
         </ol>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">DEBUG encoderTicks    = 90        &lt;- correct
 DEBUG ticksPerRotation= 20        &lt;- correct
 DEBUG rotations       = 4.0       &lt;- WRONG, should be 4.5
@@ -292,12 +274,12 @@ DEBUG degrees         = 1440.0</code></pre>
 
         <p>The fix is one line:</p>
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Main.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">double rotations = (double) encoderTicks / ticksPerRotation;   // now 4.5</code></pre>
         </div>
 
         <!-- ===================== CHECKLIST ===================== -->
-        <h2 id="checklist"><span class="section-h"><span class="num">9</span> The checklist</span></h2>
+        <h2 id="checklist">The checklist</h2>
         <p>Come back to this all season.</p>
         <ol class="task-list">
           <li><b>Read the message.</b> Out loud if necessary. Most of them say exactly what is wrong.</li>
@@ -312,7 +294,6 @@ DEBUG degrees         = 1440.0</code></pre>
         </ol>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
           <div class="c-title">“One change, one run” is a Phase 2 rule too</div>
           <div class="c-body"><p>When you tune a PID controller in Unit 6, the formal rule is
             <strong>change one variable at a time</strong>, for exactly this reason. Change two and the
@@ -320,14 +301,13 @@ DEBUG degrees         = 1440.0</code></pre>
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Everyone gets errors</div>
           <div class="c-body"><p>Everybody on this team gets errors every single meeting. Experienced programmers
           cause plenty of errors too. They just take a few <em>seconds</em> to read one.</p></div>
         </div>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">10</span> Run it yourself</span></h2>
+        <h2 id="run">Run it yourself</h2>
         <p>Run it once. It works. Now break it, <strong>one change at a time</strong>, and read the message
           before you undo it.</p>
 
@@ -351,7 +331,6 @@ public class Main {
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Undo before the next one</div>
           <div class="c-body"><p>Two breaks at once and you can't tell which message came from which.
             It's the same mistake as changing two PID gains at once.</p></div>
@@ -361,7 +340,7 @@ public class Main {
           <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Check your four messages against these</summary>
           <div class="reveal-body">
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the four messages</span><span class="code-spacer"></span></div>
+              <div class="code-head"></div>
 <pre><code class="language-text">1.  Main.java:3: error: ';' expected
 
 2.  Main.java:5: error: cannot find symbol
@@ -372,21 +351,21 @@ public class Main {
 4.  Main.java:N: error: reached end of file while parsing</code></pre>
             </div>
             <p>Number 4 points at the last line of the file, not at the brace you deleted. That's the misleading error
-              from section 4.</p>
+              from the section <a href="#four">The four you'll actually see</a>.</p>
           </div>
         </details>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">11</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="fib"
              data-win="Got it. File, line, and the exact symbol it went looking for."
              data-lose="The number after the file name is the line: 6. And 'symbol: variable speeed' names exactly what it couldn't find. Three e's.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Read the message</span></div>
+          <div class="challenge-head"><span class="ch-title">Read the message</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Here is a real compiler error:</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">error</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Error</span></div>
 <pre><code class="language-text">Main.java:6: error: cannot find symbol
         System.out.println(speeed);
                            ^
@@ -403,7 +382,7 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The expensive one</span></div>
+          <div class="challenge-head"><span class="ch-title">The expensive one</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Which of these is the <strong>most expensive</strong> kind of bug?</p>
             <div class="options">
@@ -418,9 +397,9 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
         </div>
 
         <div class="challenge" data-kind="text"
-             data-win="Yes. Line 6 is where the division actually happens. Lines 4 and 5 are innocent; they just set up the values."
-             data-lose="It's line 6. Setting b = 0 on line 5 is perfectly legal; nothing goes wrong until something divides by it on line 6.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Which line dies?</span></div>
+             data-win="Yes. Line 6 is where the division actually happens. Lines 4 and 5 are innocent. They just set up the values."
+             data-lose="It's line 6. Setting b = 0 on line 5 is perfectly legal. Nothing goes wrong until something divides by it on line 6.">
+          <div class="challenge-head"><span class="ch-title">Which line dies?</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">This program crashes. Which line number appears in the stack trace?</p>
             <pre class="fib">1  public class Main {
@@ -434,7 +413,7 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="Type the line number…" data-answer="6" aria-label="Your answer" />
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answer</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
             <details class="reveal">
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Show explanation</summary>
@@ -447,7 +426,7 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The line looks fine</span></div>
+          <div class="challenge-head"><span class="ch-title">The line looks fine</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The compiler reports <code>';' expected</code> on line 12. Line 12
               looks completely fine. What now?</p>
@@ -463,7 +442,7 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Wrong number, no error</span></div>
+          <div class="challenge-head"><span class="ch-title">Wrong number, no error</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Your program produces the wrong number and no error. What's the
               <strong>first</strong> thing to do?</p>
@@ -481,11 +460,11 @@ Java could not find is <span class="blank" data-answer="speeed"></span>.</pre>
         <div class="challenge" data-kind="fib"
              data-win="All three. Type, line, and the fact that a length of 7 means valid positions 0 through 6."
              data-lose="The type is StringIndexOutOfBoundsException, the line is 4 (from Main.java:4), and since length is 7 the last valid index is 7 - 1 = 6.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Read the trace in three moves</span></div>
+          <div class="challenge-head"><span class="ch-title">Read the trace in three moves</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the three-part reading of this stack trace.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">console</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">Console</span></div>
 <pre><code class="language-text">Exception in thread "main" java.lang.StringIndexOutOfBoundsException:
         Index 7 out of bounds for length 7
         at Main.main(Main.java:4)</code></pre>
@@ -502,9 +481,8 @@ Largest valid index: <span class="blank" data-answer="6"></span></pre>
         </div>
 
         <!-- ===================== MISCONCEPTIONS ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">12</span> Common misconceptions</span></h2>
+        <h2 id="mistakes">Common misconceptions</h2>
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Get these out of the way</div>
           <div class="c-body">
             <ul>
@@ -531,11 +509,7 @@ Largest valid index: <span class="blank" data-answer="6"></span></pre>
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Mini-project</div>
-              <h3>The Broken Startup Report</h3>
-            </div>
+            <h3>Mini-project: The broken startup report</h3>
           </div>
           <div class="exercise-body">
             <p>Someone left a status report in the repo that doesn't build. Once it builds, it prints a wrong number.
@@ -548,7 +522,7 @@ Largest valid index: <span class="blank" data-answer="6"></span></pre>
               <li><b>Fix that one line.</b></li>
               <li><b>Bonus:</b> remove your DEBUG prints and leave the report clean.</li>
             </ol>
-            <div class="sandbox" data-compiler data-title="Project Sandbox" data-lang="java">
+            <div class="sandbox" data-compiler data-starter data-title="Project Sandbox" data-lang="java">
               <script type="text/x-java" class="sb-src">
 public class Main {
     public static void main(String[] args) {
@@ -574,7 +548,7 @@ public class Main {
               <div class="reveal-body">
                 <p><strong>Run 1</strong> shows one error only:</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 1</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Run 1</span></div>
 <pre><code class="language-text">Main.java:3: error: ';' expected
         String subsystem = "Arm"
                                 ^
@@ -583,7 +557,7 @@ public class Main {
                 <p><strong>Run 2</strong>, after adding the semicolon, <em>two</em> errors appear that
                   were hidden behind the first one:</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 2</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Run 2</span></div>
 <pre><code class="language-text">Main.java:8: error: cannot find symbol
         double degrees = rotation * 360;
                          ^
@@ -596,7 +570,7 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
                 </div>
                 <p><strong>Run 3</strong>, after fixing <code>rotation</code> to <code>rotations</code>:</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">run 3</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Run 3</span></div>
 <pre><code class="language-text">Main.java:10: error: incompatible types: possible lossy conversion from double to int
         int ticks = 4.0;
                     ^
@@ -607,7 +581,7 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
                 <p class="lead">The compiler could not even <em>see</em> errors 2 and 3 until error 1 was
                   fixed. That's why you fix the top one and re-run.</p>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">solution · Main.java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"></div>
 <pre><code class="language-java">public class Main {
     public static void main(String[] args) {
         String subsystem = "Arm";
@@ -627,7 +601,7 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
 }</code></pre>
                 </div>
                 <div class="code">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code class="language-text">Arm startup report
   rotations: 4.5
   degrees:   1620.0
@@ -644,16 +618,15 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> <code>cannot find symbol</code> usually means…</div>
+              <div class="cp-prompt"><span class="qn">1.</span> <code>cannot find symbol</code> usually means…</div>
               <div class="options">
-                <label class="option" data-explain="The compiler found the file fine; it's reading line 12 of it. It's a name inside the file it can't resolve."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The file you are compiling is missing or misnamed</span></label>
+                <label class="option" data-explain="The compiler found the file fine. It's reading line 12 of it. It's a name inside the file it can't resolve."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The file you are compiling is missing or misnamed</span></label>
                 <label class="option" data-correct data-explain="Exactly, and the message even prints 'symbol: variable ...' telling you which name."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A name Java has never seen declared, often a typo</span></label>
                 <label class="option" data-explain="Length is never the problem. Java compiles files thousands of lines long without complaint."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Your program is too long for the compiler to finish</span></label>
               </div>
@@ -661,19 +634,19 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What's the difference between a compiler error and a runtime exception?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What's the difference between a compiler error and a runtime exception?</div>
               <div class="options">
-                <label class="option" data-explain="Different timing and different information. A compiler error has no stack trace; an exception has no caret."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">They are the same problem, just reported with different names</span></label>
-                <label class="option" data-correct data-explain="Right. One stops it from ever starting; the other stops it partway through, which is why you also get output up to the crash."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Compiler errors come before running; exceptions come during</span></label>
+                <label class="option" data-explain="Different timing and different information. A compiler error has no stack trace. An exception has no caret."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">They are the same problem, just reported with different names</span></label>
+                <label class="option" data-correct data-explain="Right. One stops it from ever starting. The other stops it partway through, which is why you also get output up to the crash."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Compiler errors come before running and exceptions come during</span></label>
                 <label class="option" data-explain="Not necessarily. The least serious-looking bug, the one with no message at all, is usually the most expensive."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Exceptions are always more serious than compiler errors</span></label>
               </div>
               <div class="feedback"></div>
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> A trace ends with <code>at Main.main(Main.java:6)</code>. Which line does it point at?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> A trace ends with <code>at Main.main(Main.java:6)</code>. Which line does it point at?</div>
               <div class="options">
-                <label class="option" data-explain="Line 1 is where the class is declared; nothing can go wrong there at runtime."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Line 1</span></label>
+                <label class="option" data-explain="Line 1 is where the class is declared. Nothing can go wrong there at runtime."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Line 1</span></label>
                 <label class="option" data-correct data-explain="Correct. The number after the colon is the line."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Line 6</span></label>
                 <label class="option" data-explain="The trace always names a file and a line. That's what it's for."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">There's no way to tell</span></label>
               </div>
@@ -681,7 +654,7 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Your debug prints show a correct input on one line and a wrong value on the next. Where's the bug?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Your debug prints show a correct input on one line and a wrong value on the next. Where's the bug?</div>
               <div class="options">
                 <label class="option" data-explain="Everything earlier already printed correctly, so it isn't earlier. That's exactly what the prints ruled out."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Somewhere earlier in the program, before the prints</span></label>
                 <label class="option" data-correct data-explain="Yes. Known-good above, known-bad below: the bug is between them. That's the halving move."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">On the line that produced the wrong value</span></label>
@@ -691,7 +664,7 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
             </div>
 
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> You get fifteen compiler errors after adding one line. What do you do?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> You get fifteen compiler errors after adding one line. What do you do?</div>
               <div class="options">
                 <label class="option" data-explain="You'd lose working code to avoid reading one message. Read the top one first."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Undo everything and start the file again</span></label>
                 <label class="option" data-explain="The later ones are usually consequences of the first. You'd be fixing imaginary problems."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Fix them from the bottom up</span></label>
@@ -700,13 +673,13 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
               <div class="feedback"></div>
             </div>
 
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>That's Unit J1 complete.</b><span>You can write, run, and now <em>fix</em> a Java program. Next unit: making decisions and repeating work with <code>if</code>, loops, and the comparison symbol the strings lesson warned you about.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -714,8 +687,9 @@ Main.java:10: error: incompatible types: possible lossy conversion from double t
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

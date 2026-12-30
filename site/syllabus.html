@@ -6,24 +6,22 @@
   <title>Curriculum · Penguin Empire 2551 Code Academy</title>
   <meta name="description" content="The complete Penguin Empire 2551 programming curriculum: Phase 1 teaches Java & OOP from zero, Phase 2 applies it to a real FRC robot. Both phases are required." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
 </head>
 <body data-page="syllabus">
   <main id="main">
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--dot">The full map</span>
-        <h1 style="margin-top:12px">Curriculum</h1>
+        <h1>Curriculum</h1>
         <p>Everything you'll learn, in order. Both phases are required to program a robot.
-           Phase 1 builds the Java foundation and Phase 2 puts it on the machine. Lessons marked
-           <b>“Locked”</b> are written and on the way.</p>
+           Phase 1 builds the Java foundation and Phase 2 puts it on the machine. Finish each lesson’s practice, then take the exam at the end of each phase.</p>
       </div>
     </div>
 
@@ -31,6 +29,7 @@
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script>
     (function () {
@@ -39,22 +38,20 @@
       const chev = '<svg class="syl-unit-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
       const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
       const root = document.getElementById("syllabus-root");
-      const ring = `<svg class="st-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>`;
       let html = "";
       C.tracks.forEach((tr, ti) => {
         const total = tr.units.reduce((n, u) => n + u.lessons.length, 0);
         html += `<section class="syl-track" id="${tr.id}">
           <div class="syl-track-head ${tr.id}">
-            <span class="st-badge">${tr.tag}</span>
-            <div><h2>${tr.label}</h2><p>${total} lessons · ${tr.units.length} units</p></div>
-            <div class="st-prog">${ring}<div><b>0%</b><span>0 of ${total} done</span></div></div>
+            <div><h2>${tr.label}</h2><p>${tr.tag}, ${tr.units.length} units</p></div>
+            <div class="st-prog"><span>0 of ${total} done</span></div>
           </div>`;
         tr.units.forEach((u, ui) => {
           html += `<div class="syl-unit" data-syl-unit="${ti}-${ui}" aria-expanded="false">
             <div class="syl-unit-head" role="button" tabindex="0">
               <span class="syl-unit-num"><span>${u.num}</span></span>
               <div class="syl-unit-info"><h3>${u.title}</h3><p>${u.sub}</p></div>
-              <span class="syl-unit-count"><span>0 / ${u.lessons.length} lessons</span><span class="syl-mini"><i style="width:0%"></i></span></span>
+              <span class="syl-unit-count"><span>0 / ${u.lessons.length} lessons</span></span>
               ${chev}
             </div>
             <ul class="syl-lessons">`;
@@ -75,15 +72,14 @@
         if (ex && ex.ready) {
           html += `<div class="syl-unit" aria-expanded="true">
             <div class="syl-unit-head" role="button" tabindex="0">
-              <span class="syl-unit-num">${check}</span>
+              <span class="syl-unit-num"></span>
               <div class="syl-unit-info"><h3>${ex.t}</h3><p>${ex.sub}</p></div>
-              <span class="syl-unit-count">Exam</span>
               ${chev}
             </div>
             <ul class="syl-lessons">
-              <li><a href="${(window.SITE_BASE || "") + ex.href}">
+              <li><a data-syl-exam="${tr.id}" href="${(window.SITE_BASE || "") + ex.href}">
                 <span class="sl-dot">${check}</span>
-                <span class="sl-title">Take the exam</span>
+                <span class="sl-title">Take the exam</span><span class="sl-next" hidden>Up next</span>
                 <span class="sl-tag">25 questions</span></a></li>
             </ul></div>`;
         }
@@ -95,12 +91,11 @@
       if (refs.length) {
         html += `<section class="syl-track">
           <div class="syl-track-head ref">
-            <span class="st-badge">Reference</span>
-            <div><h2>Look it up</h2><p>${refs.length} pages · not counted in your progress</p></div>
+            <div><h2>Look it up</h2><p>Not counted in your progress</p></div>
           </div>
           <div class="syl-unit" aria-expanded="true">
             <div class="syl-unit-head" role="button" tabindex="0">
-              <span class="syl-unit-num">R</span>
+              <span class="syl-unit-num"></span>
               <div class="syl-unit-info"><h3>Cheat-sheets &amp; reference</h3><p>For build season and the pit, not for your first read.</p></div>
               <span class="syl-unit-count">${refs.length} pages</span>
               ${chev}
@@ -108,27 +103,33 @@
             <ul class="syl-lessons">`;
         refs.forEach((r) => {
           html += `<li><a href="${(window.SITE_BASE || "") + r.href}">
-            <span class="sl-dot">${check}</span>
-            <span class="sl-title">${r.t}</span>
-            <span class="sl-tag">Reference</span></a></li>`;
+            <span class="sl-title">${r.t}</span></a></li>`;
         });
         html += `</ul></div></section>`;
       }
 
       root.innerHTML = html;
       let openedByStudent = false;
-      root.querySelectorAll(".syl-unit-head").forEach((head) => {
+      function expand(unit, open) {
+        unit.setAttribute("aria-expanded", String(open));
+        unit.querySelector(".syl-unit-head").setAttribute("aria-expanded", String(open));
+      }
+      root.querySelectorAll(".syl-unit-head").forEach((head, i) => {
+        const u = head.closest(".syl-unit");
+        const list = u.querySelector(".syl-lessons");
+        list.id = "unit-list-" + i;
+        head.setAttribute("aria-controls", list.id);
+        expand(u, u.getAttribute("aria-expanded") === "true");
         const toggle = () => {
           openedByStudent = true;
-          const u = head.closest(".syl-unit");
-          u.setAttribute("aria-expanded", u.getAttribute("aria-expanded") === "true" ? "false" : "true");
+          expand(u, u.getAttribute("aria-expanded") !== "true");
         };
         head.addEventListener("click", toggle);
         head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
       });
       function sync() {
         const done = P.all();
-        const next = C.readyList().find((lesson) => !done[lesson.id]);
+        const next = P.nextActivity(done);
         root.querySelectorAll("[data-syl-link]").forEach((link) => {
           const id = link.dataset.sylLink;
           link.classList.toggle("is-done", !!done[id]);
@@ -136,6 +137,16 @@
           link.querySelector(".sl-next").hidden = next?.id !== id;
         });
         C.tracks.forEach((track, ti) => {
+          const exam = root.querySelector(`[data-syl-exam="${track.id}"]`);
+          if (exam) {
+            const result = P.exam(track.id);
+            exam.classList.toggle("is-done", result.complete);
+            const current = next?.isExam && next.trackId === track.id;
+            exam.classList.toggle("is-next", !!current);
+            exam.querySelector(".sl-next").hidden = !current;
+            exam.querySelector(".sl-title").textContent = result.complete ? "Review exam" : result.attempted ? "Resume exam" : "Take the exam";
+            exam.querySelector(".sl-tag").textContent = result.complete ? `${result.score} / 25` : result.attempted ? `${result.attempted} of 25 graded` : "25 questions";
+          }
           let trackTotal = 0;
           let trackDone = 0;
           track.units.forEach((unit, ui) => {
@@ -149,16 +160,11 @@
             panel.classList.toggle("is-current", current);
             panel.querySelector(".syl-unit-num").innerHTML = allDone ? check : unit.num;
             panel.querySelector(".syl-unit-count > span").textContent = `${complete} / ${total} lessons`;
-            panel.querySelector(".syl-mini i").style.width = `${Math.round(complete / total * 100)}%`;
-            if (!openedByStudent) panel.setAttribute("aria-expanded", String(current || (!next && ti === 0 && ui === 0)));
+            if (!openedByStudent) expand(panel, current || (!next && ti === 0 && ui === 0));
             trackTotal += total;
             trackDone += unit.lessons.filter((lesson) => done[lesson.id]).length;
           });
-          const pct = Math.round(trackDone / Math.max(1, trackTotal) * 100);
-          const summary = document.getElementById(track.id).querySelector(".st-prog");
-          summary.querySelector(".fg").setAttribute("stroke-dashoffset", 100 - pct);
-          summary.querySelector("b").textContent = `${pct}%`;
-          summary.querySelector("span").textContent = `${trackDone} of ${trackTotal} done`;
+          document.getElementById(track.id).querySelector(".st-prog span").textContent = `${trackDone} of ${trackTotal} done`;
         });
       }
       P.onChange(sync);

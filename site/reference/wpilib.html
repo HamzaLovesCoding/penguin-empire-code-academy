@@ -6,25 +6,24 @@
   <title>WPILib Cheat-Sheet · Penguin Empire 2551</title>
   <meta name="description" content="Every piece of robot syntax from Phase 2 on one page: motors, encoders, PID, the command lifecycle, subsystems, button bindings, command groups and robot modes." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/pages.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="reference">
   <main id="main">
 
     <div class="page-head">
       <div class="container">
-        <span class="badge badge--dot">Reference</span>
-        <h1 style="margin-top:12px">WPILib Cheat-Sheet</h1>
-        <p>Everything Phase 2 taught you to type, on one page. Built for the pit, where you have four minutes and
-          somebody is asking you a question.</p>
+        <h1>WPILib Cheat-Sheet</h1>
+        <p>WPILib 2027 beta, Commands v2 and REVLib. The examples assume bus S0 on Systemcore.</p>
       </div>
     </div>
 
@@ -32,14 +31,8 @@
       <div class="prose">
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Read this before you copy anything</div>
-          <div class="c-body"><p>WPILib and the vendor libraries change every season. Class names, import paths and
-            method signatures on this page were correct when the course was written and are not guaranteed for
-            yours.</p>
-            <p><strong>Always confirm class names against the current season's vendordeps</strong> and the current
-              documentation. The <a href="/reference/docs">Official Docs Index</a> lists where to check, and which
-              items change most often.</p></div>
+          <div class="c-title">Before you copy a snippet</div>
+          <div class="c-body"><p>Match your project’s WPILib and vendor versions to the <a href="/reference/docs.html#season-2027">2027 beta notes</a>. Examples use a mix of class fields and method bodies. Move each line into the right scope and choose your actual CAN bus.</p></div>
         </div>
 
         <nav class="toc" aria-label="On this page">
@@ -61,39 +54,37 @@
         </nav>
 
         <!-- ===================== MOTOR ===================== -->
-        <h2 id="motor"><span class="section-h"><span class="num">1</span> Motors</span></h2>
+        <h2 id="motor">Motors</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">motor</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
-SparkMax motor = new SparkMax(2, MotorType.kBrushless);   // CAN ID, motor type
+SparkMax motor = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);   // port, CAN ID, motor type
 
-motor.set(0.7);      // percent output, -1.0 to 1.0
-motor.set(0);        // stop
-double asked = motor.get();   // what you COMMANDED. not a measurement</code></pre>
+motor.setThrottle(0.7);      // percent output, -1.0 to 1.0
+motor.setThrottle(0);        // stop
+double asked = motor.getThrottle();   // what you COMMANDED. not a measurement</code></pre>
         </div>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">The 80 percent rule</div>
-          <div class="c-body"><p>This team fried a motor at around 90 percent output; afterwards it would only run for about five seconds. Stay
-            under <strong>0.8</strong>, or add a second motor. Put the clamp inside the subsystem so no caller can
-            bypass it.</p>
+          <div class="c-title">The 0.8 clamp</div>
+          <div class="c-body"><p>PenguinBot limits output inside the subsystem. Choose limits with your mentor based on the mechanism, load and current settings. Even a low output can overheat a stalled motor.</p>
             <div class="code">
-              <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">the clamp</span><span class="code-spacer"></span></div>
+              <div class="code-head"><span class="code-file">The clamp</span></div>
 <pre><code>double safe = Math.max(-0.8, Math.min(0.8, speed));</code></pre>
             </div></div>
         </div>
 
         <!-- ===================== ENCODER ===================== -->
-        <h2 id="encoder"><span class="section-h"><span class="num">2</span> Encoders</span></h2>
+        <h2 id="encoder">Encoders</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">encoder</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">double pos = motor.getEncoder().getPosition();   // rotations of the MOTOR shaft
-double vel = motor.getEncoder().getVelocity();   // RPM
+          <div class="code-head"></div>
+<pre><code class="language-java">double pos = motor.getEncoder().getPosition().get();   // rotations of the MOTOR shaft
+double vel = motor.getEncoder().getVelocity().get();   // RPM
 
 motor.getEncoder().setPosition(0.0);             // "call this spot zero"</code></pre>
         </div>
@@ -104,7 +95,7 @@ motor.getEncoder().setPosition(0.0);             // "call this spot zero"</code>
             <tbody>
               <tr><td><code>getPosition()</code></td><td>Rotations</td><td>Motor shaft travel from the last zero. Signed</td></tr>
               <tr><td><code>getVelocity()</code></td><td>RPM</td><td>Motor shaft speed right now</td></tr>
-              <tr><td><code>motor.get()</code></td><td>Percent</td><td>What you asked for. Not a measurement</td></tr>
+              <tr><td><code>motor.getThrottle()</code></td><td>Percent</td><td>What you asked for. Not a measurement</td></tr>
             </tbody>
           </table>
         </div>
@@ -114,11 +105,11 @@ motor.getEncoder().setPosition(0.0);             // "call this spot zero"</code>
           before a setpoint means anything.</p>
 
         <!-- ===================== PID ===================== -->
-        <h2 id="pid"><span class="section-h"><span class="num">3</span> PID</span></h2>
+        <h2 id="pid">PID</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">closed loop</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.math.controller.PIDController;
+          <div class="code-head"><span class="code-file">Closed loop</span></div>
+<pre><code class="language-java">import org.wpilib.math.controller.PIDController;
 
 // One controller per mechanism, created ONCE as a field. Never per cycle.
 private final PIDController pid = new PIDController(kP, kI, kD);
@@ -126,7 +117,7 @@ private final PIDController pid = new PIDController(kP, kI, kD);
 pid.setTolerance(0.25);                            // what counts as arrived
 
 double out = pid.calculate(currentPosition, target);   // (measurement, setpoint)
-motor.set(Math.max(-0.8, Math.min(0.8, out)));         // ALWAYS clamp
+motor.setThrottle(Math.max(-0.8, Math.min(0.8, out)));         // ALWAYS clamp
 
 boolean there = pid.atSetpoint();                  // reflects the last calculate()
 pid.reset();                                       // clear state when a move BEGINS</code></pre>
@@ -149,7 +140,6 @@ pid.reset();                                       // clear state when a move BE
           stops short. <strong>Change one variable at a time.</strong></p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Two traps that compile perfectly</div>
           <div class="c-body">
             <ul>
@@ -162,23 +152,23 @@ pid.reset();                                       // clear state when a move BE
         </div>
 
         <!-- ===================== SUBSYSTEM ===================== -->
-        <h2 id="subsystem"><span class="section-h"><span class="num">4</span> Subsystems</span></h2>
+        <h2 id="subsystem">Subsystems</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">subsystems/IntakeSubsystem.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.SubsystemBase;
+          <div class="code-head"><span class="code-file">subsystems/IntakeSubsystem.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.SubsystemBase;
 
 public class IntakeSubsystem extends SubsystemBase {
 
     // 1) hardware, private and final. the ONLY place this motor is touched
-    private final SparkMax roller = new SparkMax(2, MotorType.kBrushless);
+    private final SparkMax roller = new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless);
 
     // 2) constructor sets things up
     public IntakeSubsystem() { }
 
     // 3) your methods
-    public void runRoller(double speed) { roller.set(speed); }
-    public void stop()                  { roller.set(0); }
+    public void runRoller(double speed) { roller.setThrottle(speed); }
+    public void stop()                  { roller.setThrottle(0); }
 
     // 4) periodic() runs every 20 ms, ALWAYS, command or no command
     @Override
@@ -192,7 +182,7 @@ public class IntakeSubsystem extends SubsystemBase {
           a guard that can only ever stop the mechanism.</p>
 
         <!-- ===================== COMMAND ===================== -->
-        <h2 id="command"><span class="section-h"><span class="num">5</span> The command lifecycle</span></h2>
+        <h2 id="command">The command lifecycle</h2>
 
         <div class="tablewrap">
           <table class="data">
@@ -207,8 +197,8 @@ public class IntakeSubsystem extends SubsystemBase {
         </div>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">commands/ArmToScoreCommand.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.Command;
+          <div class="code-head"><span class="code-file">commands/ArmToScoreCommand.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.Command;
 
 public class ArmToScoreCommand extends Command {
 
@@ -234,14 +224,14 @@ public class ArmToScoreCommand extends Command {
           succeeding</strong>, because nothing times out on its own.</p>
 
         <!-- ===================== BINDINGS ===================== -->
-        <h2 id="bindings"><span class="section-h"><span class="num">6</span> Button bindings</span></h2>
+        <h2 id="bindings">Button bindings</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">RobotContainer.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
+          <div class="code-head"><span class="code-file">RobotContainer.java</span></div>
+<pre><code class="language-java">import org.wpilib.command2.button.CommandDualSenseController;
+import org.wpilib.command2.InstantCommand;
 
-CommandPS5Controller c = new CommandPS5Controller(0);   // 0 = a Driver Station slot
+CommandDualSenseController c = new CommandDualSenseController(0);   // 0 = a Driver Station slot
 
 c.cross().onTrue(cmd);          // once, on press. runs to its own end
 c.cross().onFalse(cmd);         // once, on release
@@ -262,7 +252,6 @@ c.triangle().onTrue(new InstantCommand(() -&gt; sub.method()));   // one-off act
         </div>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
           <div class="c-title">PS5 face buttons</div>
           <div class="c-body"><p><code>cross()</code>, <code>circle()</code>, <code>square()</code>,
             <code>triangle()</code>.</p>
@@ -271,10 +260,10 @@ c.triangle().onTrue(new InstantCommand(() -&gt; sub.method()));   // one-off act
         </div>
 
         <!-- ===================== GROUPS ===================== -->
-        <h2 id="groups"><span class="section-h"><span class="num">7</span> Command groups</span></h2>
+        <h2 id="groups">Command groups</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">composition</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Composition</span></div>
 <pre><code class="language-java">new SequentialCommandGroup(cmd1, cmd2, cmd3);   // in order, each waits for the last
 new ParallelCommandGroup(cmdA, cmdB);           // together, ends when ALL end
 new WaitCommand(0.5);                           // a timed pause, as a command</code></pre>
@@ -285,17 +274,17 @@ new WaitCommand(0.5);                           // a timed pause, as a command</
           parallel group.</p>
 
         <!-- ===================== MODES ===================== -->
-        <h2 id="modes"><span class="section-h"><span class="num">8</span> Robot modes</span></h2>
+        <h2 id="modes">Robot modes</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Robot.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
-<pre><code class="language-java">robotInit()            // ONCE, at program start. build the RobotContainer here
+          <div class="code-head"><span class="code-file">Robot.java</span></div>
+<pre><code class="language-java">Robot()            // ONCE, at program start. build the RobotContainer here
 robotPeriodic()        // every 20 ms, EVERY mode, including disabled
 
-autonomousInit()       // ONCE, when auto begins. schedule the auto command
+autonomousStart()       // ONCE, when auto begins. schedule the auto command
 autonomousPeriodic()   // usually empty
 
-teleopInit()           // ONCE, when teleop begins. CANCEL the auto command
+teleopStart()           // ONCE, when teleop begins. CANCEL the auto command
 teleopPeriodic()       // usually empty
 
 // The one line that makes the whole framework run, inside robotPeriodic():
@@ -303,18 +292,15 @@ CommandScheduler.getInstance().run();</code></pre>
         </div>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">Init runs at the START of a mode</div>
-          <div class="c-body"><p>Init runs <strong>once when the mode begins</strong>. Periodic runs every 20
-            milliseconds while you are in that mode. There is no method for when a mode ends.</p>
-            <p>The onboarding video says init is "what happens when it stops." It is not.</p></div>
+          <div class="c-title">Three mode callbacks</div>
+          <div class="c-body"><p><code>Start</code> runs on entry, <code>Periodic</code> every loop (normally 20 ms) and <code>End</code> on exit. Construct the container once in <code>Robot()</code>.</p></div>
         </div>
 
         <!-- ===================== OUTPUT ===================== -->
-        <h2 id="output"><span class="section-h"><span class="num">9</span> Output and telemetry</span></h2>
+        <h2 id="output">Output and telemetry</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"></div>
 <pre><code class="language-java">System.out.println(value);    // appears in the Driver Station console</code></pre>
         </div>
 
@@ -322,13 +308,13 @@ CommandScheduler.getInstance().run();</code></pre>
           the robot is disabled. Put it in <code>execute()</code> and it disappears exactly when you most want it.</p>
 
         <!-- ===================== CANMAP ===================== -->
-        <h2 id="canmap"><span class="section-h"><span class="num">10</span> PenguinBot's CAN map</span></h2>
+        <h2 id="canmap">PenguinBot's CAN map</h2>
 
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>CAN ID</th><th>Device</th></tr></thead>
             <tbody>
-              <tr><td>0</td><td>roboRIO (reserved)</td></tr>
+              <tr><td>0</td><td>Systemcore (reserved)</td></tr>
               <tr><td>1</td><td>Power Distribution Hub (reserved)</td></tr>
               <tr><td>2</td><td>Intake roller</td></tr>
               <tr><td>3</td><td>Arm pivot</td></tr>
@@ -343,14 +329,14 @@ CommandScheduler.getInstance().run();</code></pre>
           steering</em>, with no map and nobody to ask.</p>
 
         <!-- ===================== CORRECTIONS ===================== -->
-        <h2 id="corrections"><span class="section-h"><span class="num">11</span> Corrections worth knowing</span></h2>
+        <h2 id="corrections">Corrections worth knowing</h2>
         <p>Four things the source material gets wrong, collected so you recognise them if you hear them.</p>
 
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>You may hear</th><th>The truth</th></tr></thead>
             <tbody>
-              <tr><td>"Init is what happens when it stops"</td><td>Init runs <strong>once at the start</strong> of a mode</td></tr>
+              <tr><td>"Start runs when the mode ends"</td><td>Start runs <strong>once at the start</strong> of a mode</td></tr>
               <tr><td><code>.x()</code> for the PS5 X button</td><td><code>.cross()</code>. <code>.x()</code> is Xbox</td></tr>
               <tr><td>"April Tag", two words</td><td><strong>AprilTag</strong>, one word, capital A and T</td></tr>
               <tr><td><code>execute()</code> is the subsystem's periodic</td><td>Different methods. <code>execute()</code> belongs to a command and runs only while scheduled. <code>periodic()</code> belongs to a subsystem and always runs</td></tr>
@@ -359,7 +345,7 @@ CommandScheduler.getInstance().run();</code></pre>
         </div>
 
         <!-- ===================== TRIAGE ===================== -->
-        <h2 id="triage"><span class="section-h"><span class="num">12</span> When something is wrong</span></h2>
+        <h2 id="triage">When something is wrong</h2>
         <p>Before you read code, eliminate the cheap possibilities. This order matters more under time pressure, not
           less.</p>
 
@@ -377,6 +363,7 @@ CommandScheduler.getInstance().run();</code></pre>
   </main>
 
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

@@ -1,8 +1,9 @@
 // Functional widget smoke test: does clicking Check actually grade correctly?
+import { solvePractice } from "./practice-test.mjs";
 import puppeteer from "puppeteer-core";
 import { createRequire } from "node:module";
-const CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const BASE="http://localhost:4321";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const BASE=process.env.BASE || "http://localhost:4321";
 // Default to every ready lesson in the manifest, so this can't drift out of
 // sync as lessons are flipped live.
 const require = createRequire(import.meta.url);
@@ -24,6 +25,15 @@ for (const p of page_paths) {
   // enough for the widgets, which are wired on DOMContentLoaded.
   await pg.goto(BASE+p,{waitUntil:"domcontentloaded"}).catch(()=>{});
   await new Promise(r=>setTimeout(r,900));
+  const before = await pg.evaluate(() => {
+    const btn = document.querySelector(".complete-btn");
+    if (btn) {
+      btn.click();
+      return btn.disabled && !Progress.isDone(document.body.dataset.lesson);
+    }
+    return !!document.body.dataset.exam;
+  });
+  if (!before) { fails++; console.log("✗ Missing completion gate or exam ID on " + p); }
   const evaluateWidgets = () => pg.evaluate(() => {
     const out=[];
     const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -76,6 +86,19 @@ for (const p of page_paths) {
     await new Promise(r=>setTimeout(r,1200));
     res = await evaluateWidgets();          // one retry after a detached frame
   }
+  await pg.evaluate(solvePractice);
+  const passed = await pg.evaluate(() => {
+    const { lesson, exam } = document.body.dataset;
+    if (lesson) {
+      const btn = document.querySelector(".complete-btn");
+      if (btn.hidden || btn.disabled) return document.querySelector(".practice-gate").innerText;
+      btn.click();
+      return Progress.isDone(lesson);
+    }
+    const result = Progress.exam(exam);
+    return result.complete && result.score === 25;
+  });
+  if (passed !== true) { fails++; console.log("✗ Unable to finish " + p, passed); }
   const bad=res.filter(r=>!r.ok);
   console.log(`${bad.length?"✗":"✓"} ${p}  (${res.length} widgets)`);
   bad.forEach(r=>{ console.log(`    ${r.w}: ${r.detail}`); fails++; });

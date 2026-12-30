@@ -26,12 +26,12 @@
   function model() {
     const rec = P.all();
     const lessons = C.allLessons();
-    const ready = lessons.filter((l) => l.ready);
     const done = lessons.filter((l) => rec[l.id]);
     // Timestamps only matter for history views; a malformed one still counts
     // as done everywhere else.
     const stamped = done.filter((l) => Number.isFinite(rec[l.id])).map((l) => ({ ...l, at: rec[l.id] }));
-    const next = ready.find((l) => !rec[l.id]) || null;
+    const activity = P.nextActivity(rec);
+    const next = activity?.isExam ? null : activity;
 
     const track = (id) => {
       const ls = lessons.filter((l) => l.trackId === id);
@@ -55,9 +55,9 @@
       return { start, n: stamped.filter((l) => l.at >= start && l.at < start + DAY).length };
     });
 
-    return { rec, lessons, ready, done, stamped, next, units, week,
+    return { rec, lessons, done, stamped, next, units, week, activity,
              java: track("java"), frc: track("frc"),
-             currentTrack: next ? next.trackId : "frc" };
+             currentTrack: activity?.trackId || "frc" };
   }
 
   /* ------------------------------------------------------------ pieces -- */
@@ -68,15 +68,24 @@
   // The card the page is built around: the lesson to open next, and where it
   // sits in its unit.
   function upNext(m) {
-    if (!m.next) {
-      const ex = (C.exams || []).find((e) => e.ready);
+    if (m.activity?.isExam) {
+      const ex = m.activity;
+      const result = P.exam(ex.trackId);
       return `
         <section class="dcard up-card a-up" aria-labelledby="up-h">
           <div class="dcard-h"><h2 id="up-h">Up next</h2></div>
-          <p class="up-k">Every lesson is done</p>
-          <p class="up-t">Prove it on the phase exams</p>
-          <p class="up-meta">Twenty-five questions each, scored per section.</p>
-          ${ex ? `<div class="up-go"><a class="btn btn--primary" href="${url(ex.href)}">${svg(I.exam)} Open the exam</a></div>` : ""}
+          <p class="up-t">${esc(ex.t)}</p>
+          <p class="up-meta">All ${m[ex.trackId].total} lessons complete. ${result.attempted ? result.attempted + " of 25 graded" : "25 questions across 5 sections"}.</p>
+          <div class="up-go"><a class="btn btn--primary" href="${url(ex.href)}">${svg(I.exam)} ${result.attempted ? "Resume" : "Take"} exam</a></div>
+        </section>`;
+    }
+    if (!m.next) {
+      return `
+        <section class="dcard up-card a-up" aria-labelledby="up-h">
+          <div class="dcard-h"><h2 id="up-h">Course complete</h2></div>
+          <p class="up-t">Both phases finished</p>
+          <p class="up-meta">All ${m.done.length} lessons and both exams complete. You can retry any section.</p>
+          <div class="up-go"><a class="btn btn--primary" href="${url("/rewards.html")}">${svg(I.cards)} View rewards</a></div>
         </section>`;
     }
     const n = m.next;
@@ -90,9 +99,9 @@
     return `
       <section class="dcard up-card a-up" aria-labelledby="up-h">
         <div class="dcard-h"><h2 id="up-h">${first ? "Start here" : "Up next"}</h2></div>
-        <p class="up-k">Unit ${esc(n.unitNum)} · ${esc(n.unitTitle)}</p>
         <p class="up-t">${esc(n.t)}</p>
-        <p class="up-meta">${[n.dur, n.diff].filter(Boolean).map(esc).join(" · ")}</p>
+        <p class="up-meta">Unit ${esc(n.unitNum)}, ${esc(n.unitTitle)}</p>
+        ${n.dur || n.diff ? `<p class="up-meta">${[n.dur, n.diff?.toLowerCase()].filter(Boolean).map(esc).join(", ")}</p>` : ""}
         <div class="up-go"><a class="btn btn--primary" href="${url(n.href)}">${svg(I.play)} ${first ? "Start lesson 1" : "Continue lesson"}</a></div>
         ${unit ? `
         <div class="up-steps">
@@ -102,49 +111,61 @@
       </section>`;
   }
 
-  function progressCard(m) {
-    const total = m.lessons.length;
-    const done = m.done.length;
-    const cur = m.units.find((u) => u.current);
-    const inUnit = cur ? cur.lessons.filter((l) => l.ready && !m.rec[l.id]).length : 0;
-    const ahead = Math.max(0, total - done - inUnit);
-    const pct = Math.round((done / Math.max(1, total)) * 100);
-    const w = (n) => `${(n / Math.max(1, total)) * 100}%`;
+  // The page around this already shows the overall percentage, so this column
+  // is for what a student can do next besides the lesson.
+  function reviewCard(m) {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem("pe-review")) || {}; } catch {}
+    const missed = s.missed?.length || 0;
+    const sub = !m.done.length ? "Finish a lesson to unlock its questions."
+      : missed ? `${plural(missed, "question")} to win back.`
+      : s.best ? `Your best is ${s.best} out of 1,000.` : "Ten fast questions from lessons you’ve finished.";
     return `
-      <section class="dcard a-pr" aria-labelledby="pr-h">
-        <div class="dcard-h"><h2 id="pr-h">Course progress</h2></div>
-        <div class="prog-n">${pct}%</div>
-        <p class="prog-sub">${done} of ${total} lessons complete</p>
-        <div class="prog-bar" role="img" aria-label="${pct}% of the course complete: ${done} lessons done, ${inUnit} left in your current unit, ${ahead} after that">
-          ${done ? `<i class="is-done" style="width:${w(done)}"></i>` : ""}${inUnit ? `<i class="is-unit" style="width:${w(inUnit)}"></i>` : ""}
-        </div>
-        <div class="legend">
-          <span><i style="--c:var(--ocean)"></i>Completed<b>${done}</b></span>
-          <span><i style="--c:var(--chart-2)"></i>Left in this unit<b>${inUnit}</b></span>
-          <span><i style="--c:var(--line-strong)"></i>Still ahead<b>${ahead}</b></span>
-        </div>
+      <section class="dcard side-card a-rv" aria-labelledby="rv-h">
+        <div class="dcard-h"><h2 id="rv-h">Quick review</h2></div>
+        <p>${sub}</p>
+        <a class="btn btn--ghost" href="${url("/play.html")}">${svg(I.bolt)} ${m.done.length ? "Play a round" : "Try a sample"}</a>
+      </section>`;
+  }
+
+  function rewardCard() {
+    const R = window.PErewards, state = R.snapshot();
+    const left = R.packs.filter((p) => R.odds(p.id, state).size);
+    const pack = R.affordable(state);
+    const next = left[0];
+    const short = next ? next.cost - state.balance : 0;
+    const total = R.packs.length * 4 + R.milestones.length;
+    const sub = !left.length ? "You’ve found every pack piece."
+      : state.pending.size ? "Finish a lesson to unlock your reserved piece."
+      : pack ? `${state.balance} credits, enough for a ${esc(pack.name)} pack.`
+      : `${plural(Math.ceil(short / R.perLesson), "lesson")} to your next pack.`;
+    return `
+      <section class="dcard side-card a-rw" aria-labelledby="rw-h">
+        <div class="dcard-h"><h2 id="rw-h">Rewards</h2><span class="dcard-meta">${state.cards}/${total} cards</span></div>
+        <p>${sub}</p>
+        <a class="btn ${pack ? "btn--primary" : "btn--ghost"}" href="${url("/rewards.html")}">${svg(I.cards)} ${pack ? "Open a pack" : "See your cards"}</a>
       </section>`;
   }
 
   function stats(m) {
     const thisWeek = m.week.reduce((a, d) => a + d.n, 0);
-    const unitsDone = m.units.filter((u) => u.complete).length;
-    const cur = m.units.find((u) => u.current);
+    const days = P.streak();
+    const today = m.week.at(-1).n > 0;
     const pct = (t) => Math.round((t.done / Math.max(1, t.total)) * 100);
-    const stat = (href, label, n, of, foot) => `
-      <a class="stat" href="${url(href)}">
+    const stat = (href, label, n, of, foot, unit) => `
+      <a class="stat" href="${href[0] === "#" ? href : url(href)}">
         <span class="stat-t">${label}</span>
-        <span class="stat-n">${n}<small>/ ${of}</small></span>
+        <span class="stat-n">${n}<small>${unit || "/ " + of}</small></span>
         <span class="stat-foot">${foot}</span>
       </a>`;
     return `
       <section class="dcard stats a-st" aria-label="Your numbers">
         ${stat("/syllabus.html", "Lessons completed", m.done.length, m.lessons.length,
           thisWeek ? `${thisWeek} this week` : m.done.length ? "None yet this week" : "Your first one is waiting")}
-        ${stat("/syllabus.html#java", "Phase 1 · Java", m.java.done, m.java.total, `${pct(m.java)}% complete`)}
-        ${stat("/syllabus.html#frc", "Phase 2 · FRC robot", m.frc.done, m.frc.total, `${pct(m.frc)}% complete`)}
-        ${stat("/syllabus.html", "Units finished", unitsDone, m.units.length,
-          cur ? `Now in Unit ${esc(cur.num)} · ${esc(cur.title)}` : "Every unit finished")}
+        ${stat("/syllabus.html#java", "Phase 1, Java", m.java.done, m.java.total, `${pct(m.java)}% complete`)}
+        ${stat("/syllabus.html#frc", "Phase 2, FRC robot", m.frc.done, m.frc.total, `${pct(m.frc)}% complete`)}
+        ${stat("#ac-h", "Streak", days, 0,
+          !days ? "Finish a lesson to start one" : today ? "Safe until tomorrow night" : "Finish a lesson today to keep it", days === 1 ? "day" : "days")}
       </section>`;
   }
 
@@ -174,7 +195,7 @@
 
   function unitList(m) {
     const inTrack = m.units.filter((u) => u.trackId === m.currentTrack);
-    const at = Math.max(0, inTrack.findIndex((u) => u.current));
+    const at = m.next ? inTrack.findIndex((u) => u.current) : inTrack.length - 1;
     // A window around the current unit: one behind for context, then what's ahead.
     const from = Math.max(0, Math.min(at - 1, inTrack.length - 5));
     const show = inTrack.slice(from, from + 5);
@@ -183,7 +204,7 @@
       const state = u.complete ? "is-done" : u.current ? "is-current" : "";
       const nextIn = u.lessons.find((l) => l.ready && !m.rec[l.id]);
       const sub = u.complete ? "Complete"
-        : u.current && nextIn ? `<b>${u.n} of ${u.total}</b> · next: ${esc(nextIn.t)}`
+        : u.current && nextIn ? `<b>${u.n} of ${u.total}</b>, next: ${esc(nextIn.t)}`
         : `${u.n} of ${u.total} lessons`;
       const first = u.lessons.find((l) => l.ready);
       const href = (u.current && nextIn ? nextIn : first)?.href;
@@ -203,7 +224,7 @@
     const body = list.length
       ? `<ul class="dlist">${list.map((l) => `<li><a class="drow" href="${url(l.href)}">
             <span class="drow-ic">${esc(l.unitNum)}</span>
-            <span class="drow-tx"><span class="drow-t">${esc(l.t)}</span><span class="drow-s">Unit ${esc(l.unitNum)} · ${esc(l.unitTitle)}</span></span>
+            <span class="drow-tx"><span class="drow-t">${esc(l.t)}</span><span class="drow-s">${esc(l.unitTitle)}</span></span>
             <span class="drow-when">${relDay(l.at)}</span></a></li>`).join("")}</ul>`
       : `<div class="dempty"><b>Nothing finished yet</b>Press “Mark as complete” at the end of a lesson and it lands here.</div>`;
     return `
@@ -214,21 +235,23 @@
   }
 
   function examCard(m) {
-    const t = m[m.currentTrack];
-    const ex = C.examFor(m.currentTrack);
-    const left = t.ready.filter((l) => !m.rec[l.id]).length;
-    const ready = left === 0;
-    return `
-      <section class="dcard exam-card a-ex" aria-labelledby="ex-h">
-        <div class="dcard-h"><h2 id="ex-h">${esc(t.tr.tag)} exam</h2></div>
-        <div class="exam-body">
-          ${ready
-            ? `<div class="exam-n">Ready</div><p class="exam-l">Every lesson in this phase is done.</p>`
-            : `<div class="exam-row"><span class="exam-n">${left}</span><span class="exam-l">lesson${left === 1 ? "" : "s"} to go before you're ready</span></div>`}
-          <p class="exam-meta">25 questions, scored by section</p>
-        </div>
-        ${ex && ex.ready ? `<a class="btn ${ready ? "btn--primary" : "btn--ghost"}" href="${url(ex.href)}">${ready ? "Take the exam" : "Preview the exam"}</a>` : ""}
-      </section>`;
+    const rows = C.tracks.map((tr) => {
+      const ex = C.examFor(tr.id);
+      if (!ex?.ready) return "";
+      const r = P.exam(tr.id);
+      const left = m[tr.id].total - m[tr.id].done;
+      const status = r.complete ? "Personal best" : r.attempted ? `${r.attempted} of 25 graded`
+        : left ? `${plural(left, "lesson")} left` : "Ready to start";
+      return `<li><a class="drow" href="${url(ex.href)}">
+        <span class="drow-tx"><span class="drow-t">${esc(tr.tag)}, ${tr.id === "java" ? "Java" : "FRC"}</span>
+        <span class="drow-s">${status}</span></span>
+        <span class="exam-value">${r.attempted ? r.score + "/" + r.attempted : ""}${svg(I.chevron)}</span>
+      </a></li>`;
+    }).join("");
+    return `<section class="dcard exam-card a-ex" aria-labelledby="ex-h">
+      <div class="dcard-h"><h2 id="ex-h">Phase exams</h2></div>
+      <ul class="dlist">${rows}</ul>
+    </section>`;
   }
 
   /* ------------------------------------------------------------ render -- */
@@ -242,7 +265,7 @@
         <div>
           <h1>Dashboard</h1>
           <p>${first ? `${m.lessons.length} lessons take you from your first line of Java to code running on the competition robot.`
-                     : `${m.done.length} of ${m.lessons.length} lessons done. Pick up where you left off.`}</p>
+                     : "Pick up where you left off."}</p>
         </div>
         <div class="dash-actions">
           <a class="btn btn--ghost" href="${url("/syllabus.html")}">${svg(I.map)} Curriculum</a>
@@ -250,7 +273,8 @@
       </header>
       <div class="dash-grid">
         ${upNext(m)}
-        ${progressCard(m)}
+        ${reviewCard(m)}
+        ${rewardCard()}
         ${stats(m)}
         ${activity(m)}
         ${unitList(m)}

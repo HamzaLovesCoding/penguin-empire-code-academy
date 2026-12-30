@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Robot.java Modes · Penguin Empire 2551</title>
-  <meta name="description" content="Init runs once when a mode starts and Periodic runs every 20 ms while you are in it. The one line in robotPeriodic that makes the entire command framework work, and the rare edits that are justified." />
+  <meta name="description" content="Start runs once when a mode starts and Periodic runs every 20 ms while you are in it. The one line in robotPeriodic that makes the entire command framework work, and the rare edits that are justified." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-robot-java">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 8 · Wiring It Together</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 8</span>
         <h1 class="lesson-title">Robot.java Modes</h1>
         <p class="lesson-lede">The file you mostly leave alone, explained. It contains one line that makes
           everything you built in Units 7 and 8 actually run.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 25 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Command Groups</span>
+          <span class="meta-item">Unit 8</span>
+          <span class="meta-item">25 min</span>
+          <span class="meta-item">Needs: Command Groups</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Explain what runs in each robot mode and when, and name the rare circumstances that justify editing
-            <code>Robot.java</code>.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Explain what runs in each robot mode and when, and name the rare circumstances that justify editing
+          <code>Robot.java</code>.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -52,7 +44,7 @@
         <ol>
           <li><a href="#why">Why this matters</a></li>
           <li><a href="#modes">Four modes, chosen at the Driver Station</a></li>
-          <li><a href="#table">Every mode has an Init and a Periodic</a></li>
+          <li><a href="#table">Start, Periodic and End</a></li>
           <li><a href="#oneline">The one line that makes it all work</a></li>
           <li><a href="#auto">How autonomous actually starts</a></li>
           <li><a href="#file">The whole file</a></li>
@@ -68,16 +60,13 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--verified">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
-          <div class="c-title">A correction, and it is the reason this lesson exists</div>
+          <div class="c-title">A mode has three useful moments</div>
           <div class="c-body">
-            <p>Our curriculum's narrator says that init is "what happens when it stops." <strong>That is
-              wrong.</strong></p>
-            <p><strong>Init runs once when the mode starts. Periodic runs every 20 milliseconds while you are in
-              that mode.</strong></p>
+            <p><strong>Start</strong> runs once on entry. <strong>Periodic</strong> repeats every loop, normally every 20 ms. <strong>End</strong> runs once on exit.</p>
+            <p>For example, schedule your autonomous routine at the start. The scheduler handles each subsequent cycle. Use a transition to cancel any unfinished routine.</p>
             <p>Get this backwards and you will put setup code somewhere that runs fifty times a second, or
               per-cycle logic somewhere that runs once. Both fail quietly, and neither produces an error message
               that points at the cause.</p>
@@ -85,50 +74,41 @@
         </div>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-          <div class="c-title">The one time this team touched this file</div>
+          <div class="c-title">Where a test belongs</div>
           <div class="c-body">
-            <p>Every guide tells you to leave <code>Robot.java</code> alone, including this one. So it is worth
-              knowing what happened the one time the team edited it.</p>
-            <p>They changed <code>testInit</code> to run a PathPlanner routine, so they could trigger an
-              autonomous path from the Driver Station's test mode without waiting for a real autonomous period.</p>
-            <p>Notice the shape of that reason. It was not "I needed to add robot logic." It was "I needed a
-              different entry point for testing." That is what this file is for.</p>
+            <p>Our team once used the old Test mode to trigger a PathPlanner routine during practice. In 2027 the corresponding mode is Utility. In a simulation you could start a diagnostic there and clean it up in <code>utilityEnd()</code>.</p>
+            <p>Keep the routine itself in a command. That lets you change when the robot starts it without rewriting what it does.</p>
           </div>
         </div>
 
         <!-- ===================== MODES ===================== -->
-        <h2 id="modes"><span class="section-h"><span class="num">2</span> Four modes, chosen at the Driver Station</span></h2>
-        <p>Teleoperated, autonomous, test and practice. <strong>You pick the mode in the Driver Station, not in
-          code.</strong> Your code has a handler for each one. The Driver Station decides which one is live.</p>
-        <p>Focus on teleop and autonomous. Test and practice are optional and most teams barely use them, which is
-          exactly why <code>testInit</code> is available as a debugging entry point.</p>
+        <h2 id="modes">Four modes, chosen at the Driver Station</h2>
+        <p>Select <strong>Autonomous</strong>, <strong>Teleoperated</strong> or <strong>Utility</strong> in FIRST Driver Station. <strong>Match</strong> rehearses match transitions. It has no separate <code>matchPeriodic()</code>.</p>
+        <p>When output is disabled, WPILib calls the disabled handlers. The robot-wide periodic callback still runs.</p>
 
         <!-- ===================== TABLE ===================== -->
-        <h2 id="table"><span class="section-h"><span class="num">3</span> Every mode has an Init and a Periodic</span></h2>
+        <h2 id="table">Start, Periodic and End</h2>
         <p>The symmetry is the whole idea.</p>
 
         <div class="tablewrap">
           <table class="data">
             <thead><tr><th>Method</th><th>Runs</th></tr></thead>
             <tbody>
-              <tr><td><code>robotInit()</code></td><td><strong>Once</strong>, when the robot program starts</td></tr>
+              <tr><td><code>Robot()</code></td><td><strong>Once</strong>, when the robot program starts</td></tr>
               <tr><td><code>robotPeriodic()</code></td><td>Every 20 ms, in <strong>every</strong> mode, always</td></tr>
-              <tr><td><code>autonomousInit()</code></td><td><strong>Once</strong>, when autonomous begins</td></tr>
+              <tr><td><code>autonomousStart()</code></td><td><strong>Once</strong>, when autonomous begins</td></tr>
               <tr><td><code>autonomousPeriodic()</code></td><td>Every 20 ms while in autonomous</td></tr>
-              <tr><td><code>teleopInit()</code></td><td><strong>Once</strong>, when teleop begins</td></tr>
+              <tr><td><code>teleopStart()</code></td><td><strong>Once</strong>, when teleop begins</td></tr>
               <tr><td><code>teleopPeriodic()</code></td><td>Every 20 ms while in teleop</td></tr>
-              <tr><td><code>testInit()</code> and <code>testPeriodic()</code></td><td>The same shape, for test mode</td></tr>
-              <tr><td><code>disabledInit()</code> and <code>disabledPeriodic()</code></td><td>The same shape, while disabled</td></tr>
+              <tr><td><code>utilityStart()</code> and <code>utilityPeriodic()</code></td><td>The same shape, for Utility mode</td></tr>
+              <tr><td><code>disabledStart()</code> and <code>disabledPeriodic()</code></td><td>The same shape, while disabled</td></tr>
             </tbody>
           </table>
         </div>
 
-        <p>There is no method that runs when a mode ends. The closest thing is the next mode's Init, which is
-          exactly why <code>teleopInit()</code> is where you clean up after autonomous.</p>
+        <p>Each of those modes also has an exit callback, such as <code>autonomousEnd()</code> or <code>teleopEnd()</code>. This example cancels the autonomous command on entry to teleop so the driver gets control.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">Disabled is a mode too</div>
           <div class="c-body"><p>While disabled, <code>robotPeriodic()</code> still runs, and therefore the
             scheduler runs, and therefore every subsystem's <code>periodic()</code> runs. Your telemetry keeps
@@ -139,10 +119,10 @@
         </div>
 
         <!-- ===================== ONELINE ===================== -->
-        <h2 id="oneline"><span class="section-h"><span class="num">4</span> The one line that makes it all work</span></h2>
+        <h2 id="oneline">The one line that makes it all work</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Robot.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Robot.java</span></div>
 <pre><code class="language-java">@Override
 public void robotPeriodic() {
     CommandScheduler.getInstance().run();
@@ -155,12 +135,11 @@ public void robotPeriodic() {
           scheduled command. It is the entire contents of Units 7 and 8, driven from one line.</p>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">Delete it and nothing tells you</div>
           <div class="c-body"><p>Take that line out and the robot compiles, deploys, connects, shows Robot Code
             green on the Driver Station, and enables. Every button does nothing. No subsystem
             <code>periodic()</code> runs. No command executes. There is no error anywhere.</p>
-            <p>You will do this in the sandbox in section 8. It is the most instructive experiment in Unit 8.</p></div>
+            <p>You will do this in the sandbox under <a href="#run">Watch the modes change</a>. It is the most instructive experiment in Unit 8.</p></div>
         </div>
 
         <p>It lives in <code>robotPeriodic()</code> rather than in <code>teleopPeriodic()</code> for a specific
@@ -168,18 +147,17 @@ public void robotPeriodic() {
           <code>teleopPeriodic()</code> and autonomous does nothing at all.</p>
 
         <!-- ===================== AUTO ===================== -->
-        <h2 id="auto"><span class="section-h"><span class="num">5</span> How autonomous actually starts</span></h2>
+        <h2 id="auto">How autonomous actually starts</h2>
         <ul>
-          <li><b><code>autonomousInit()</code></b> asks <code>RobotContainer</code> for the autonomous command,
+          <li><b><code>autonomousStart()</code></b> asks <code>RobotContainer</code> for the autonomous command,
             which is the <code>getAutonomousCommand()</code> stub you wrote two lessons ago, and schedules it.</li>
           <li><b><code>autonomousPeriodic()</code> is usually empty</b>, because the scheduler in
             <code>robotPeriodic()</code> is already running the command.</li>
-          <li><b><code>teleopInit()</code> cancels the autonomous command</b>, so a routine still running at the
+          <li><b><code>teleopStart()</code> cancels the autonomous command</b>, so a routine still running at the
             buzzer does not fight the driver.</li>
         </ul>
 
         <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
           <div class="c-title">The cancel is not optional</div>
           <div class="c-body"><p>Nothing cancels an autonomous command for you when the mode changes. Leave that
             line out and an unfinished routine keeps driving into teleop, competing with the driver for the same
@@ -189,23 +167,22 @@ public void robotPeriodic() {
         </div>
 
         <!-- ===================== FILE ===================== -->
-        <h2 id="file"><span class="section-h"><span class="num">6</span> The whole file</span></h2>
+        <h2 id="file">The whole file</h2>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Robot.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Robot.java</span></div>
 <pre><code class="language-java">package frc.robot;
 
-import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import org.wpilib.framework.TimedRobot;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
 
 public class Robot extends TimedRobot {
 
     private Command autonomousCommand;
     private RobotContainer robotContainer;
 
-    @Override
-    public void robotInit() {
+    public Robot() {
         robotContainer = new RobotContainer();   // ONCE. builds subsystems and bindings
     }
 
@@ -215,10 +192,10 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         autonomousCommand = robotContainer.getAutonomousCommand();
         if (autonomousCommand != null) {
-            autonomousCommand.schedule();        // ONCE, at the start of auto
+            CommandScheduler.getInstance().schedule(autonomousCommand);        // ONCE, at the start of auto
         }
     }
 
@@ -228,7 +205,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         if (autonomousCommand != null) {
             autonomousCommand.cancel();          // do not let auto fight the driver
         }
@@ -242,7 +219,6 @@ public class Robot extends TimedRobot {
         </div>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Both Periodic methods being empty is a good sign</div>
           <div class="c-body"><p>It looks like something is missing. It is not. Empty
             <code>teleopPeriodic()</code> and <code>autonomousPeriodic()</code> are the mark of a well-structured
@@ -251,18 +227,12 @@ public class Robot extends TimedRobot {
         </div>
 
         <div class="callout callout--season">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <div class="c-title">Verify for current season</div>
-          <div class="c-body"><p>This whole file comes from the project template, and templates change. The base
-            class, the exact method names, the generated autonomous pattern and which methods are scaffolded have
-            all moved between versions. Read the <code>Robot.java</code> your own project generated rather than
-            copying this one.</p>
-            <p>The init versus periodic correction in section 1 is not season-dependent. It is the one thing on this
-              page that will still be true in ten years.</p></div>
+          <div class="c-title">Migrating an earlier project</div>
+          <div class="c-body"><p>In the 2027 beta, put startup work in the <code>Robot()</code> constructor. The earlier <code>autonomousInit()</code> and <code>autonomousExit()</code> callbacks become <code>autonomousStart()</code> and <code>autonomousEnd()</code>. Commands v2 still uses <code>initialize()</code> and <code>end(boolean)</code> for individual commands.</p></div>
         </div>
 
         <!-- ===================== LEAVE ===================== -->
-        <h2 id="leave"><span class="section-h"><span class="num">7</span> Why you leave it alone</span></h2>
+        <h2 id="leave">Why you leave it alone</h2>
         <p>Because everything you want to change lives somewhere better.</p>
 
         <div class="tablewrap">
@@ -273,7 +243,7 @@ public class Robot extends TimedRobot {
               <tr><td>Change how a mechanism behaves</td><td>Its subsystem</td></tr>
               <tr><td>Change a number</td><td><code>Constants</code></td></tr>
               <tr><td>Add a behaviour</td><td>A new command in <code>commands/</code></td></tr>
-              <tr><td><strong>Run a routine from test mode for debugging</strong></td><td><strong><code>Robot.java</code></strong></td></tr>
+              <tr><td><strong>Start a diagnostic in Utility mode</strong></td><td><strong><code>Robot.java</code></strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -281,10 +251,9 @@ public class Robot extends TimedRobot {
         <p>Only the last row is a reason to be in this file. Everything above it is a reason not to be.</p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">8</span> Watch the modes change</span></h2>
+        <h2 id="run">Watch the modes change</h2>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">The sandbox plays Driver Station</div>
           <div class="c-body"><p>PenguinSim has no Driver Station, so <code>main</code> switches modes on chosen
             ticks the way a human would at the field. Everything inside the <code>Robot</code> class is the real
@@ -294,22 +263,22 @@ public class Robot extends TimedRobot {
         <div class="sandbox" data-compiler data-sim data-title="Robot modes">
           <script type="text/x-java" class="sb-src">
 // Real robot code would start with:
-//   import edu.wpi.first.wpilibj.TimedRobot;
-//   import edu.wpi.first.wpilibj2.command.CommandScheduler;
+//   import org.wpilib.framework.TimedRobot;
+//   import org.wpilib.command2.CommandScheduler;
 
 public class Main {
 
     static class ArmSubsystem extends SubsystemBase {
-        private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+        private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
         private final PIDController pid = new PIDController(0.02, 0.0, 0.0);
         ArmSubsystem() { pid.setTolerance(1.0); }
-        double  getPosition() { return pivot.getEncoder().getPosition(); }
+        double  getPosition() { return pivot.getEncoder().getPosition().get(); }
         boolean atSetpoint()  { return pid.atSetpoint(); }
         void    startMove()   { pid.reset(); }
-        void    stop()        { pivot.set(0); }
+        void    stop()        { pivot.setThrottle(0); }
         void    goToScore()   {
             double o = pid.calculate(getPosition(), 50.0);
-            pivot.set(Math.max(-0.8, Math.min(0.8, o)));
+            pivot.setThrottle(Math.max(-0.8, Math.min(0.8, o)));
         }
         @Override public void periodic() { }
     }
@@ -332,24 +301,24 @@ public class Main {
         RobotContainer container;
         Command autonomousCommand;
 
-        void robotInit() {
+        Robot() {
             container = new RobotContainer();
-            System.out.println("robotInit()          <-- ONCE, at program start");
+            System.out.println("Robot()          <-- ONCE, at program start");
         }
 
         void robotPeriodic() {
             CommandScheduler.getInstance().run();     // <-- TRY DELETING THIS LINE
         }
 
-        void autonomousInit() {
-            System.out.println("autonomousInit()     <-- ONCE, when auto starts");
+        void autonomousStart() {
+            System.out.println("autonomousStart()     <-- ONCE, when auto starts");
             autonomousCommand = container.getAutonomousCommand();
             CommandScheduler.getInstance().schedule(autonomousCommand);
         }
         void autonomousPeriodic() { }
 
-        void teleopInit() {
-            System.out.println("teleopInit()         <-- ONCE, when teleop starts");
+        void teleopStart() {
+            System.out.println("teleopStart()         <-- ONCE, when teleop starts");
             if (autonomousCommand != null) {
                 CommandScheduler.getInstance().cancel(autonomousCommand);   // <-- TRY DELETING
                 System.out.println("  cancelled the autonomous command");
@@ -357,24 +326,23 @@ public class Main {
         }
         void teleopPeriodic() { }
 
-        void disabledInit()     { System.out.println("disabledInit()       <-- ONCE"); }
+        void disabledStart()     { System.out.println("disabledStart()       <-- ONCE"); }
         void disabledPeriodic() { }
     }
 
     public static void main(String[] args) {
         CommandScheduler.getInstance().setTraceEnabled(false);
         Robot robot = new Robot();
-        robot.robotInit();
 
         String mode = "disabled";
-        robot.disabledInit();
+        robot.disabledStart();
 
         final int AUTO_AT   = 5;    // <-- CHANGE ME
         final int TELEOP_AT = 40;   // <-- CHANGE ME
 
         for (int tick = 1; tick <= 70; tick++) {
-            if (tick == AUTO_AT)   { mode = "auto";   robot.autonomousInit(); }
-            if (tick == TELEOP_AT) { mode = "teleop"; robot.teleopInit(); }
+            if (tick == AUTO_AT)   { mode = "auto";   robot.autonomousStart(); }
+            if (tick == TELEOP_AT) { mode = "teleop"; robot.teleopStart(); }
 
             robot.robotPeriodic();                                  // ALWAYS
             if (mode.equals("auto"))     robot.autonomousPeriodic();
@@ -391,20 +359,20 @@ public class Main {
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
-robotInit()          <-- ONCE, at program start
-disabledInit()       <-- ONCE
+Robot()          <-- ONCE, at program start
+disabledStart()       <-- ONCE
 tick  1  [disabled]  arm  0.00
 tick  2  [disabled]  arm  0.00
 tick  3  [disabled]  arm  0.00
 tick  4  [disabled]  arm  0.00
-autonomousInit()     <-- ONCE, when auto starts
+autonomousStart()     <-- ONCE, when auto starts
 tick  5  [auto    ]  arm  0.19
 tick 10  [auto    ]  arm  3.32
 tick 20  [auto    ]  arm 15.33
 tick 30  [auto    ]  arm 28.20
-teleopInit()         <-- ONCE, when teleop starts
+teleopStart()         <-- ONCE, when teleop starts
   cancelled the autonomous command
 tick 40  [teleop  ]  arm 37.76
 tick 41  [teleop  ]  arm 38.40
@@ -414,7 +382,7 @@ tick 70  [teleop  ]  arm 42.98</code></pre>
         </div>
 
         <ul>
-          <li>Every <code>Init</code> printed <b>exactly once</b>, at its mode transition. None of them repeated.</li>
+          <li>Every <code>Start</code> printed <b>exactly once</b>, at its mode transition. None of them repeated.</li>
           <li>The arm moved only while the autonomous command was scheduled.</li>
           <li>At the teleop transition the command was cancelled and the arm stopped being driven, ending at 42.98
             instead of its 50.0 setpoint. It drifted from 37.76 to 42.98 after the cancel because a stopped motor
@@ -424,9 +392,9 @@ tick 70  [teleop  ]  arm 42.98</code></pre>
         <h3>Three experiments, and the first one is the point of the lesson</h3>
         <ul>
           <li><b>Delete <code>CommandScheduler.getInstance().run()</code> from <code>robotPeriodic()</code>.</b> The
-            arm never moves, in any mode. Every <code>Init</code> still prints, so the program is clearly running.
+            arm never moves, in any mode. Every <code>Start</code> still prints, so the program is clearly running.
             Nothing errors. That one line was the entire framework.</li>
-          <li><b>Remove the <code>cancel()</code> from <code>teleopInit()</code>.</b> The autonomous command carries
+          <li><b>Remove the <code>cancel()</code> from <code>teleopStart()</code>.</b> The autonomous command carries
             on driving the arm all the way to 50.0, into teleop, while the driver is trying to drive.</li>
           <li><b>Move the scheduler call from <code>robotPeriodic()</code> into
             <code>teleopPeriodic()</code>.</b> Autonomous does nothing at all, and the arm only starts moving at
@@ -434,17 +402,17 @@ tick 70  [teleop  ]  arm 42.98</code></pre>
         </ul>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">9</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <div class="challenge" data-kind="fib"
-             data-win="Init once at the start of a mode, Periodic every 20 ms while in it, and robotPeriodic is the one that runs in all of them."
-             data-lose="Init runs once when a mode starts, not when it stops. Periodic runs every 20 ms while you are in that mode, and robotPeriodic runs in every mode including disabled.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">Init versus Periodic</span></div>
+             data-win="Start once at the start of a mode, Periodic every 20 ms while in it, and robotPeriodic is the one that runs in all of them."
+             data-lose="Start runs once when a mode starts, not when it stops. Periodic runs every 20 ms while you are in that mode, and robotPeriodic runs in every mode including disabled.">
+          <div class="challenge-head"><span class="ch-title">Start versus Periodic</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete each description.</p>
-<pre class="fib">robotInit()        runs <span class="blank" data-answer="once"></span>, when the program starts
+<pre class="fib">Robot()        runs <span class="blank" data-answer="once"></span>, when the program starts
 robotPeriodic()    runs every 20 ms, in <span class="blank" data-answer="every|all|every single"></span> mode
-teleopInit()       runs <span class="blank" data-answer="once"></span>, when teleop begins
+teleopStart()       runs <span class="blank" data-answer="once"></span>, when teleop begins
 teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="teleop|teleoperated"></span></pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
@@ -455,7 +423,7 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The one line</span></div>
+          <div class="challenge-head"><span class="ch-title">The one line</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You delete <code>CommandScheduler.getInstance().run()</code> from
               <code>robotPeriodic()</code>. What happens?</p>
@@ -471,10 +439,10 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">The cancel</span></div>
+          <div class="challenge-head"><span class="ch-title">The cancel</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You remove <code>autonomousCommand.cancel()</code> from
-              <code>teleopInit()</code>. Auto has not finished when the buzzer goes. What happens?</p>
+              <code>teleopStart()</code>. Auto has not finished when the buzzer goes. What happens?</p>
             <div class="options">
               <label class="option" data-explain="Nothing cancels it for you. The mode changed, and the scheduler does not care about modes."><input type="radio" name="q-can" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It is cancelled automatically at the mode change</span></label>
               <label class="option" data-explain="It carries on from where it was. Nothing re-initialized it."><input type="radio" name="q-can" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">It restarts from the beginning</span></label>
@@ -487,12 +455,11 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
         </div>
 
         <div class="challenge" data-kind="text"
-             data-win="At the start. Init runs once when the mode begins. There is no method for when a mode stops. The closest thing is the next mode's Init."
-             data-lose="At the start of teleop, exactly once. The narrator has this backwards and it is the one correction this lesson exists to make.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">The correction</span></div>
+             data-win="At the start, once. The matching callback when teleop finishes is teleopEnd()."
+             data-lose="At the start of teleop, exactly once. teleopEnd() runs as you leave.">
+          <div class="challenge-head"><span class="ch-title">Mode transitions</span></div>
           <div class="challenge-body">
-            <p class="challenge-prompt">The narrator says init is "what happens when it stops." In one word, when
-              does <code>teleopInit()</code> actually run?</p>
+            <p class="challenge-prompt">At which point in teleop does <code>teleopStart()</code> run?</p>
             <div class="answer-row">
               <input class="answer-input" type="text" placeholder="one word" data-answer="start|at the start|beginning|when teleop starts|once at the start|when it starts|the start" aria-label="Your answer" />
             </div>
@@ -502,13 +469,13 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
         </div>
 
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Always-on telemetry</span></div>
+          <div class="challenge-head"><span class="ch-title">Always-on telemetry</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">You want the arm's position on the dashboard whether the robot is enabled,
               disabled, in auto or in teleop. Where does that code go?</p>
             <div class="options">
               <label class="option" data-explain="Then you get nothing in disabled and nothing in autonomous, which is when you most want to see it."><input type="radio" name="q-tel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>teleopPeriodic()</code></span></label>
-              <label class="option" data-explain="Once at startup. You would publish one value and it would never change."><input type="radio" name="q-tel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>robotInit()</code></span></label>
+              <label class="option" data-explain="Once at startup. You would publish one value and it would never change."><input type="radio" name="q-tel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Robot()</code></span></label>
               <label class="option" data-correct data-explain="Yes, and that chain is exactly why telemetry keeps updating while the robot sits disabled."><input type="radio" name="q-tel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The subsystem's <code>periodic()</code></span></label>
               <label class="option" data-explain="Only during autonomous, which is a short stretch at the start of a match."><input type="radio" name="q-tel" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>autonomousPeriodic()</code></span></label>
             </div>
@@ -518,36 +485,25 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">10</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>Thinking Init runs when the mode ends.</strong> Init runs once at the start. This is the
-                narrator's error and the reason this lesson exists.</li>
-              <li><strong>Writing driving code in <code>teleopPeriodic()</code>.</strong> In a command-based robot
-                it is usually empty. Your bindings and commands do the work.</li>
-              <li><strong>Assuming <code>robotPeriodic()</code> only runs when enabled.</strong> Every mode,
-                including disabled.</li>
-              <li><strong>Putting autonomous logic in <code>autonomousPeriodic()</code>.</strong>
-                <code>autonomousInit()</code> schedules a command and the scheduler runs it.</li>
-              <li><strong>Treating empty Periodic methods as something forgotten.</strong> They mean your structure
-                is right.</li>
-              <li><strong>Believing you should never touch this file.</strong> Almost never. The real exception is
-                an entry point for testing.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Scheduling a fresh command in every loop.</strong> Use Start for a one-time action. Use End for cleanup at the transition.</li>
+          <li><strong>Writing driving code in <code>teleopPeriodic()</code>.</strong> In a command-based robot
+            it is usually empty. Your bindings and commands do the work.</li>
+          <li><strong>Assuming <code>robotPeriodic()</code> only runs when enabled.</strong> Every mode,
+            including disabled.</li>
+          <li><strong>Putting autonomous logic in <code>autonomousPeriodic()</code>.</strong>
+            <code>autonomousStart()</code> schedules a command and the scheduler runs it.</li>
+          <li><strong>Treating empty Periodic methods as something forgotten.</strong> They mean your structure
+            is right.</li>
+          <li><strong>Believing you should never touch this file.</strong> Almost never. The real exception is
+            an entry point for testing.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Read your own Robot.java</h3>
-            </div>
+            <h3>Project: Read your own Robot.java</h3>
           </div>
           <div class="exercise-body">
             <p>This exercise is mostly reading and reasoning, because that is the honest use of this file.</p>
@@ -556,11 +512,9 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
                 which method it is in, and say why that matters.</li>
               <li><b>Write out what happens</b>, in order, from powering on the robot to the driver pressing cross
                 in teleop. Name the method at each step.</li>
-              <li><b>Add a <code>testInit()</code></b> that schedules your <code>ScoreSequence</code>, so you can
-                trigger a full scoring cycle from test mode without a driver. Explain why this is a legitimate
-                edit.</li>
+              <li><b>In simulation, write a <code>utilityStart()</code> callback</b> to log the start of a diagnostic. Where would you put its matching end message?</li>
               <li><b>State one change you were tempted to make here</b> and where it should actually go.</li>
-              <li><b>Bonus.</b> What breaks if <code>robotInit()</code> does not create the
+              <li><b>Bonus.</b> What breaks if <code>Robot()</code> does not create the
                 <code>RobotContainer</code>?</li>
             </ol>
 
@@ -574,13 +528,13 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
 
                 <p><b>2. Power-on to a button press</b></p>
                 <ol class="task-list">
-                  <li><code>robotInit()</code> runs once. It constructs <code>RobotContainer</code>, which
+                  <li><code>Robot()</code> runs once. It constructs <code>RobotContainer</code>, which
                     constructs <code>ArmSubsystem</code> and <code>IntakeSubsystem</code>, each registering itself
                     with the scheduler, and calls <code>configureBindings()</code>.</li>
-                  <li><code>disabledInit()</code> runs once. <code>robotPeriodic()</code> starts running every 20
+                  <li><code>disabledStart()</code> runs once. <code>robotPeriodic()</code> starts running every 20
                     milliseconds, so subsystem <code>periodic()</code> methods run and telemetry updates even
                     though nothing can move.</li>
-                  <li>The Driver Station is set to Teleoperated and Enabled. <code>teleopInit()</code> runs once and
+                  <li>The Driver Station is set to Teleoperated and Enabled. <code>teleopStart()</code> runs once and
                     cancels any autonomous command.</li>
                   <li>Every 20 milliseconds <code>robotPeriodic()</code> calls the scheduler, which runs subsystem
                     <code>periodic()</code> methods and polls the buttons.</li>
@@ -588,33 +542,32 @@ teleopPeriodic()   runs every 20 ms while in <span class="blank" data-answer="te
                     <code>initialize()</code> runs immediately.</li>
                   <li>On each following tick the scheduler executes the sequence's current command, and
                     <code>ArmToScoreCommand.execute()</code> calls <code>arm.goToScore()</code>, which runs one
-                    controller cycle and calls <code>pivot.set(...)</code>.</li>
-                  <li>The roboRIO puts a message on CAN, the SparkMax on ID 3 receives it, the Neo turns, and the
+                    controller cycle and calls <code>pivot.setThrottle(...)</code>.</li>
+                  <li>The Systemcore puts a message on CAN, the SparkMax on ID 3 receives it, the Neo turns, and the
                     arm rises.</li>
                 </ol>
 
                 <p><b>3.</b></p>
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Robot.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Robot.java</span></div>
 <pre><code class="language-java">@Override
-public void testInit() {
-    // Legitimate edit: an entry point for testing, not robot logic.
-    // Lets us run a full scoring cycle from the Driver Station with no
-    // driver and without waiting for a real autonomous period.
-    CommandScheduler.getInstance().schedule(
-        new ScoreSequence(robotContainer.arm, robotContainer.intake));
+public void utilityStart() {
+    System.out.println("Starting utility check");
+    }
+
+    @Override
+    public void utilityEnd() {
+        System.out.println("Utility check complete");
 }</code></pre>
                 </div>
-                <p>This is legitimate because it adds no behaviour. Every command it runs already exists and is
-                  defined elsewhere. <code>Robot.java</code> is only being used as a trigger, which is the same
-                  reason this team once edited <code>testInit</code> to fire a PathPlanner routine.</p>
+                <p>Each message belongs to a mode boundary and should print once. Putting either in <code>utilityPeriodic()</code> would produce about fifty lines a second.</p>
 
                 <p><b>4.</b> The common temptation is "make the arm hold its position whenever the robot is
                   enabled," and putting that in <code>teleopPeriodic()</code>. It belongs in
                   <code>ArmSubsystem</code>, either as a default command or as behaviour inside the subsystem.
                   <code>Robot.java</code> decides when modes start. It does not decide what mechanisms do.</p>
 
-                <p><b>Bonus.</b> If <code>robotInit()</code> does not create the <code>RobotContainer</code>, no
+                <p><b>Bonus.</b> If <code>Robot()</code> does not create the <code>RobotContainer</code>, no
                   subsystems are ever constructed, so nothing registers with the scheduler, no bindings are
                   configured, and no <code>periodic()</code> runs. The robot boots, connects, shows Robot Code
                   green, and enables. Every button does nothing. It is exactly the same silent failure as deleting
@@ -629,35 +582,34 @@ public void testInit() {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> When does <code>autonomousInit()</code> run?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> When does <code>autonomousStart()</code> run?</div>
               <div class="options">
                 <label class="option" data-explain="That is autonomousPeriodic(), which in a well-structured robot is empty."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Every 20 ms during autonomous</span></label>
-                <label class="option" data-correct data-explain="Yes. Init means start, always, for every mode."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Once, when autonomous begins</span></label>
-                <label class="option" data-explain="That is the narrator's error, and there is no such method. Nothing runs when a mode ends."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When autonomous ends</span></label>
-                <label class="option" data-explain="That is robotInit(), which runs once for the whole program rather than once per mode."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Once when the robot is powered on</span></label>
+                <label class="option" data-correct data-explain="Correct. It runs once on entry to autonomous."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Once, when autonomous begins</span></label>
+                <label class="option" data-explain="That is when autonomousEnd() runs."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">When autonomous ends</span></label>
+                <label class="option" data-explain="That is Robot(), which runs once for the whole program rather than once per mode."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Once when the robot is powered on</span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> Which method runs in every mode, including disabled?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> Which method runs in every mode, including disabled?</div>
               <div class="options">
                 <label class="option" data-explain="Teleop only. Nothing in it happens during autonomous or while disabled."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>teleopPeriodic()</code></span></label>
                 <label class="option" data-explain="Autonomous only, which is a short stretch at the start of a match."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>autonomousPeriodic()</code></span></label>
-                <label class="option" data-explain="Once, at startup. It runs in no mode in particular because it runs before any mode begins."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>robotInit()</code></span></label>
+                <label class="option" data-explain="Once, at startup. It runs in no mode in particular because it runs before any mode begins."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>Robot()</code></span></label>
                 <label class="option" data-correct data-explain="Right, and that is exactly why the scheduler call lives there rather than anywhere else."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>robotPeriodic()</code></span></label>
               </div>
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> What single line makes the command framework work?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> What single line makes the command framework work?</div>
               <div class="options">
-                <label class="option" data-explain="Necessary, and it only builds things. Something still has to run them every cycle."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new RobotContainer()</code> in <code>robotInit()</code></span></label>
+                <label class="option" data-explain="Necessary, and it only builds things. Something still has to run them every cycle."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>new RobotContainer()</code> in <code>Robot()</code></span></label>
                 <label class="option" data-correct data-explain="Yes. Remove it and the robot does nothing, silently, in every mode."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>CommandScheduler.getInstance().run()</code> in <code>robotPeriodic()</code></span></label>
                 <label class="option" data-explain="It registers bindings. Something still has to poll them, which is the scheduler."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>configureBindings()</code> in <code>RobotContainer</code></span></label>
                 <label class="option" data-explain="That gives you the mode methods and the 20 millisecond loop. It does not run commands."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text"><code>extends TimedRobot</code> at the top of the class</span></label>
@@ -665,7 +617,7 @@ public void testInit() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Why does <code>teleopInit()</code> cancel the autonomous command?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Why does <code>teleopStart()</code> cancel the autonomous command?</div>
               <div class="options">
                 <label class="option" data-explain="Memory is not a concern here. One command object is nothing."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To free memory used by autonomous</span></label>
                 <label class="option" data-explain="They can run in teleop, which is precisely the problem the cancel exists to solve."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Because autonomous commands cannot run in teleop</span></label>
@@ -675,22 +627,22 @@ public void testInit() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> Which is a legitimate reason to edit <code>Robot.java</code>?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> Which is a legitimate reason to edit <code>Robot.java</code>?</div>
               <div class="options">
                 <label class="option" data-explain="That belongs in RobotContainer, where all the bindings live."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To change what the cross button does in teleop</span></label>
                 <label class="option" data-explain="That belongs in Constants. Keeping numbers like that in one place is what the file is for."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To change the arm's PID gains</span></label>
                 <label class="option" data-explain="That is a new subsystem class in the subsystems folder, plus one field in RobotContainer."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To add a new mechanism</span></label>
-                <label class="option" data-correct data-explain="Right. That is our curriculum's own example, and it is an entry point rather than logic."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To run a routine from <code>testInit</code> for debugging</span></label>
+                <label class="option" data-correct data-explain="Right. That is our curriculum's own example, and it is an entry point rather than logic."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">To run a routine from <code>utilityStart</code> for debugging</span></label>
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 8 done. The whole framework runs.</b><span>Next: making the robot move across the field.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -698,8 +650,9 @@ public void testInit() {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>

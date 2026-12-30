@@ -18,13 +18,12 @@ A lesson marks its sandbox with `data-sim`:
 </div>
 ```
 
-`widgets.js` fetches this file once, prepends it to the lesson's code, and sends the
+`widgets.js` fetches this file once, appends it after the lesson’s code, and sends the
 combined file to the compiler as `Main.java`. Every such sandbox renders a banner saying
 it is simulated — **do not remove that banner.**
 
 The shim's classes are package-private *top-level* classes, so they sit alongside the
-lesson's `public class Main` in one file. That's why the shim goes first and why the file
-must be called `Main.java`.
+lesson's `public class Main` in one file. That puts the exercise at the top of the editor. The public class sets the filename to `Main.java`.
 
 ## What is faked
 
@@ -32,30 +31,29 @@ must be called `Main.java`.
 |---|---|---|
 | **Encoder units** | degrees and degrees/second | REV's `RelativeEncoder` reports **rotations** and **RPM** |
 | **Physics** | one generic geared mechanism, 600 deg/s² at full output, viscous damping, 3.5% stiction | a real mechanism with gravity, battery sag, current limits, backlash, gear ratios |
-| **Time** | only moves when you move it (`PenguinSim.step()`, `CommandScheduler.run()`, `Timer.delay()`) | a real 20 ms loop running continuously on the RoboRIO |
+| **Time** | only moves when you move it (`PenguinSim.step()`, `CommandScheduler.run()`, `Timer.delay()`) | a configurable loop on Systemcore, 20 ms by default |
 | **`Timer.delay()`** | fast-forwards the simulated clock | actually blocks the thread |
 | **Scheduler** | runs a finite number of cycles so the sandbox terminates | runs forever |
-| **CAN / wiring** | none — `setInverted()` is shape only | real devices, real IDs, real broken wires |
+| **CAN / wiring** | CAN ports are labels, signals are always valid and inversion is a stub | real devices, real IDs, real broken wires |
 | **Vision, swerve, PathPlanner** | not modelled at all | see the Unit 9–11 lessons |
 
 ## What is real
 
-- The **method names and signatures** — `motor.set(-1.0 … 1.0)`,
-  `motor.getEncoder().getPosition()`, `pid.calculate(measurement, setpoint)`,
+- A **subset of the 2027 beta APIs** — `motor.setThrottle(-1.0 … 1.0)`,
+  `motor.getEncoder().getPosition().get()`, `pid.calculate(measurement, setpoint)`,
   `initialize()` / `execute()` / `isFinished()` / `end(boolean)`.
 - The **command lifecycle order**, and the fact that a subsystem's `periodic()` and a
   command's `execute()` both run on the same ~20 ms loop.
 - The **PID behaviour**. `PIDController` here has no anti-windup and no output clamp,
-  exactly like the WPILib class by default — so bad gains misbehave the way bad gains
-  really do. Measured gain values live in `content/research/pid-sim-gains.md`; the Unit 6
+  so the effects of bad gains are visible. WPILib limits integral contribution by default. Measured gain values live in `content/research/pid-sim-gains.md`; the Unit 6
   lesson text quotes those numbers, so **re-measure that table if you retune the physics.**
 - The **80% rule**. Push output past 0.8 and the sim warns you, because that is how 2551
-  fried a motor.
+  fried a motor. That teaching limit does not guarantee hardware safety.
 
 ## What a student must un-learn on a real robot
 
 1. **Import the real classes.** `com.revrobotics.spark.SparkMax`,
-   `edu.wpi.first.math.controller.PIDController`, `edu.wpi.first.wpilibj2.command.*`.
+   `org.wpilib.math.controller.PIDController`, `org.wpilib.command2.*`.
 2. **Convert the units.** Position is in rotations, velocity in RPM, unless you set a
    conversion factor. Every setpoint you tuned here is meaningless there.
 3. **Re-tune every gain.** These gains fit this fake mechanism and nothing else.
@@ -68,6 +66,6 @@ Keep it honest and keep it small. If you add a class, add it to the "what is fak
 above and to the header comment inside `penguinsim.java.txt`. Verify with:
 
 ```bash
-cat site/assets/js/sim/penguinsim.java.txt your_test.java > Main.java
+cat your_test.java site/assets/js/sim/penguinsim.java.txt > Main.java
 javac -d out Main.java && java -cp out Main
 ```

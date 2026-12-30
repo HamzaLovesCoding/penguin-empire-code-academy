@@ -6,14 +6,15 @@
   <title>Relative vs. Absolute Encoders · Penguin Empire 2551</title>
   <meta name="description" content="Why a relative encoder reads zero after a reboot no matter where the arm is, how to write a homing routine, and when a mechanism needs an absolute encoder instead." />
   <link rel="icon" href="/assets/img/logo-2551.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Russo+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Theme before first paint: saved choice, else the OS setting. -->
   <script>(function(){var t;try{t=localStorage.getItem("pe-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
   <link rel="stylesheet" href="/assets/css/brand.css" />
   <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/neutral.css" />
   <link rel="stylesheet" href="/assets/css/lesson.css" />
+  <link rel="stylesheet" href="/assets/css/lesson-neutral.css" />
 </head>
 <body data-page="lesson" data-lesson="frc-relative-absolute">
   <main id="main" class="content">
@@ -21,30 +22,21 @@
 
       <!-- ===================== HEADER ===================== -->
       <header class="lesson-hero">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span class="sep">/</span>
-          <a href="/syllabus.html">Phase 2 · FRC</a><span class="sep">/</span>
-          <span>Unit 5 · Sensing</span>
-        </nav>
-        <span class="badge badge--ocean">Unit 5</span>
         <h1 class="lesson-title">Relative vs. Absolute Encoders</h1>
         <p class="lesson-lede">Your arm reports 9.00 rotations. Nine rotations from what? Answering that question is
           the difference between a mechanism that works and one that drives itself into the frame.</p>
         <div class="lesson-meta">
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> 20 min</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h2v-4H3zM9 20h2V10H9zM15 20h2V4h-2z"/></svg> Intermediate</span>
-          <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 3v16"/></svg> Needs: Reading Position &amp; Velocity</span>
+          <span class="meta-item">Unit 5</span>
+          <span class="meta-item">20 min</span>
+          <span class="meta-item">Needs: Reading Position &amp; Velocity</span>
         </div>
       </header>
 
       <!-- ===================== GOAL ===================== -->
       <div class="goal">
-        <div class="goal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div>
-          <h2>Your goal</h2>
-          <p>Choose the right encoder type for a mechanism, and write a homing routine that makes a relative
-            encoder's zero mean something.</p>
-        </div>
+        <h2>Your goal</h2>
+        <p>Choose the right encoder type for a mechanism, and write a homing routine that makes a relative
+          encoder's zero mean something.</p>
       </div>
 
       <nav class="toc" aria-label="On this page">
@@ -66,10 +58,9 @@
       <div class="prose">
 
         <!-- ===================== WHY ===================== -->
-        <h2 id="why"><span class="section-h"><span class="num">1</span> Why this matters</span></h2>
+        <h2 id="why">Why this matters</h2>
 
         <div class="callout callout--why">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
           <div class="c-title">Nine rotations from where?</div>
           <div class="c-body">
             <p>Last lesson ended with the arm reporting 9.00 rotations. Now turn the robot off and turn it back on.
@@ -84,7 +75,7 @@
         </div>
 
         <!-- ===================== TWO ===================== -->
-        <h2 id="two"><span class="section-h"><span class="num">2</span> Two kinds of encoder</span></h2>
+        <h2 id="two">Two kinds of encoder</h2>
         <p>REV's own documentation puts the distinction well: incremental encoders measure a change in position as a
           mechanism rotates, and absolute encoders report an exact position at any time, including at startup.</p>
 
@@ -105,7 +96,7 @@
           why the rest of this lesson is mostly about homing.</p>
 
         <!-- ===================== CHOOSE ===================== -->
-        <h2 id="choose"><span class="section-h"><span class="num">3</span> Choosing between them</span></h2>
+        <h2 id="choose">Choosing between them</h2>
         <p>One question decides it: <strong>is there a physical place you can drive the mechanism to and know
           exactly where it is?</strong></p>
         <ul>
@@ -118,7 +109,6 @@
           robot at all, and Unit 9 comes back to it.</p>
 
         <div class="callout callout--note">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
           <div class="c-title">Wiring, briefly</div>
           <div class="c-body"><p>On a SparkMax the two kinds arrive on different ports. The Neo's built in encoder
             must be connected to the encoder port, and REV documents absolute encoders as connecting through the
@@ -129,20 +119,20 @@
         </div>
 
         <!-- ===================== HOMING ===================== -->
-        <h2 id="homing"><span class="section-h"><span class="num">4</span> Homing a relative encoder</span></h2>
+        <h2 id="homing">Homing a relative encoder</h2>
         <p><strong>Homing</strong> means deliberately moving a mechanism to a place you know, and then declaring
           that place to be zero. Three steps, and none of them are optional.</p>
 
         <div class="code with-lines">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Arm.java</span></div>
 <pre><code class="language-java">// 1. drive SLOWLY toward the known place
-pivot.set(-0.15);
+pivot.setThrottle(-0.15);
 
 // 2. wait until it gets there and settles
 //    (a timer, a current spike, or a limit switch, depending on the mechanism)
 
 // 3. stop, then declare this spot zero
-pivot.set(0);
+pivot.setThrottle(0);
 pivot.getEncoder().setPosition(0);</code></pre>
         </div>
 
@@ -156,7 +146,7 @@ pivot.getEncoder().setPosition(0);</code></pre>
           rests. Everything downstream is then off by that amount.</p>
 
         <!-- ===================== RUN ===================== -->
-        <h2 id="run"><span class="section-h"><span class="num">5</span> Watch a power cycle happen</span></h2>
+        <h2 id="run">Watch a power cycle happen</h2>
         <p>This runs the whole story: raise the arm, power cycle the robot, home it, then raise it again. Read the
           four printed lines carefully.</p>
 
@@ -164,46 +154,47 @@ pivot.getEncoder().setPosition(0);</code></pre>
           <script type="text/x-java" class="sb-src">
 // On a real robot:
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Main {
     public static void main(String[] args) {
-        SparkMax armPivot = new SparkMax(3, MotorType.kBrushless);
+        SparkMax armPivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
         // 1) Raise the arm for 20 cycles of the robot loop.
-        armPivot.set(0.4);
+        armPivot.setThrottle(0.4);
         for (int tick = 1; tick <= 20; tick++) PenguinSim.step();
-        armPivot.set(0);
+        armPivot.setThrottle(0);
         System.out.printf("before power cycle: position = %6.2f%n",
-                          armPivot.getEncoder().getPosition());
+                          armPivot.getEncoder().getPosition().get());
 
         // 2) POWER CYCLE. The arm does not move. Only the code restarts,
         //    so the robot builds its motor objects again from scratch.
-        SparkMax armAfterReboot = new SparkMax(3, MotorType.kBrushless);
+        SparkMax armAfterReboot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
         System.out.printf("after  power cycle: position = %6.2f%n",
-                          armAfterReboot.getEncoder().getPosition());
+                          armAfterReboot.getEncoder().getPosition().get());
 
         // 3) HOME IT. Creep down to the hard stop, then declare that spot zero.
-        armAfterReboot.set(-0.15);
+        armAfterReboot.setThrottle(-0.15);
         for (int tick = 1; tick <= 30; tick++) PenguinSim.step();
-        armAfterReboot.set(0);
+        armAfterReboot.setThrottle(0);
         armAfterReboot.getEncoder().setPosition(0);      // <-- the important line
         System.out.printf("after  homing:      position = %6.2f%n",
-                          armAfterReboot.getEncoder().getPosition());
+                          armAfterReboot.getEncoder().getPosition().get());
 
         // 4) Raise it again. This time the number means something.
-        armAfterReboot.set(0.3);
+        armAfterReboot.setThrottle(0.3);
         for (int tick = 1; tick <= 25; tick++) PenguinSim.step();
-        armAfterReboot.set(0);
+        armAfterReboot.setThrottle(0);
         System.out.printf("raised 25 cycles:   position = %6.2f%n",
-                          armAfterReboot.getEncoder().getPosition());
+                          armAfterReboot.getEncoder().getPosition().get());
     }
 }
           </script>
         </div>
 
         <div class="code">
-          <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">output</span><span class="code-spacer"></span></div>
+          <div class="code-head"><span class="code-file">Output</span></div>
 <pre><code>[sim] SparkMax on CAN ID 3 (kBrushless) is alive.
 before power cycle: position =  10.59
 [sim] SparkMax on CAN ID 3 (kBrushless) is alive.
@@ -221,7 +212,6 @@ raised 25 cycles:   position =   8.72</code></pre>
         </ul>
 
         <div class="callout callout--tip">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/></svg></div>
           <div class="c-title">Two experiments worth running</div>
           <div class="c-body">
             <ul>
@@ -236,7 +226,7 @@ raised 25 cycles:   position =   8.72</code></pre>
         </div>
 
         <!-- ===================== ABSFAIL ===================== -->
-        <h2 id="absfail"><span class="section-h"><span class="num">6</span> How an absolute encoder fails</span></h2>
+        <h2 id="absfail">How an absolute encoder fails</h2>
         <p>Absolute encoders solve the startup problem and introduce a quieter one.</p>
         <p>An absolute encoder reports the angle of the shaft it is mounted on. If the coupler slips, the belt
           snaps, or the motor free spins after a mechanical failure, the sensor keeps reporting its own angle
@@ -254,13 +244,13 @@ raised 25 cycles:   position =   8.72</code></pre>
         </div>
 
         <!-- ===================== CHALLENGES ===================== -->
-        <h2 id="challenges"><span class="section-h"><span class="num">7</span> Practice challenges</span></h2>
+        <h2 id="challenges">Practice challenges</h2>
 
         <!-- predict -->
         <div class="challenge" data-kind="text"
              data-win="Zero. The arm is exactly where it was. The encoder just started counting again."
              data-lose="Zero. A relative encoder calls whatever position it wakes up in zero, and the mechanism's actual position has nothing to do with it.">
-          <div class="challenge-head"><span class="ch-kind">Predict the output</span><span class="ch-title">Straight after a reboot</span></div>
+          <div class="challenge-head"><span class="ch-title">Straight after a reboot</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">The arm is physically at the top of its travel. You reboot the robot and
               immediately call <code>getPosition()</code> on the relative encoder. What does it return?</p>
@@ -274,7 +264,7 @@ raised 25 cycles:   position =   8.72</code></pre>
 
         <!-- mcq pick -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">Pick the encoder</span></div>
+          <div class="challenge-head"><span class="ch-title">Pick the encoder</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">A turret spins continuously and has no hard stop in either direction. Which
               encoder does it need?</p>
@@ -291,12 +281,12 @@ raised 25 cycles:   position =   8.72</code></pre>
 
         <!-- mcq abs failure -->
         <div class="challenge" data-kind="mcq">
-          <div class="challenge-head"><span class="ch-kind">Multiple choice</span><span class="ch-title">A plausible wrong number</span></div>
+          <div class="challenge-head"><span class="ch-title">A plausible wrong number</span></div>
           <div class="challenge-body">
-            <p class="challenge-prompt">An absolute encoder on an arm reads a steady 42 degrees while the arm is
-              visibly hanging at the bottom. Most likely explanation?</p>
+            <p class="challenge-prompt">A calibrated absolute encoder stays at 42 degrees as the arm moves back to its resting position.
+              Its shaft no longer turns with the arm. What is the likely cause?</p>
             <div class="options">
-              <label class="option" data-explain="Absolute encoders do not need zeroing; they always know where they are."><input type="radio" name="q-abs" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder needs re-zeroing after a power cycle</span></label>
+              <label class="option" data-explain="An absolute encoder keeps its angle across restarts. Check its mounting and the calibrated offset."><input type="radio" name="q-abs" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder needs re-zeroing after a power cycle</span></label>
               <label class="option" data-explain="Low voltage affects motion, not a steady sensor reading."><input type="radio" name="q-abs" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The battery is low</span></label>
               <label class="option" data-correct data-explain="Yes. The sensor is reporting its own angle correctly. It is just no longer connected to the thing you care about."><input type="radio" name="q-abs" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The link between the encoder and the arm broke</span></label>
               <label class="option" data-explain="A wrong ID gives you no reading at all, rather than a plausible one."><input type="radio" name="q-abs" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The CAN ID is set wrong</span></label>
@@ -310,12 +300,12 @@ raised 25 cycles:   position =   8.72</code></pre>
         <div class="challenge" data-kind="fib"
              data-win="Slow, then zero."
              data-lose="Drive slowly into the stop with a small negative output, then call setPosition(0). Homing at high power is how you break the stop you are homing against.">
-          <div class="challenge-head"><span class="ch-kind">Fill in the blanks</span><span class="ch-title">The homing routine</span></div>
+          <div class="challenge-head"><span class="ch-title">The homing routine</span></div>
           <div class="challenge-body">
             <p class="challenge-prompt">Complete the two missing pieces.</p>
-<pre class="fib">pivot.set(<span class="blank" data-answer="-0.15|-0.1|-0.2|-0.05"></span>);            // slow, downward, into the hard stop
+<pre class="fib">pivot.setThrottle(<span class="blank" data-answer="-0.15|-0.1|-0.2|-0.05"></span>);            // slow, downward, into the hard stop
 // ... wait until it reaches the stop and settles ...
-pivot.set(0);
+pivot.setThrottle(0);
 pivot.getEncoder().<span class="blank" data-answer="setPosition"></span>(0);   // declare THIS to be zero</pre>
             <div class="challenge-actions">
               <button class="btn btn--sm check-btn" type="button">Check</button>
@@ -332,14 +322,14 @@ pivot.getEncoder().<span class="blank" data-answer="setPosition"></span>(0);   /
 
         <!-- predict 2 -->
         <div class="challenge" data-kind="text"
-             data-win="It drives nine more rotations past the top. The code is not wrong. The zero is."
-             data-lose="The arm goes another nine rotations beyond where it already is, because after the reboot the encoder thinks the top of the travel is zero.">
-          <div class="challenge-head"><span class="ch-kind">Predict</span><span class="ch-title">Skipping the homing routine</span></div>
+             data-win="The controller tries to drive past the upper limit. The encoder reset made the top look like zero."
+             data-lose="The encoder reads zero after restart, so the controller requests nine more rotations. A physical stop can stall the motor. This is a thought experiment only.">
+          <div class="challenge-head"><span class="ch-title">Skipping the homing routine</span></div>
           <div class="challenge-body">
-            <p class="challenge-prompt">You skip homing, and after a reboot your code drives the arm to setpoint 9.0
-              while the arm is already at the top. What happens?</p>
+            <p class="challenge-prompt">Imagine you skip homing after a reboot. The arm is at the top, and the relative encoder reads zero.
+              With no travel limits in software, what will a setpoint of 9.0 make the controller try to do?</p>
             <div class="answer-row">
-              <input class="answer-input" type="text" placeholder="say it in a few words" data-answer="it keeps going|it drives past|it goes too far|breaks|it overshoots|drives into the frame|9 more rotations|it goes another 9 rotations|nine more rotations" aria-label="Your answer" />
+              <input class="answer-input" type="text" placeholder="say it in a few words" data-answer="drive past the top|it keeps going|it drives past|it goes too far|it overshoots|drives into the frame|9 more rotations|it goes another 9 rotations|nine more rotations|drive up|move up|go up|drive higher|move another 9 rotations" aria-label="Your answer" />
             </div>
             <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check</button></div>
             <div class="feedback"></div>
@@ -347,37 +337,27 @@ pivot.getEncoder().<span class="blank" data-answer="setPosition"></span>(0);   /
         </div>
 
         <!-- ===================== MISTAKES ===================== -->
-        <h2 id="mistakes"><span class="section-h"><span class="num">8</span> Common mistakes</span></h2>
-        <div class="callout callout--pitfall">
-          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          <div class="c-title">Watch out for these</div>
-          <div class="c-body">
-            <ul>
-              <li><strong>"The encoder is broken, it says 0 and the arm is up."</strong> It is working perfectly. A
-                relative encoder reports change from startup, not absolute position. The reference needs
-                establishing, and that is your job.</li>
-              <li><strong>Thinking absolute encoders are strictly better.</strong> They cost money, need mounting and
-                wiring, and fail in a way that looks plausible. A relative encoder with a homing routine is the right
-                answer for most mechanisms.</li>
-              <li><strong>Homing fast.</strong> You are driving a mechanism into a hard stop on purpose. Do it slowly
-                or you break the stop, and you get a wrong zero into the bargain because the mechanism is still
-                moving when you declare it.</li>
-              <li><strong>Zeroing while the mechanism is moving.</strong> Stop first, then call
-                <code>setPosition(0)</code>.</li>
-              <li><strong>Homing once and never again.</strong> Anything that can slip should be re-homed after it
-                slips. If the arm gets hit hard in a match, its zero is a guess again.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>"The encoder is broken, it says 0 and the arm is up."</strong> It is working perfectly. A
+            relative encoder reports change from startup, not absolute position. The reference needs
+            establishing, and that is your job.</li>
+          <li><strong>Thinking absolute encoders are strictly better.</strong> They cost money, need mounting and
+            wiring, and fail in a way that looks plausible. A relative encoder with a homing routine is the right
+            answer for most mechanisms.</li>
+          <li><strong>Homing fast.</strong> You are driving a mechanism into a hard stop on purpose. Do it slowly
+            or you break the stop, and you get a wrong zero into the bargain because the mechanism is still
+            moving when you declare it.</li>
+          <li><strong>Zeroing while the mechanism is moving.</strong> Stop first, then call
+            <code>setPosition(0)</code>.</li>
+          <li><strong>Homing once and never again.</strong> Anything that can slip should be re-homed after it
+            slips. If the arm gets hit hard in a match, its zero is a guess again.</li>
+        </ul>
 
         <!-- ===================== EXERCISE ===================== -->
         <div class="exercise" id="exercise">
           <div class="exercise-head">
-            <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
-            <div>
-              <div class="ex-kicker">Build it · PenguinBot</div>
-              <h3>Arm.home()</h3>
-            </div>
+            <h3>Project: Arm.home()</h3>
           </div>
           <div class="exercise-body">
             <p>Last lesson you gave PenguinBot an <code>Arm</code> class that reports position and velocity. Right
@@ -396,19 +376,20 @@ pivot.getEncoder().<span class="blank" data-answer="setPosition"></span>(0);   /
               <script type="text/x-java" class="sb-src">
 // On a real robot:
 //   import com.revrobotics.spark.SparkMax;
+//   import org.wpilib.hardware.bus.CANPort;
 //   import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Main {
 
     static class Arm {
-        private final SparkMax pivot = new SparkMax(3, MotorType.kBrushless);
+        private final SparkMax pivot = new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless);
 
         public void setSpeed(double speed) {
             double safe = Math.max(-0.8, Math.min(0.8, speed));
-            pivot.set(safe);
+            pivot.setThrottle(safe);
         }
-        public void stop() { pivot.set(0); }
-        public double getPosition() { return pivot.getEncoder().getPosition(); }
+        public void stop() { pivot.setThrottle(0); }
+        public double getPosition() { return pivot.getEncoder().getPosition().get(); }
 
         // TODO: home() drives down slowly, stops, then zeroes the encoder.
         public void home() {
@@ -439,7 +420,7 @@ public class Main {
               <summary><svg class="rv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> Reveal the solution</summary>
               <div class="reveal-body">
                 <div class="code with-lines">
-                  <div class="code-head"><div class="code-dots"><i></i><i></i><i></i></div><span class="code-file">Arm.java · home()</span><span class="code-lang">Java</span><span class="code-spacer"></span></div>
+                  <div class="code-head"><span class="code-file">Arm.java, home()</span></div>
 <pre><code class="language-java">private boolean homed = false;
 
 public void home() {
@@ -479,13 +460,12 @@ public boolean isHomed() {
         <!-- ===================== CHECKPOINT ===================== -->
         <div class="checkpoint" id="checkpoint">
           <div class="checkpoint-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <h3>Checkpoint</h3>
             <span class="cp-score">0 / 5</span>
           </div>
           <div class="checkpoint-body">
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q1.</span> What does a relative encoder report immediately after the robot powers on?</div>
+              <div class="cp-prompt"><span class="qn">1.</span> What does a relative encoder report immediately after the robot powers on?</div>
               <div class="options">
                 <label class="option" data-explain="It has no memory of its last reading. That is what makes it relative."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The position it had before shutdown</span></label>
                 <label class="option" data-explain="That is an absolute encoder. A relative one has no idea what angle it is at."><input type="radio" name="cp1" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Its true angle on the mechanism</span></label>
@@ -495,7 +475,7 @@ public boolean isHomed() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q2.</span> What does homing actually do?</div>
+              <div class="cp-prompt"><span class="qn">2.</span> What does homing actually do?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Yes. Both halves are required. Driving there without declaring it, or declaring it without driving there, both leave you guessing."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Drives to a known spot, then calls that spot zero</span></label>
                 <label class="option" data-explain="Nothing physical moves to a factory setting. You choose the reference."><input type="radio" name="cp2" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Resets the encoder to a factory default</span></label>
@@ -505,7 +485,7 @@ public boolean isHomed() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q3.</span> Why home slowly?</div>
+              <div class="cp-prompt"><span class="qn">3.</span> Why home slowly?</div>
               <div class="options">
                 <label class="option" data-explain="Encoders read fine at speed. Reading is not the problem."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The encoder cannot keep up at high speed</span></label>
                 <label class="option" data-explain="There is no rule about homing speed anywhere. It is a consequence of driving into something solid."><input type="radio" name="cp3" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The game manual requires a homing speed limit</span></label>
@@ -515,7 +495,7 @@ public boolean isHomed() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q4.</span> Which mechanism most needs an absolute encoder?</div>
+              <div class="cp-prompt"><span class="qn">4.</span> Which mechanism most needs an absolute encoder?</div>
               <div class="options">
                 <label class="option" data-correct data-explain="Right. It can face any direction with no stop in either, so there is nowhere to home to. Unit 9 comes back to this."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">A swerve module's steering</span></label>
                 <label class="option" data-explain="It rests against a hard stop, so home it and save the money."><input type="radio" name="cp4" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">An arm that rests on a hard stop</span></label>
@@ -525,7 +505,7 @@ public boolean isHomed() {
               <div class="feedback"></div>
             </div>
             <div class="cp-q">
-              <div class="cp-prompt"><span class="qn">Q5.</span> In the sandbox, why do "after power cycle" and "after homing" print the same number?</div>
+              <div class="cp-prompt"><span class="qn">5.</span> In the sandbox, why do "after power cycle" and "after homing" print the same number?</div>
               <div class="options">
                 <label class="option" data-explain="Homing did work. The proof is the fourth line, which is now measured from a place you chose."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">Homing did not actually do anything</span></label>
                 <label class="option" data-explain="Nothing was printed twice. Comment out setPosition(0) and the third line changes."><input type="radio" name="cp5" /><span class="opt-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="opt-text">The same line got printed twice by mistake</span></label>
@@ -534,13 +514,13 @@ public boolean isHomed() {
               </div>
               <div class="feedback"></div>
             </div>
-            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check my answers</button></div>
+            <div class="challenge-actions"><button class="btn btn--sm check-btn" type="button">Check answers</button></div>
           </div>
         </div>
 
         <!-- ===================== COMPLETE ===================== -->
         <div class="mark-complete">
-          <div class="mc-text"><b>Unit 5 complete. Your robot measures itself and knows what zero means.</b><span>Unit 6 next: making a mechanism stop exactly where you want it.</span></div>
+          <div class="mc-text"></div>
           <button class="complete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mark as complete</span></button>
         </div>
 
@@ -548,8 +528,9 @@ public boolean isHomed() {
     </div><!-- /content-inner -->
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/assets/vendor/highlight-11.9.0.min.js" defer></script>
   <script src="/assets/js/course.js"></script>
+  <script src="/assets/js/feel.js"></script>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/widgets.js"></script>
 </body>
